@@ -243,5 +243,3 @@ docker-compose up -d
 欢迎提交 Issue 和 Pull Request！请参考 [AGENTS.md](AGENTS.md) 了解开发规范。
 
 ---
-
-> **提示**：将此文件保存为仓库根目录的 `README.md`，即可在 GitHub 仓库首页呈现完整的项目介绍与使用指南。
