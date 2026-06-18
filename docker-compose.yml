@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  breachweave-dev:
+    build: .
+    container_name: breachweave-dev
+    ulimits:
+      nofile:
+        soft: 1048576
+        hard: 1048576
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - NODE_ENV=development
+    command: sh -c "bun install --ignore-scripts && bun --hot apps/cli/src/main.ts web --listen 0.0.0.0:3000"
+    restart: unless-stopped
