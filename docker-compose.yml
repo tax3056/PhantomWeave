@@ -1,0 +1,54 @@
+version: "3.8"
+
+services:
+  breachweave-dev:
+    build: .
+    container_name: breachweave-dev
+    restart: "no"
+
+    ulimits:
+      nofile:
+        soft: 1048576
+        hard: 1048576
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - .:/app
+      - /app/node_modules
+      # Docker socket — allow container to manage sibling containers
+      # Docker Desktop (Windows/WSL): uses /var/run/docker.sock
+      # Native Linux: same path, ensure user has permissions
+      - /var/run/docker.sock:/var/run/docker.sock
+
+    # Extra hosts for WSL2 — allows containers to reach host services
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    environment:
+      - NODE_ENV=development
+      # 实际生效的并发上限变量是 TCH_MAX_CONCURRENT_TASKS（范围 1-200，默认 5）。
+      # 旧的 MAX_CONCURRENT_SOLVERS / SOLVER_CPU_SHARE* 是死环境变量，代码从不读取，已移除。
+      - TCH_MAX_CONCURRENT_TASKS=200
+      # 内存阈值：ResourceManager 构造时读取覆盖默认（65/80/90）。超 EMERGENCY 触发 emergencyReclaim 真实暂停低优任务。
+      - MEMORY_THRESHOLD_HIGH=65
+      - MEMORY_THRESHOLD_CRITICAL=80
+      - MEMORY_THRESHOLD_EMERGENCY=90
+
+    command: sh -c "bun install --ignore-scripts && bun --hot apps/cli/src/main.ts web --listen 0.0.0.0:3000"
+
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+          cpus: '3.0'
+        reservations:
+          memory: 3G
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

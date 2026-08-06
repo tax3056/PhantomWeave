@@ -1,0 +1,69 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bun *)",
+      "Bash(bunx *)",
+      "Bash(bun test *)",
+      "Bash(npx *)",
+      "Bash(npm *)",
+      "Bash(node *)",
+      "Bash(git *)",
+      "Bash(docker *)",
+      "Bash(ls *)",
+      "Bash(find *)",
+      "Bash(grep *)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(wc *)",
+      "Bash(sed *)",
+      "Bash(awk *)",
+      "Bash(diff *)",
+      "Bash(sort *)",
+      "Bash(comm *)",
+      "Bash(echo *)",
+      "Bash(mkdir *)",
+      "Bash(cp *)",
+      "Bash(mv *)",
+      "Bash(rm *)",
+      "Bash(chmod *)",
+      "Bash(curl *)",
+      "Bash(tar *)",
+      "Bash(cd *)",
+      "Bash(which *)",
+      "Bash(pwd)",
+      "Bash(true)",
+      "Bash(cd \"//wsl$/Ubuntu/home/kali/BreachWeave-main\" && bun install 2>&1 | tail -20)",
+      "Read(///wsl\\\\$/Ubuntu/home/kali/**)",
+      "Bash(echo \"=== which bun / version ===\"; which bun; bun --version *)",
+      "Read(///wsl\\\\$/Ubuntu/home/kali/BreachWeave-main/node_modules/**)",
+      "Read(///wsl\\\\$/Ubuntu/home/kali/BreachWeave-main/**)",
+      "Bash(cd \"\\\\\\\\wsl$\\\\Ubuntu\\\\home\\\\kali\\\\BreachWeave-main\" && ls packages/core/src/config/ 2>/dev/null && echo \"---\" && grep -rn \"solve\" packages/core/src/solver/cli.ts 2>/dev/null | grep -i \"prompt\\\\|tool\" | head -20)",
+      "Read(//wsl\\\\$/Ubuntu/home/kali/**)",
+      "Bash(cd \"\\\\\\\\\\\\\\\\wsl$\\\\\\\\Ubuntu\\\\\\\\home\\\\\\\\kali\\\\\\\\BreachWeave-main\" && find packages apps -maxdepth 4 -type d 2>/dev/null | grep -vE 'node_modules|/ui/|components|dist' | head -80)",
+      "Bash(cd \"\\\\\\\\\\\\\\\\wsl$\\\\\\\\Ubuntu\\\\\\\\home\\\\\\\\kali\\\\\\\\BreachWeave-main\" && ls packages/ui-pentest/lib/_tsc.js 2>/dev/null; ls lib/_tsc.js 2>/dev/null; echo \"---\"; ls tsconfig*.json 2>/dev/null)",
+      "Bash(cd \"\\\\\\\\\\\\\\\\wsl$\\\\\\\\Ubuntu\\\\\\\\home\\\\\\\\kali\\\\\\\\BreachWeave-main\" && bunx tsc --noEmit -p packages/ui-pentest 2>&1 | head -60)",
+      "Bash(cd \"\\\\\\\\\\\\\\\\wsl$\\\\\\\\Ubuntu\\\\\\\\home\\\\\\\\kali\\\\\\\\BreachWeave-main/packages/ui-pentest\" && find . -path ./node_modules -prune -o -name '_tsc.js' -print 2>/dev/null | head; echo \"---typeRoots---\"; ls -d node_modules/@types 2>/dev/null; ls -d node_modules/.bun/@types+bun@*/node_modules/@types 2>/dev/null | head -2)",
+      "Read(///wsl\\\\$/Ubuntu/home/kali/BreachWeave-main/packages/**)",
+      "Bash(cd \"\\\\\\\\\\\\\\\\wsl$\\\\\\\\Ubuntu\\\\\\\\home\\\\\\\\kali\\\\\\\\BreachWeave-main\" && find . -name '_tsc.js' -not -path '*/node_modules/.cache/*' 2>/dev/null | head -5)",
+      "Bash(cd \"\\\\\\\\\\\\\\\\wsl$\\\\\\\\Ubuntu\\\\\\\\home\\\\\\\\kali\\\\\\\\BreachWeave-main\" && find . -path './node_modules/.bun/*' -name 'bun-types*' -maxdepth 6 2>/dev/null | head -5; echo \"--- try bun-types dir ---\"; find . -type d -name 'bun-types' -not -path '*/node_modules/*/node_modules/*' 2>/dev/null | head -5)",
+      "Bash(timeout 25 bun -e ' *)"
+    ],
+    "additionalDirectories": [
+      "\\\\wsl$\\Ubuntu\\tmp"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun run scripts/devlog-hook.mjs"
+          }
+        ]
+      }
+    ]
+  }
+}

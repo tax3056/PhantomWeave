@@ -1,0 +1,3885 @@
+{
+  "files": {
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\apps\\cli\\src\\main.ts": {
+      "mtime": 1786023123827,
+      "size": 12643,
+      "lines": 304
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\apps\\cli\\package.json": {
+      "mtime": 1778070480000,
+      "size": 427,
+      "lines": 18
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\apps\\cli\\tsconfig.json": {
+      "mtime": 1786033460264,
+      "size": 714,
+      "lines": 21
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\direct-tools.ts": {
+      "mtime": 1778070480000,
+      "size": 12083,
+      "lines": 314
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\lifecycle.ts": {
+      "mtime": 1778070480000,
+      "size": 3071,
+      "lines": 94
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\tool-metadata.ts": {
+      "mtime": 1778070480000,
+      "size": 4352,
+      "lines": 145
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\cli.js": {
+      "mtime": 1778070480000,
+      "size": 3207,
+      "lines": 109
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\init.ts": {
+      "mtime": 1778070480000,
+      "size": 11567,
+      "lines": 323
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\host-html-template.ts": {
+      "mtime": 1778070480000,
+      "size": 16976,
+      "lines": 428
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\package-lock.json": {
+      "mtime": 1778070480000,
+      "size": 92378,
+      "lines": 2752
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\README.md": {
+      "mtime": 1778070480000,
+      "size": 11505,
+      "lines": 297
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\npx-resolver.ts": {
+      "mtime": 1778070480000,
+      "size": 12024,
+      "lines": 411
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\package.json": {
+      "mtime": 1778070480000,
+      "size": 2174,
+      "lines": 101
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\vitest.config.ts": {
+      "mtime": 1778070480000,
+      "size": 357,
+      "lines": 15
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\tsconfig.json": {
+      "mtime": 1778070480000,
+      "size": 266,
+      "lines": 14
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\resource-tools.ts": {
+      "mtime": 1778070480000,
+      "size": 483,
+      "lines": 18
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\tool-registrar.ts": {
+      "mtime": 1778070480000,
+      "size": 1499,
+      "lines": 47
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\types.ts": {
+      "mtime": 1778070480000,
+      "size": 9627,
+      "lines": 376
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\ui-session.ts": {
+      "mtime": 1778070480000,
+      "size": 13067,
+      "lines": 386
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\proxy-modes.ts": {
+      "mtime": 1778070480000,
+      "size": 23952,
+      "lines": 666
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\config.ts": {
+      "mtime": 1778070480000,
+      "size": 7667,
+      "lines": 227
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\server-manager.ts": {
+      "mtime": 1778070480000,
+      "size": 10831,
+      "lines": 331
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\state.ts": {
+      "mtime": 1778070480000,
+      "size": 1361,
+      "lines": 43
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\glimpse-ui.ts": {
+      "mtime": 1778070480000,
+      "size": 2039,
+      "lines": 81
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\metadata-cache.ts": {
+      "mtime": 1778070480000,
+      "size": 6493,
+      "lines": 200
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\CHANGELOG.md": {
+      "mtime": 1778070480000,
+      "size": 11874,
+      "lines": 207
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\index.ts": {
+      "mtime": 1778070480000,
+      "size": 15759,
+      "lines": 408
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\logger.ts": {
+      "mtime": 1778070480000,
+      "size": 4201,
+      "lines": 170
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\utils.ts": {
+      "mtime": 1778070480000,
+      "size": 2430,
+      "lines": 80
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\commands.ts": {
+      "mtime": 1778070480000,
+      "size": 7391,
+      "lines": 216
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\proxy-modes-ui-messages.test.ts": {
+      "mtime": 1778070480000,
+      "size": 2258,
+      "lines": 73
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\ui-streaming.test.ts": {
+      "mtime": 1778070480000,
+      "size": 18338,
+      "lines": 544
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\consent-manager.test.ts": {
+      "mtime": 1778070480000,
+      "size": 5093,
+      "lines": 152
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\ui-session-messages.test.ts": {
+      "mtime": 1778070480000,
+      "size": 2391,
+      "lines": 73
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\interactive-visualizer-server.test.ts": {
+      "mtime": 1778070480000,
+      "size": 977,
+      "lines": 29
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\direct-tools.test.ts": {
+      "mtime": 1778070480000,
+      "size": 1115,
+      "lines": 41
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\index-lifecycle.test.ts": {
+      "mtime": 1778070480000,
+      "size": 5953,
+      "lines": 195
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\host-html-template.test.ts": {
+      "mtime": 1778070480000,
+      "size": 8928,
+      "lines": 279
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\errors.test.ts": {
+      "mtime": 1778070480000,
+      "size": 6733,
+      "lines": 219
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\ui-server.test.ts": {
+      "mtime": 1778070480000,
+      "size": 31947,
+      "lines": 968
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\logger.test.ts": {
+      "mtime": 1778070480000,
+      "size": 4785,
+      "lines": 167
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\package-manifest.test.ts": {
+      "mtime": 1778070480000,
+      "size": 835,
+      "lines": 22
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\ui-integration.test.ts": {
+      "mtime": 1778070480000,
+      "size": 17101,
+      "lines": 552
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\__tests__\\ui-resource-handler.test.ts": {
+      "mtime": 1778070480000,
+      "size": 8533,
+      "lines": 290
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\app-bridge.bundle.js": {
+      "mtime": 1778070480000,
+      "size": 295508,
+      "lines": 68
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\consent-manager.ts": {
+      "mtime": 1778070480000,
+      "size": 1976,
+      "lines": 65
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\ui-resource-handler.ts": {
+      "mtime": 1778070480000,
+      "size": 4949,
+      "lines": 146
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\ui-server.ts": {
+      "mtime": 1778070480000,
+      "size": 20850,
+      "lines": 624
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\mcp-panel.ts": {
+      "mtime": 1778070480000,
+      "size": 23967,
+      "lines": 714
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\ui-stream-types.ts": {
+      "mtime": 1778070480000,
+      "size": 3878,
+      "lines": 90
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\oauth-handler.ts": {
+      "mtime": 1778070480000,
+      "size": 1725,
+      "lines": 58
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\errors.ts": {
+      "mtime": 1778070480000,
+      "size": 5814,
+      "lines": 220
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\examples\\interactive-visualizer\\src\\server.ts": {
+      "mtime": 1778070480000,
+      "size": 8272,
+      "lines": 219
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\examples\\interactive-visualizer\\src\\ui\\index.html": {
+      "mtime": 1778070480000,
+      "size": 327,
+      "lines": 14
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\examples\\interactive-visualizer\\src\\ui\\app.css": {
+      "mtime": 1778070480000,
+      "size": 1240,
+      "lines": 80
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\examples\\interactive-visualizer\\src\\ui\\app.ts": {
+      "mtime": 1778070480000,
+      "size": 4666,
+      "lines": 148
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\examples\\interactive-visualizer\\package-lock.json": {
+      "mtime": 1778070480000,
+      "size": 105944,
+      "lines": 2941
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\examples\\interactive-visualizer\\README.md": {
+      "mtime": 1778070480000,
+      "size": 884,
+      "lines": 33
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\examples\\interactive-visualizer\\package.json": {
+      "mtime": 1778070480000,
+      "size": 645,
+      "lines": 24
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\examples\\interactive-visualizer\\tsconfig.json": {
+      "mtime": 1778070480000,
+      "size": 373,
+      "lines": 17
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\examples\\interactive-visualizer\\scripts\\install-local.mjs": {
+      "mtime": 1778070480000,
+      "size": 1550,
+      "lines": 48
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\examples\\interactive-visualizer\\scripts\\uninstall-local.mjs": {
+      "mtime": 1778070480000,
+      "size": 1389,
+      "lines": 39
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\libs\\pi-mcp-adapter\\examples\\interactive-visualizer\\scripts\\build.mjs": {
+      "mtime": 1778070480000,
+      "size": 1789,
+      "lines": 60
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-tui\\src\\solver-app.ts": {
+      "mtime": 1778070480000,
+      "size": 21450,
+      "lines": 558
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-tui\\src\\index.ts": {
+      "mtime": 1778070480000,
+      "size": 46,
+      "lines": 2
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-tui\\package.json": {
+      "mtime": 1778070480000,
+      "size": 430,
+      "lines": 19
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-tui\\tsconfig.json": {
+      "mtime": 1778070480000,
+      "size": 503,
+      "lines": 21
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\server.ts": {
+      "mtime": 1786034264237,
+      "size": 76674,
+      "lines": 1600
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\index.html": {
+      "mtime": 1778070480000,
+      "size": 372,
+      "lines": 14
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\switch.tsx": {
+      "mtime": 1778070480000,
+      "size": 1711,
+      "lines": 33
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\scroll-area.tsx": {
+      "mtime": 1778070480000,
+      "size": 1614,
+      "lines": 54
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\textarea.tsx": {
+      "mtime": 1778070480000,
+      "size": 846,
+      "lines": 19
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\label.tsx": {
+      "mtime": 1778070480000,
+      "size": 508,
+      "lines": 19
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\separator.tsx": {
+      "mtime": 1778070480000,
+      "size": 549,
+      "lines": 26
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\slider.tsx": {
+      "mtime": 1778070480000,
+      "size": 1142,
+      "lines": 23
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\json-editor-dialog.tsx": {
+      "mtime": 1778070480000,
+      "size": 2469,
+      "lines": 65
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\badge.tsx": {
+      "mtime": 1778070480000,
+      "size": 1929,
+      "lines": 53
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\dropdown-menu.tsx": {
+      "mtime": 1778070480000,
+      "size": 8726,
+      "lines": 267
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\card.tsx": {
+      "mtime": 1778070480000,
+      "size": 2645,
+      "lines": 104
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\select.tsx": {
+      "mtime": 1778070480000,
+      "size": 6721,
+      "lines": 123
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\collapsible.tsx": {
+      "mtime": 1778070480000,
+      "size": 699,
+      "lines": 16
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\tabs.tsx": {
+      "mtime": 1778070480000,
+      "size": 3487,
+      "lines": 81
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\input.tsx": {
+      "mtime": 1778070480000,
+      "size": 1044,
+      "lines": 21
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\tooltip.tsx": {
+      "mtime": 1778070480000,
+      "size": 2850,
+      "lines": 67
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\button.tsx": {
+      "mtime": 1778070480000,
+      "size": 3304,
+      "lines": 43
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\dialog.tsx": {
+      "mtime": 1778070480000,
+      "size": 3972,
+      "lines": 103
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\sidebar.tsx": {
+      "mtime": 1778070480000,
+      "size": 21553,
+      "lines": 722
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\skeleton.tsx": {
+      "mtime": 1778070480000,
+      "size": 279,
+      "lines": 14
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\sheet.tsx": {
+      "mtime": 1778070480000,
+      "size": 4423,
+      "lines": 139
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\ui\\table.tsx": {
+      "mtime": 1778070480000,
+      "size": 2406,
+      "lines": 117
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\config\\api-keys.tsx": {
+      "mtime": 1778070480000,
+      "size": 3686,
+      "lines": 88
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\config\\tunnel.tsx": {
+      "mtime": 1786026668746,
+      "size": 10418,
+      "lines": 223
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\config\\payloads.tsx": {
+      "mtime": 1786026902665,
+      "size": 5845,
+      "lines": 121
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\config\\models.tsx": {
+      "mtime": 1778070480000,
+      "size": 25586,
+      "lines": 477
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\config\\host.tsx": {
+      "mtime": 1778070480000,
+      "size": 19198,
+      "lines": 399
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\config\\page.tsx": {
+      "mtime": 1786026966931,
+      "size": 1401,
+      "lines": 35
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\config\\skills.tsx": {
+      "mtime": 1778070480000,
+      "size": 6966,
+      "lines": 160
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\config\\mcp.tsx": {
+      "mtime": 1778070480000,
+      "size": 35647,
+      "lines": 669
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\config\\tools.tsx": {
+      "mtime": 1778070480000,
+      "size": 7277,
+      "lines": 147
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\config\\providers.tsx": {
+      "mtime": 1778070480000,
+      "size": 13638,
+      "lines": 266
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\config\\prompts.tsx": {
+      "mtime": 1778070480000,
+      "size": 37630,
+      "lines": 711
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\shell.tsx": {
+      "mtime": 1778070480000,
+      "size": 352,
+      "lines": 10
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\message-list.tsx": {
+      "mtime": 1778070480000,
+      "size": 1431,
+      "lines": 37
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\official\\format.ts": {
+      "mtime": 1778070480000,
+      "size": 834,
+      "lines": 25
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\official\\messages.ts": {
+      "mtime": 1778070480000,
+      "size": 11390,
+      "lines": 241
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\official\\tools\\renderers\\bash-renderer.ts": {
+      "mtime": 1778070480000,
+      "size": 1752,
+      "lines": 44
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\official\\tools\\renderers\\default-renderer.ts": {
+      "mtime": 1778070480000,
+      "size": 3392,
+      "lines": 86
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\official\\tools\\renderer-registry.ts": {
+      "mtime": 1778070480000,
+      "size": 1773,
+      "lines": 46
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\official\\tools\\types.ts": {
+      "mtime": 1778070480000,
+      "size": 388,
+      "lines": 12
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\official\\tools\\index.ts": {
+      "mtime": 1778070480000,
+      "size": 756,
+      "lines": 21
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\official\\message-renderer-registry.ts": {
+      "mtime": 1778070480000,
+      "size": 709,
+      "lines": 22
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\official\\console-block.ts": {
+      "mtime": 1778070480000,
+      "size": 2419,
+      "lines": 64
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\official\\message-list-element.ts": {
+      "mtime": 1778070480000,
+      "size": 3585,
+      "lines": 96
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\official\\thinking-block.ts": {
+      "mtime": 1778070480000,
+      "size": 1678,
+      "lines": 44
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\cleanup-dialog.tsx": {
+      "mtime": 1786019306102,
+      "size": 7731,
+      "lines": 152
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\page.tsx": {
+      "mtime": 1778070480000,
+      "size": 61,
+      "lines": 2
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\detail-page.tsx": {
+      "mtime": 1785990968878,
+      "size": 31698,
+      "lines": 700
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\start-solver-dialog.tsx": {
+      "mtime": 1785999519241,
+      "size": 5303,
+      "lines": 120
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\types.ts": {
+      "mtime": 1778070480000,
+      "size": 7833,
+      "lines": 237
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\runtime\\list-page.tsx": {
+      "mtime": 1786019422294,
+      "size": 17465,
+      "lines": 340
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\challenge\\page.tsx": {
+      "mtime": 1786001105635,
+      "size": 98571,
+      "lines": 1709
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\challenge\\attack-flow.tsx": {
+      "mtime": 1778070480000,
+      "size": 97299,
+      "lines": 2044
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\dashboard\\page.tsx": {
+      "mtime": 1785999726457,
+      "size": 14214,
+      "lines": 309
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\components\\reports\\page.tsx": {
+      "mtime": 1786019715335,
+      "size": 35785,
+      "lines": 731
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\lib\\elk-layout.ts": {
+      "mtime": 1778070480000,
+      "size": 3735,
+      "lines": 105
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\lib\\api.ts": {
+      "mtime": 1786035465698,
+      "size": 21838,
+      "lines": 581
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\lib\\quick-import-draft.ts": {
+      "mtime": 1786036358504,
+      "size": 3844,
+      "lines": 94
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\lib\\utils.ts": {
+      "mtime": 1778070480000,
+      "size": 168,
+      "lines": 7
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\index.ts": {
+      "mtime": 1786033678036,
+      "size": 617,
+      "lines": 7
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\hooks\\use-runtime-status.ts": {
+      "mtime": 1785999258408,
+      "size": 3219,
+      "lines": 110
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\hooks\\use-mobile.ts": {
+      "mtime": 1778070480000,
+      "size": 565,
+      "lines": 20
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\hooks\\use-fetch.ts": {
+      "mtime": 1778070480000,
+      "size": 601,
+      "lines": 21
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\app.tsx": {
+      "mtime": 1786000503762,
+      "size": 12886,
+      "lines": 283
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\app.css": {
+      "mtime": 1778070480000,
+      "size": 6239,
+      "lines": 201
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\data\\app-nav.ts": {
+      "mtime": 1786027127964,
+      "size": 2562,
+      "lines": 79
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\main.tsx": {
+      "mtime": 1778070480000,
+      "size": 236,
+      "lines": 11
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\src\\types\\elkjs-lib.d.ts": {
+      "mtime": 1778070480000,
+      "size": 79,
+      "lines": 4
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\dist-test\\src\\server.js": {
+      "mtime": 1778070480000,
+      "size": 8987,
+      "lines": 10
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\dist-test\\index.html": {
+      "mtime": 1778070480000,
+      "size": 414,
+      "lines": 14
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\dist-test\\index-prym8kkf.css": {
+      "mtime": 1778070480000,
+      "size": 120920,
+      "lines": 2
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\dist-test\\index-dw2r2wk9.js": {
+      "mtime": 1778070480000,
+      "size": 562013,
+      "lines": 34
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\package.json": {
+      "mtime": 1778070480000,
+      "size": 1228,
+      "lines": 42
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\tsconfig.json": {
+      "mtime": 1778070480000,
+      "size": 479,
+      "lines": 20
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\components.json": {
+      "mtime": 1778070480000,
+      "size": 579,
+      "lines": 26
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-web\\build.ts": {
+      "mtime": 1778070480000,
+      "size": 318,
+      "lines": 17
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\evolve\\fitness.ts": {
+      "mtime": 1786000782839,
+      "size": 3242,
+      "lines": 103
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\evolve\\ingest-util.ts": {
+      "mtime": 1786000833460,
+      "size": 663,
+      "lines": 24
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\evolve\\mount.ts": {
+      "mtime": 1786017937831,
+      "size": 12411,
+      "lines": 323
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\evolve\\store.ts": {
+      "mtime": 1786018171002,
+      "size": 14287,
+      "lines": 376
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\evolve\\govern.ts": {
+      "mtime": 1786001089535,
+      "size": 11674,
+      "lines": 259
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\evolve\\types.ts": {
+      "mtime": 1786017915423,
+      "size": 5420,
+      "lines": 160
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\evolve\\index.ts": {
+      "mtime": 1786018112303,
+      "size": 7465,
+      "lines": 229
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\evolve\\validate.ts": {
+      "mtime": 1786001269017,
+      "size": 10119,
+      "lines": 239
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\evolve\\distill.ts": {
+      "mtime": 1786017979336,
+      "size": 8432,
+      "lines": 202
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\evolve\\sources.ts": {
+      "mtime": 1786000820259,
+      "size": 3076,
+      "lines": 92
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\evolve\\builtin-sources.ts": {
+      "mtime": 1786018139793,
+      "size": 7637,
+      "lines": 196
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\proxy\\solver-proxy-client.ts": {
+      "mtime": 1785305410865,
+      "size": 7486,
+      "lines": 245
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\strategies\\matcher.ts": {
+      "mtime": 1781689489783,
+      "size": 3298,
+      "lines": 87
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\strategies\\index.ts": {
+      "mtime": 1782888629110,
+      "size": 17976,
+      "lines": 406
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\providers\\custom.ts": {
+      "mtime": 1784877636030,
+      "size": 274,
+      "lines": 9
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\providers\\discovery.ts": {
+      "mtime": 1778070480000,
+      "size": 5677,
+      "lines": 149
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\providers\\zhipuai.ts": {
+      "mtime": 1785952177939,
+      "size": 5860,
+      "lines": 168
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\providers\\types.ts": {
+      "mtime": 1781761642870,
+      "size": 1440,
+      "lines": 52
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\providers\\kimi.ts": {
+      "mtime": 1784878321817,
+      "size": 5042,
+      "lines": 143
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\mcp\\index.ts": {
+      "mtime": 1778070480000,
+      "size": 5294,
+      "lines": 167
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\quick-import.test.ts": {
+      "mtime": 1786033301247,
+      "size": 2992,
+      "lines": 78
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\prompts\\builtin\\vuln-mining.md": {
+      "mtime": 1786033074877,
+      "size": 3752,
+      "lines": 87
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\prompts\\builtin\\kimi-security.md": {
+      "mtime": 1783415682167,
+      "size": 9049,
+      "lines": 171
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\prompts\\builtin\\code-audit.md": {
+      "mtime": 1786032830541,
+      "size": 5204,
+      "lines": 97
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\prompts\\builtin\\evasion.md": {
+      "mtime": 1786033522943,
+      "size": 4541,
+      "lines": 86
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\prompts\\builtin\\autonomous-pentest.md": {
+      "mtime": 1786034197277,
+      "size": 12089,
+      "lines": 274
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\prompts\\builtin\\CHALLENGE_PLANNER.md": {
+      "mtime": 1783415693868,
+      "size": 5496,
+      "lines": 123
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\prompts\\index.ts": {
+      "mtime": 1778070480000,
+      "size": 8813,
+      "lines": 240
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\submit-sub-agent-output.ts": {
+      "mtime": 1778070480000,
+      "size": 2764,
+      "lines": 57
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\document-finding.ts": {
+      "mtime": 1786022146040,
+      "size": 9576,
+      "lines": 204
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\pentest-output.ts": {
+      "mtime": 1778070480000,
+      "size": 17384,
+      "lines": 425
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\upload-webshell.test.ts": {
+      "mtime": 1786030456001,
+      "size": 7173,
+      "lines": 201
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\ingest-sub-agent-output.ts": {
+      "mtime": 1786022188667,
+      "size": 17397,
+      "lines": 389
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\security-kimi-search.reload.test.ts": {
+      "mtime": 1778070480000,
+      "size": 7745,
+      "lines": 243
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\deserialize-exploit.test.ts": {
+      "mtime": 1786030524332,
+      "size": 10874,
+      "lines": 315
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\src-tools.ts": {
+      "mtime": 1786019430510,
+      "size": 8680,
+      "lines": 176
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\upload-webshell.ts": {
+      "mtime": 1786025017361,
+      "size": 7754,
+      "lines": 157
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\index.ts": {
+      "mtime": 1786025312081,
+      "size": 2560,
+      "lines": 83
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\subagent.ts": {
+      "mtime": 1778070480000,
+      "size": 39368,
+      "lines": 843
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\challenge-tools.test.ts": {
+      "mtime": 1778070480000,
+      "size": 1577,
+      "lines": 60
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\pentest-workspace.ts": {
+      "mtime": 1778070480000,
+      "size": 14751,
+      "lines": 358
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\deserialize-exploit.ts": {
+      "mtime": 1786030268581,
+      "size": 10131,
+      "lines": 237
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\security-kimi-search.ts": {
+      "mtime": 1785937464389,
+      "size": 21556,
+      "lines": 613
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\security-kimi-search.test.ts": {
+      "mtime": 1778070480000,
+      "size": 3362,
+      "lines": 85
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\tools\\challenge-tools.ts": {
+      "mtime": 1778070480000,
+      "size": 3147,
+      "lines": 70
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\types.ts": {
+      "mtime": 1786034621832,
+      "size": 3868,
+      "lines": 140
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\index.ts": {
+      "mtime": 1786034649184,
+      "size": 74296,
+      "lines": 1725
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\quick-import.ts": {
+      "mtime": 1786030922302,
+      "size": 5253,
+      "lines": 133
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\payloads\\index.ts": {
+      "mtime": 1786024541140,
+      "size": 3194,
+      "lines": 87
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\payloads\\index.test.ts": {
+      "mtime": 1786028856169,
+      "size": 3864,
+      "lines": 93
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\builtin-assets.generated.ts": {
+      "mtime": 1786034426200,
+      "size": 94571,
+      "lines": 959
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\intranet-pentest\\references\\domain.md": {
+      "mtime": 1778070480000,
+      "size": 13815,
+      "lines": 348
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\intranet-pentest\\references\\redis-playbook.md": {
+      "mtime": 1786025024410,
+      "size": 17217,
+      "lines": 265
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\intranet-pentest\\references\\cloud-native.md": {
+      "mtime": 1778070480000,
+      "size": 10984,
+      "lines": 320
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\intranet-pentest\\references\\windows.md": {
+      "mtime": 1778070480000,
+      "size": 5177,
+      "lines": 157
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\intranet-pentest\\references\\linux.md": {
+      "mtime": 1778070480000,
+      "size": 8088,
+      "lines": 233
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\intranet-pentest\\references\\privilege-and-cred-sop.md": {
+      "mtime": 1786025174854,
+      "size": 3578,
+      "lines": 100
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\intranet-pentest\\references\\nps-api-template.md": {
+      "mtime": 1786024592793,
+      "size": 3154,
+      "lines": 88
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\intranet-pentest\\SKILL.md": {
+      "mtime": 1786025418271,
+      "size": 12877,
+      "lines": 231
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\SAML Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 11715,
+      "lines": 201
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Encoding Transformations\\README.md": {
+      "mtime": 1778070480000,
+      "size": 6019,
+      "lines": 112
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Type Juggling\\README.md": {
+      "mtime": 1778070480000,
+      "size": 9852,
+      "lines": 161
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\XPATH Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 2676,
+      "lines": 80
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\DNS Rebinding\\README.md": {
+      "mtime": 1778070480000,
+      "size": 4578,
+      "lines": 97
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\JSON Web Token\\README.md": {
+      "mtime": 1778070480000,
+      "size": 27653,
+      "lines": 542
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\SQL Injection\\DB2 Injection.md": {
+      "mtime": 1778070480000,
+      "size": 6551,
+      "lines": 135
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\SQL Injection\\SQLite Injection.md": {
+      "mtime": 1778070480000,
+      "size": 7540,
+      "lines": 156
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\SQL Injection\\MySQL Injection.md": {
+      "mtime": 1778070480000,
+      "size": 34743,
+      "lines": 776
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\SQL Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 32520,
+      "lines": 597
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\SQL Injection\\MSSQL Injection.md": {
+      "mtime": 1778070480000,
+      "size": 17263,
+      "lines": 444
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\SQL Injection\\SQLmap.md": {
+      "mtime": 1778070480000,
+      "size": 17824,
+      "lines": 350
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\SQL Injection\\PostgreSQL Injection.md": {
+      "mtime": 1778070480000,
+      "size": 12149,
+      "lines": 291
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\SQL Injection\\OracleSQL Injection.md": {
+      "mtime": 1778070480000,
+      "size": 12567,
+      "lines": 237
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\SQL Injection\\Cassandra Injection.md": {
+      "mtime": 1778070480000,
+      "size": 2098,
+      "lines": 58
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\SQL Injection\\BigQuery Injection.md": {
+      "mtime": 1778070480000,
+      "size": 3561,
+      "lines": 65
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Hidden Parameters\\README.md": {
+      "mtime": 1778070480000,
+      "size": 2457,
+      "lines": 51
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\XSS Injection\\3 - XSS Common WAF Bypass.md": {
+      "mtime": 1778070480000,
+      "size": 3139,
+      "lines": 121
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\XSS Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 29503,
+      "lines": 610
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\XSS Injection\\5 - XSS in Angular.md": {
+      "mtime": 1778070480000,
+      "size": 11346,
+      "lines": 344
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\XSS Injection\\4 - CSP Bypass.md": {
+      "mtime": 1778070480000,
+      "size": 7001,
+      "lines": 180
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\XSS Injection\\1 - XSS Filter Bypass.md": {
+      "mtime": 1778070480000,
+      "size": 17767,
+      "lines": 579
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\XSS Injection\\2 - XSS Polyglot.md": {
+      "mtime": 1778070480000,
+      "size": 4970,
+      "lines": 87
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Insecure Deserialization\\Node.md": {
+      "mtime": 1778070480000,
+      "size": 2313,
+      "lines": 56
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Insecure Deserialization\\Python.md": {
+      "mtime": 1778070480000,
+      "size": 5411,
+      "lines": 137
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Insecure Deserialization\\README.md": {
+      "mtime": 1778070480000,
+      "size": 4684,
+      "lines": 61
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Insecure Deserialization\\PHP.md": {
+      "mtime": 1778070480000,
+      "size": 15000,
+      "lines": 262
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Insecure Deserialization\\DotNET.md": {
+      "mtime": 1778070480000,
+      "size": 10716,
+      "lines": 186
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Insecure Deserialization\\Java.md": {
+      "mtime": 1778070480000,
+      "size": 18196,
+      "lines": 316
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Insecure Deserialization\\Ruby.md": {
+      "mtime": 1778070480000,
+      "size": 3795,
+      "lines": 95
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Insecure Deserialization\\Files\\ruby-serialize.yaml": {
+      "mtime": 1778070480000,
+      "size": 702,
+      "lines": 19
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Insecure Deserialization\\Files\\node-serialize.js": {
+      "mtime": 1778070480000,
+      "size": 228,
+      "lines": 5
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\LaTeX Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 3647,
+      "lines": 138
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\NoSQL Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 8245,
+      "lines": 248
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\File Inclusion\\README.md": {
+      "mtime": 1778070480000,
+      "size": 6709,
+      "lines": 146
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\File Inclusion\\LFI-to-RCE.md": {
+      "mtime": 1778070480000,
+      "size": 11654,
+      "lines": 304
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\File Inclusion\\Wrappers.md": {
+      "mtime": 1778070480000,
+      "size": 19823,
+      "lines": 276
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Mass Assignment\\README.md": {
+      "mtime": 1778070480000,
+      "size": 2405,
+      "lines": 41
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Cross-Site Request Forgery\\README.md": {
+      "mtime": 1778070480000,
+      "size": 8689,
+      "lines": 163
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Open Redirect\\README.md": {
+      "mtime": 1778070480000,
+      "size": 8087,
+      "lines": 186
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Tabnabbing\\README.md": {
+      "mtime": 1778070480000,
+      "size": 2294,
+      "lines": 42
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Insecure Direct Object References\\README.md": {
+      "mtime": 1778070480000,
+      "size": 7428,
+      "lines": 130
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Server Side Include Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 5435,
+      "lines": 76
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Reverse Proxy Misconfigurations\\README.md": {
+      "mtime": 1778070480000,
+      "size": 6940,
+      "lines": 166
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Business Logic Errors\\README.md": {
+      "mtime": 1778070480000,
+      "size": 6204,
+      "lines": 96
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Web Sockets\\README.md": {
+      "mtime": 1778070480000,
+      "size": 8034,
+      "lines": 172
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\LDAP Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 6632,
+      "lines": 175
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\API Key Leaks\\README.md": {
+      "mtime": 1778070480000,
+      "size": 5693,
+      "lines": 109
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\API Key Leaks\\IIS-Machine-Keys.md": {
+      "mtime": 1778070480000,
+      "size": 12233,
+      "lines": 208
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Server Side Request Forgery\\SSRF-Advanced-Exploitation.md": {
+      "mtime": 1778070480000,
+      "size": 7408,
+      "lines": 169
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Server Side Request Forgery\\README.md": {
+      "mtime": 1778070480000,
+      "size": 20069,
+      "lines": 465
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Server Side Request Forgery\\SSRF-Cloud-Instances.md": {
+      "mtime": 1778070480000,
+      "size": 11978,
+      "lines": 334
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Upload Insecure Files\\README.md": {
+      "mtime": 1778070480000,
+      "size": 20040,
+      "lines": 414
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Upload Insecure Files\\Extension HTML\\xss.html": {
+      "mtime": 1778070480000,
+      "size": 29,
+      "lines": 1
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Upload Insecure Files\\Configuration Apache .htaccess\\README.md": {
+      "mtime": 1778070480000,
+      "size": 3436,
+      "lines": 79
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\CORS Misconfiguration\\README.md": {
+      "mtime": 1778070480000,
+      "size": 10034,
+      "lines": 275
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\HTTP Parameter Pollution\\README.md": {
+      "mtime": 1778070480000,
+      "size": 4639,
+      "lines": 101
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Command Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 16680,
+      "lines": 477
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\XXE Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 28805,
+      "lines": 689
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\CRLF Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 5617,
+      "lines": 153
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\XS-Leak\\README.md": {
+      "mtime": 1778070480000,
+      "size": 10636,
+      "lines": 130
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Race Condition\\README.md": {
+      "mtime": 1778070480000,
+      "size": 8396,
+      "lines": 166
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Methodology and enumeration.md": {
+      "mtime": 1778070480000,
+      "size": 972,
+      "lines": 18
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Cobalt Strike - Cheatsheet.md": {
+      "mtime": 1778070480000,
+      "size": 3562,
+      "lines": 33
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Windows - Defenses.md": {
+      "mtime": 1778070480000,
+      "size": 2255,
+      "lines": 20
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Powershell - Cheatsheet.md": {
+      "mtime": 1778070480000,
+      "size": 2127,
+      "lines": 18
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Bind Shell Cheatsheet.md": {
+      "mtime": 1778070480000,
+      "size": 1183,
+      "lines": 14
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Container - Docker Pentest.md": {
+      "mtime": 1778070480000,
+      "size": 1531,
+      "lines": 15
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Cloud - Azure Pentest.md": {
+      "mtime": 1778070480000,
+      "size": 1003,
+      "lines": 13
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Linux - Persistence.md": {
+      "mtime": 1778070480000,
+      "size": 2186,
+      "lines": 19
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Container - Kubernetes Pentest.md": {
+      "mtime": 1778070480000,
+      "size": 779,
+      "lines": 10
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Linux - Privilege Escalation.md": {
+      "mtime": 1778070480000,
+      "size": 6661,
+      "lines": 51
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Windows - Download and Execute.md": {
+      "mtime": 1778070480000,
+      "size": 1804,
+      "lines": 18
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Escape Breakout.md": {
+      "mtime": 1778070480000,
+      "size": 1721,
+      "lines": 17
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Cloud - AWS Pentest.md": {
+      "mtime": 1778070480000,
+      "size": 1494,
+      "lines": 18
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Windows - Persistence.md": {
+      "mtime": 1778070480000,
+      "size": 5074,
+      "lines": 41
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\MSSQL Server - Cheatsheet.md": {
+      "mtime": 1778070480000,
+      "size": 9287,
+      "lines": 62
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Hash Cracking.md": {
+      "mtime": 1778070480000,
+      "size": 1332,
+      "lines": 16
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Network Discovery.md": {
+      "mtime": 1778070480000,
+      "size": 1329,
+      "lines": 15
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Web Attack Surface.md": {
+      "mtime": 1778070480000,
+      "size": 1306,
+      "lines": 13
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Linux - Evasion.md": {
+      "mtime": 1778070480000,
+      "size": 657,
+      "lines": 9
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Active Directory Attack.md": {
+      "mtime": 1778070480000,
+      "size": 5913,
+      "lines": 52
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Metasploit - Cheatsheet.md": {
+      "mtime": 1778070480000,
+      "size": 2488,
+      "lines": 24
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Reverse Shell Cheatsheet.md": {
+      "mtime": 1778070480000,
+      "size": 4923,
+      "lines": 44
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Windows - DPAPI.md": {
+      "mtime": 1778070480000,
+      "size": 977,
+      "lines": 10
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\HTML Smuggling.md": {
+      "mtime": 1778070480000,
+      "size": 440,
+      "lines": 7
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Windows - Using credentials.md": {
+      "mtime": 1778070480000,
+      "size": 3200,
+      "lines": 29
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Vulnerability Reports.md": {
+      "mtime": 1778070480000,
+      "size": 872,
+      "lines": 10
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Windows - Mimikatz.md": {
+      "mtime": 1778070480000,
+      "size": 2193,
+      "lines": 21
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Network Pivoting Techniques.md": {
+      "mtime": 1778070480000,
+      "size": 3581,
+      "lines": 30
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Office - Attacks.md": {
+      "mtime": 1778070480000,
+      "size": 4696,
+      "lines": 38
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Source Code Management.md": {
+      "mtime": 1778070480000,
+      "size": 1124,
+      "lines": 14
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Windows - AMSI Bypass.md": {
+      "mtime": 1778070480000,
+      "size": 2978,
+      "lines": 22
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Initial Access.md": {
+      "mtime": 1778070480000,
+      "size": 1015,
+      "lines": 12
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Methodology and Resources\\Windows - Privilege Escalation.md": {
+      "mtime": 1778070480000,
+      "size": 10555,
+      "lines": 69
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Java RMI\\README.md": {
+      "mtime": 1778070480000,
+      "size": 7152,
+      "lines": 146
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Dependency Confusion\\README.md": {
+      "mtime": 1778070480000,
+      "size": 2306,
+      "lines": 40
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\DOM Clobbering\\README.md": {
+      "mtime": 1778070480000,
+      "size": 4867,
+      "lines": 146
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\External Variable Modification\\README.md": {
+      "mtime": 1778070480000,
+      "size": 3692,
+      "lines": 99
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Brute Force Rate Limit\\README.md": {
+      "mtime": 1778070480000,
+      "size": 5937,
+      "lines": 148
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\CVE Exploits\\Log4Shell.md": {
+      "mtime": 1778070480000,
+      "size": 4665,
+      "lines": 108
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\CVE Exploits\\README.md": {
+      "mtime": 1778070480000,
+      "size": 5909,
+      "lines": 86
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\ORM Leak\\README.md": {
+      "mtime": 1778070480000,
+      "size": 7716,
+      "lines": 235
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Clickjacking\\README.md": {
+      "mtime": 1778070480000,
+      "size": 13022,
+      "lines": 257
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Server Side Template Injection\\ASP.md": {
+      "mtime": 1778070480000,
+      "size": 1285,
+      "lines": 35
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Server Side Template Injection\\Python.md": {
+      "mtime": 1778070480000,
+      "size": 18966,
+      "lines": 467
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Server Side Template Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 12105,
+      "lines": 229
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Server Side Template Injection\\PHP.md": {
+      "mtime": 1778070480000,
+      "size": 10588,
+      "lines": 347
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Server Side Template Injection\\Java.md": {
+      "mtime": 1778070480000,
+      "size": 22541,
+      "lines": 526
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Server Side Template Injection\\Ruby.md": {
+      "mtime": 1778070480000,
+      "size": 2694,
+      "lines": 92
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Server Side Template Injection\\JavaScript.md": {
+      "mtime": 1778070480000,
+      "size": 5488,
+      "lines": 173
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Server Side Template Injection\\Elixir.md": {
+      "mtime": 1778070480000,
+      "size": 2239,
+      "lines": 67
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Insecure Randomness\\README.md": {
+      "mtime": 1778070480000,
+      "size": 9688,
+      "lines": 210
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Web Cache Deception\\README.md": {
+      "mtime": 1778070480000,
+      "size": 8574,
+      "lines": 152
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Denial of Service\\README.md": {
+      "mtime": 1778070480000,
+      "size": 4747,
+      "lines": 102
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Virtual Hosts\\README.md": {
+      "mtime": 1778070480000,
+      "size": 3631,
+      "lines": 94
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Request Smuggling\\README.md": {
+      "mtime": 1778070480000,
+      "size": 8154,
+      "lines": 182
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\CSV Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 4175,
+      "lines": 93
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\OAuth Misconfiguration\\README.md": {
+      "mtime": 1778070480000,
+      "size": 5398,
+      "lines": 82
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Zip Slip\\README.md": {
+      "mtime": 1778070480000,
+      "size": 2377,
+      "lines": 49
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Client Side Path Traversal\\README.md": {
+      "mtime": 1778070480000,
+      "size": 5790,
+      "lines": 73
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\GraphQL Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 19339,
+      "lines": 402
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Account Takeover\\mfa-bypass.md": {
+      "mtime": 1778070480000,
+      "size": 3496,
+      "lines": 100
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Account Takeover\\README.md": {
+      "mtime": 1778070480000,
+      "size": 7315,
+      "lines": 188
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Insecure Management Interface\\README.md": {
+      "mtime": 1778070480000,
+      "size": 2511,
+      "lines": 43
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Prototype Pollution\\README.md": {
+      "mtime": 1778070480000,
+      "size": 10051,
+      "lines": 192
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Google Web Toolkit\\README.md": {
+      "mtime": 1778070480000,
+      "size": 2755,
+      "lines": 65
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Directory Traversal\\README.md": {
+      "mtime": 1778070480000,
+      "size": 12860,
+      "lines": 356
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\Regular Expression\\README.md": {
+      "mtime": 1778070480000,
+      "size": 3421,
+      "lines": 78
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\XSLT Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 9082,
+      "lines": 253
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\references\\CSS Injection\\README.md": {
+      "mtime": 1778070480000,
+      "size": 10431,
+      "lines": 200
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payloads-all-the-things\\SKILL.md": {
+      "mtime": 1778070480000,
+      "size": 3290,
+      "lines": 105
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\evasion-workflow\\SKILL.md": {
+      "mtime": 1786001469219,
+      "size": 2022,
+      "lines": 42
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\nuclei-skill\\references\\scan-workflows.md": {
+      "mtime": 1786030270021,
+      "size": 4913,
+      "lines": 203
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\nuclei-skill\\references\\custom-templates.md": {
+      "mtime": 1786031059109,
+      "size": 1904,
+      "lines": 39
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\nuclei-skill\\references\\tuning-and-output.md": {
+      "mtime": 1786030973735,
+      "size": 2735,
+      "lines": 71
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\nuclei-skill\\SKILL.md": {
+      "mtime": 1786031468072,
+      "size": 7081,
+      "lines": 140
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\nuclei-skill\\evals\\evals.json": {
+      "mtime": 1778070480000,
+      "size": 1093,
+      "lines": 24
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\remote-cmd-execution\\SKILL.md": {
+      "mtime": 1778070480000,
+      "size": 9180,
+      "lines": 237
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\agent-browser\\references\\video-recording.md": {
+      "mtime": 1778070480000,
+      "size": 3569,
+      "lines": 174
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\agent-browser\\references\\proxy-support.md": {
+      "mtime": 1778070480000,
+      "size": 4971,
+      "lines": 195
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\agent-browser\\references\\commands.md": {
+      "mtime": 1778070480000,
+      "size": 11484,
+      "lines": 296
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\agent-browser\\references\\profiling.md": {
+      "mtime": 1778070480000,
+      "size": 3405,
+      "lines": 121
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\agent-browser\\references\\session-management.md": {
+      "mtime": 1778070480000,
+      "size": 4337,
+      "lines": 194
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\agent-browser\\references\\snapshot-refs.md": {
+      "mtime": 1778070480000,
+      "size": 5377,
+      "lines": 220
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\agent-browser\\references\\authentication.md": {
+      "mtime": 1778070480000,
+      "size": 8432,
+      "lines": 304
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\agent-browser\\SKILL.md": {
+      "mtime": 1783415702592,
+      "size": 2631,
+      "lines": 57
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\php-payload-builder\\SKILL.md": {
+      "mtime": 1778070480000,
+      "size": 5186,
+      "lines": 154
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\jwt-oauth-token-attacks\\references\\oauth-attacks.md": {
+      "mtime": 1786031345738,
+      "size": 2128,
+      "lines": 68
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\jwt-oauth-token-attacks\\references\\jwt-attacks.md": {
+      "mtime": 1786031344482,
+      "size": 4728,
+      "lines": 165
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\jwt-oauth-token-attacks\\references\\token-leakage.md": {
+      "mtime": 1786031346992,
+      "size": 717,
+      "lines": 26
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\jwt-oauth-token-attacks\\SKILL.md": {
+      "mtime": 1786031636162,
+      "size": 6645,
+      "lines": 138
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\references\\tool-playbooks.md": {
+      "mtime": 1778070480000,
+      "size": 2228,
+      "lines": 89
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\references\\navigation.md": {
+      "mtime": 1778070480000,
+      "size": 8203,
+      "lines": 98
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\rcePayloads\\README.md": {
+      "mtime": 1778070480000,
+      "size": 99,
+      "lines": 5
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\SKILL.md": {
+      "mtime": 1778070480000,
+      "size": 5280,
+      "lines": 115
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\README.md": {
+      "mtime": 1778070480000,
+      "size": 9371,
+      "lines": 255
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\images\\README.MD": {
+      "mtime": 1778070480000,
+      "size": 8,
+      "lines": 2
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\XXEDicts\\README.MD": {
+      "mtime": 1778070480000,
+      "size": 2165,
+      "lines": 76
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\paramDict\\Arjun\\README.md": {
+      "mtime": 1778070480000,
+      "size": 2645,
+      "lines": 61
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\paramDict\\Arjun\\CHANGELOG.md": {
+      "mtime": 1778070480000,
+      "size": 629,
+      "lines": 26
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\passwordDict\\README.MD": {
+      "mtime": 1778070480000,
+      "size": 93,
+      "lines": 2
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\passwordDict\\RW_Password\\README.md": {
+      "mtime": 1778070480000,
+      "size": 1005,
+      "lines": 21
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\evals\\evals.json": {
+      "mtime": 1778070480000,
+      "size": 1309,
+      "lines": 24
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\ctfDict\\ctf-wscan\\README.md": {
+      "mtime": 1778070480000,
+      "size": 1141,
+      "lines": 54
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\routerDicts\\README.md": {
+      "mtime": 1778070480000,
+      "size": 3094,
+      "lines": 118
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\fuzz-dicts-navigator\\easyXssPayload\\README.md": {
+      "mtime": 1778070480000,
+      "size": 695,
+      "lines": 24
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\code-audit-workflow\\SKILL.md": {
+      "mtime": 1786001466687,
+      "size": 1961,
+      "lines": 39
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ffuf-skill\\references\\ffuf-web-params.md": {
+      "mtime": 1778070480000,
+      "size": 7085,
+      "lines": 243
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ffuf-skill\\SKILL.md": {
+      "mtime": 1778070480000,
+      "size": 10647,
+      "lines": 296
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\recon\\references\\vuln-class-matrix.md": {
+      "mtime": 1778070480000,
+      "size": 7366,
+      "lines": 50
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\recon\\SKILL.md": {
+      "mtime": 1778070480000,
+      "size": 4931,
+      "lines": 73
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\jwt-tool-skill\\references\\command-recipes.md": {
+      "mtime": 1778070480000,
+      "size": 2950,
+      "lines": 109
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\jwt-tool-skill\\SKILL.md": {
+      "mtime": 1778070480000,
+      "size": 11223,
+      "lines": 297
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\jwt-tool-skill\\evals\\evals.json": {
+      "mtime": 1778070480000,
+      "size": 1354,
+      "lines": 24
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\tch-headless-skill\\SKILL.md": {
+      "mtime": 1778070480000,
+      "size": 7318,
+      "lines": 166
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\tch-headless-skill\\evals\\evals.json": {
+      "mtime": 1778070480000,
+      "size": 1416,
+      "lines": 24
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\redis-webroot-rce\\SKILL.md": {
+      "mtime": 1778070480000,
+      "size": 8076,
+      "lines": 181
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ad-pentest\\references\\04-adcs.md": {
+      "mtime": 1778070480000,
+      "size": 10915,
+      "lines": 395
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ad-pentest\\references\\02-credential-attacks.md": {
+      "mtime": 1778070480000,
+      "size": 3112,
+      "lines": 128
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ad-pentest\\references\\08-acl-abuse.md": {
+      "mtime": 1778070480000,
+      "size": 7412,
+      "lines": 285
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ad-pentest\\references\\11-coerce-social.md": {
+      "mtime": 1786031025341,
+      "size": 6199,
+      "lines": 166
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ad-pentest\\references\\07-lateral-movement.md": {
+      "mtime": 1778070480000,
+      "size": 5333,
+      "lines": 203
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ad-pentest\\references\\01-recon-enum.md": {
+      "mtime": 1778070480000,
+      "size": 4959,
+      "lines": 209
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ad-pentest\\references\\09-delegation.md": {
+      "mtime": 1778070480000,
+      "size": 5686,
+      "lines": 188
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ad-pentest\\references\\03-relay-poison.md": {
+      "mtime": 1786031022521,
+      "size": 3950,
+      "lines": 123
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ad-pentest\\references\\05-mssql.md": {
+      "mtime": 1778070480000,
+      "size": 3573,
+      "lines": 149
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ad-pentest\\references\\10-domain-trust.md": {
+      "mtime": 1778070480000,
+      "size": 4618,
+      "lines": 162
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ad-pentest\\references\\06-privesc.md": {
+      "mtime": 1786031023924,
+      "size": 3443,
+      "lines": 94
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ad-pentest\\SKILL.md": {
+      "mtime": 1786031511446,
+      "size": 15225,
+      "lines": 327
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\vuln-mining-workflow\\SKILL.md": {
+      "mtime": 1786001467953,
+      "size": 1917,
+      "lines": 36
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ssrf-server-side-request-forgery\\references\\internal-service-exploitation.md": {
+      "mtime": 1786031975089,
+      "size": 1345,
+      "lines": 37
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ssrf-server-side-request-forgery\\references\\cloud-metadata.md": {
+      "mtime": 1786031971142,
+      "size": 2378,
+      "lines": 60
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ssrf-server-side-request-forgery\\references\\confirmation-methodology.md": {
+      "mtime": 1786031976331,
+      "size": 1375,
+      "lines": 34
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ssrf-server-side-request-forgery\\references\\ip-bypass.md": {
+      "mtime": 1786031972400,
+      "size": 1869,
+      "lines": 60
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ssrf-server-side-request-forgery\\references\\url-scheme-attacks.md": {
+      "mtime": 1786031973774,
+      "size": 2054,
+      "lines": 53
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ssrf-server-side-request-forgery\\SKILL.md": {
+      "mtime": 1786032070571,
+      "size": 5342,
+      "lines": 121
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\ssrf-server-side-request-forgery\\SCENARIOS.md": {
+      "mtime": 1778070480000,
+      "size": 7461,
+      "lines": 227
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-playbook\\references\\proxy-pool.md": {
+      "mtime": 1786027688172,
+      "size": 3495,
+      "lines": 110
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-playbook\\references\\captcha-bypass.md": {
+      "mtime": 1786027357325,
+      "size": 1755,
+      "lines": 58
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-playbook\\references\\java-deserialization.md": {
+      "mtime": 1786027354872,
+      "size": 1646,
+      "lines": 43
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-playbook\\references\\waf-bypass.md": {
+      "mtime": 1786027356093,
+      "size": 1911,
+      "lines": 63
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-playbook\\references\\method-catalog.md": {
+      "mtime": 1786027353647,
+      "size": 2250,
+      "lines": 56
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-playbook\\SKILL.md": {
+      "mtime": 1786034415631,
+      "size": 2545,
+      "lines": 35
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\known-product-exploit\\SKILL.md": {
+      "mtime": 1778070480000,
+      "size": 8560,
+      "lines": 236
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\lfi-rfi\\README.md": {
+      "mtime": 1778070480000,
+      "size": 346,
+      "lines": 13
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\lfi-rfi\\fuzzing.md": {
+      "mtime": 1778070480000,
+      "size": 423,
+      "lines": 27
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\lfi-rfi\\overview.md": {
+      "mtime": 1778070480000,
+      "size": 718,
+      "lines": 28
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\ssrf\\README.md": {
+      "mtime": 1778070480000,
+      "size": 357,
+      "lines": 14
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\ssrf\\fuzzing.md": {
+      "mtime": 1778070480000,
+      "size": 538,
+      "lines": 27
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\ssrf\\overview.md": {
+      "mtime": 1778070480000,
+      "size": 715,
+      "lines": 29
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\SKILL.md": {
+      "mtime": 1778070480000,
+      "size": 4184,
+      "lines": 91
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\rce\\README.md": {
+      "mtime": 1778070480000,
+      "size": 351,
+      "lines": 13
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\rce\\fuzzing.md": {
+      "mtime": 1778070480000,
+      "size": 404,
+      "lines": 27
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\rce\\overview.md": {
+      "mtime": 1778070480000,
+      "size": 666,
+      "lines": 30
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\README.md": {
+      "mtime": 1778070480000,
+      "size": 1025,
+      "lines": 40
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\xss\\README.md": {
+      "mtime": 1778070480000,
+      "size": 394,
+      "lines": 15
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\xss\\fuzzing.md": {
+      "mtime": 1778070480000,
+      "size": 657,
+      "lines": 43
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\xss\\overview.md": {
+      "mtime": 1778070480000,
+      "size": 965,
+      "lines": 32
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\deserialization\\README.md": {
+      "mtime": 1778070480000,
+      "size": 369,
+      "lines": 13
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\deserialization\\fuzzing.md": {
+      "mtime": 1778070480000,
+      "size": 506,
+      "lines": 25
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\deserialization\\overview.md": {
+      "mtime": 1778070480000,
+      "size": 746,
+      "lines": 29
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\idor\\README.md": {
+      "mtime": 1778070480000,
+      "size": 292,
+      "lines": 13
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\idor\\fuzzing.md": {
+      "mtime": 1778070480000,
+      "size": 483,
+      "lines": 25
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\idor\\overview.md": {
+      "mtime": 1778070480000,
+      "size": 704,
+      "lines": 27
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\xxe\\README.md": {
+      "mtime": 1778070480000,
+      "size": 297,
+      "lines": 13
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\xxe\\fuzzing.md": {
+      "mtime": 1778070480000,
+      "size": 367,
+      "lines": 25
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\xxe\\overview.md": {
+      "mtime": 1778070480000,
+      "size": 766,
+      "lines": 33
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\evals\\evals.json": {
+      "mtime": 1778070480000,
+      "size": 1338,
+      "lines": 24
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\ssti\\README.md": {
+      "mtime": 1778070480000,
+      "size": 330,
+      "lines": 14
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\ssti\\fuzzing.md": {
+      "mtime": 1778070480000,
+      "size": 448,
+      "lines": 24
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\ssti\\overview.md": {
+      "mtime": 1778070480000,
+      "size": 650,
+      "lines": 30
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\jwt\\README.md": {
+      "mtime": 1778070480000,
+      "size": 316,
+      "lines": 14
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\jwt\\fuzzing.md": {
+      "mtime": 1778070480000,
+      "size": 470,
+      "lines": 28
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\jwt\\overview.md": {
+      "mtime": 1778070480000,
+      "size": 619,
+      "lines": 33
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\sqli\\README.md": {
+      "mtime": 1778070480000,
+      "size": 383,
+      "lines": 15
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\sqli\\fuzzing.md": {
+      "mtime": 1778070480000,
+      "size": 655,
+      "lines": 36
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\pentest-fuzz-skill\\sqli\\overview.md": {
+      "mtime": 1778070480000,
+      "size": 843,
+      "lines": 34
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\payload-research\\SKILL.md": {
+      "mtime": 1778070480000,
+      "size": 1926,
+      "lines": 47
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\server-side.md": {
+      "mtime": 1778070480000,
+      "size": 34048,
+      "lines": 773
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\server-side-deser.md": {
+      "mtime": 1778070480000,
+      "size": 15442,
+      "lines": 326
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\server-side-advanced.md": {
+      "mtime": 1778070480000,
+      "size": 31109,
+      "lines": 758
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\server-side-exec-2.md": {
+      "mtime": 1778070480000,
+      "size": 29126,
+      "lines": 614
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\cves.md": {
+      "mtime": 1778070480000,
+      "size": 13986,
+      "lines": 336
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\auth-jwt.md": {
+      "mtime": 1778070480000,
+      "size": 6625,
+      "lines": 154
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\node-and-prototype.md": {
+      "mtime": 1778070480000,
+      "size": 6842,
+      "lines": 201
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\client-side-advanced.md": {
+      "mtime": 1778070480000,
+      "size": 31307,
+      "lines": 654
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\client-side.md": {
+      "mtime": 1778070480000,
+      "size": 19394,
+      "lines": 490
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\server-side-exec.md": {
+      "mtime": 1778070480000,
+      "size": 18566,
+      "lines": 412
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\sql-injection.md": {
+      "mtime": 1778070480000,
+      "size": 27329,
+      "lines": 576
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\auth-and-access.md": {
+      "mtime": 1778070480000,
+      "size": 33758,
+      "lines": 747
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\field-notes.md": {
+      "mtime": 1778070480000,
+      "size": 35825,
+      "lines": 483
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\server-side-advanced-2.md": {
+      "mtime": 1778070480000,
+      "size": 26297,
+      "lines": 560
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\references\\auth-infra.md": {
+      "mtime": 1778070480000,
+      "size": 14210,
+      "lines": 320
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\builtin\\targeted-pentest\\SKILL.md": {
+      "mtime": 1778070480000,
+      "size": 7301,
+      "lines": 92
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\skills\\index.ts": {
+      "mtime": 1778070480000,
+      "size": 5441,
+      "lines": 141
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\config\\index.test.ts": {
+      "mtime": 1778070480000,
+      "size": 41402,
+      "lines": 1016
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\runtime\\runtime.test.ts": {
+      "mtime": 1778070480000,
+      "size": 13959,
+      "lines": 322
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\runtime\\helpers.ts": {
+      "mtime": 1785952843067,
+      "size": 31021,
+      "lines": 728
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\runtime\\runtime.ts": {
+      "mtime": 1786035416195,
+      "size": 102698,
+      "lines": 2214
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\runtime\\types.ts": {
+      "mtime": 1786018653764,
+      "size": 5197,
+      "lines": 148
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\runtime\\control-cli.ts": {
+      "mtime": 1786020915035,
+      "size": 15068,
+      "lines": 325
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\rtk-rewrite.ts": {
+      "mtime": 1778070480000,
+      "size": 1832,
+      "lines": 50
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\account-guard.test.ts": {
+      "mtime": 1785500818551,
+      "size": 13669,
+      "lines": 391
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\account-guard-patterns.ts": {
+      "mtime": 1785500927639,
+      "size": 23536,
+      "lines": 705
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\pentest-compaction.ts": {
+      "mtime": 1786018071230,
+      "size": 6357,
+      "lines": 159
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\account-guard.ts": {
+      "mtime": 1785500701364,
+      "size": 7198,
+      "lines": 164
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\pentest-compaction.test.ts": {
+      "mtime": 1786018267899,
+      "size": 8351,
+      "lines": 209
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\scope-guard.ts": {
+      "mtime": 1786018612531,
+      "size": 17025,
+      "lines": 337
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\challenge-observer\\tools.ts": {
+      "mtime": 1778070480000,
+      "size": 20473,
+      "lines": 473
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\challenge-observer\\observer-store.ts": {
+      "mtime": 1778070480000,
+      "size": 4721,
+      "lines": 134
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\challenge-observer\\observer-agent.ts": {
+      "mtime": 1785937443163,
+      "size": 18272,
+      "lines": 429
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\challenge-observer\\observer-loop.test.ts": {
+      "mtime": 1778070480000,
+      "size": 11420,
+      "lines": 248
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\challenge-observer\\types.ts": {
+      "mtime": 1782888721644,
+      "size": 1091,
+      "lines": 47
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\challenge-observer\\board-format.ts": {
+      "mtime": 1778070480000,
+      "size": 2156,
+      "lines": 51
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\challenge-observer\\ralph-loop.ts": {
+      "mtime": 1778070480000,
+      "size": 4327,
+      "lines": 88
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\challenge-observer\\index.ts": {
+      "mtime": 1778070480000,
+      "size": 1474,
+      "lines": 39
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\challenge-observer\\observer-loop.ts": {
+      "mtime": 1782888704647,
+      "size": 16701,
+      "lines": 404
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\challenge-observer\\observer-agent.test.ts": {
+      "mtime": 1778070480000,
+      "size": 7286,
+      "lines": 192
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\extension\\large-tool-result.ts": {
+      "mtime": 1778070480000,
+      "size": 4280,
+      "lines": 123
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\rpc\\rpc-server.ts": {
+      "mtime": 1785869105469,
+      "size": 15558,
+      "lines": 441
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\rpc\\rpc-types.ts": {
+      "mtime": 1785321948983,
+      "size": 2644,
+      "lines": 61
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\rpc\\rpc-server.test.ts": {
+      "mtime": 1778070480000,
+      "size": 4668,
+      "lines": 127
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\rpc\\jsonl.ts": {
+      "mtime": 1778070480000,
+      "size": 1082,
+      "lines": 39
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\session.test.ts": {
+      "mtime": 1778070480000,
+      "size": 5586,
+      "lines": 139
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\board-store.ts": {
+      "mtime": 1778070480000,
+      "size": 3843,
+      "lines": 108
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\session.ts": {
+      "mtime": 1786018786794,
+      "size": 10544,
+      "lines": 244
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\solver\\cli.ts": {
+      "mtime": 1778070480000,
+      "size": 1555,
+      "lines": 55
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\api-client.ts": {
+      "mtime": 1778070480000,
+      "size": 7627,
+      "lines": 217
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\host-bridge-client.ts": {
+      "mtime": 1778070480000,
+      "size": 1845,
+      "lines": 62
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\manager.test.ts": {
+      "mtime": 1778070480000,
+      "size": 24724,
+      "lines": 635
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\manager.ts": {
+      "mtime": 1785937165828,
+      "size": 84784,
+      "lines": 1821
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\stats.ts": {
+      "mtime": 1778070480000,
+      "size": 18699,
+      "lines": 428
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\store.ts": {
+      "mtime": 1785937130874,
+      "size": 10613,
+      "lines": 275
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\memory.test.ts": {
+      "mtime": 1778070480000,
+      "size": 5495,
+      "lines": 146
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\host-bridge-handler.test.ts": {
+      "mtime": 1778070480000,
+      "size": 5025,
+      "lines": 116
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\api-client.test.ts": {
+      "mtime": 1778070480000,
+      "size": 1597,
+      "lines": 47
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\host-bridge-handler.ts": {
+      "mtime": 1778070480000,
+      "size": 11066,
+      "lines": 258
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\index.ts": {
+      "mtime": 1778070480000,
+      "size": 244,
+      "lines": 10
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\store.test.ts": {
+      "mtime": 1778070480000,
+      "size": 3876,
+      "lines": 108
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\knowledge-store.ts": {
+      "mtime": 1781689156163,
+      "size": 3051,
+      "lines": 92
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\stats.test.ts": {
+      "mtime": 1778070480000,
+      "size": 11479,
+      "lines": 260
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\memory.ts": {
+      "mtime": 1778070480000,
+      "size": 14944,
+      "lines": 395
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\env.ts": {
+      "mtime": 1786019203597,
+      "size": 699,
+      "lines": 12
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\attack-timeline.ts": {
+      "mtime": 1778070480000,
+      "size": 16294,
+      "lines": 435
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\host-bridge-types.ts": {
+      "mtime": 1786019149108,
+      "size": 642,
+      "lines": 21
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\challenge\\attack-chain.ts": {
+      "mtime": 1781689148404,
+      "size": 4250,
+      "lines": 106
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\tunnel\\manager.ts": {
+      "mtime": 1786026165952,
+      "size": 4488,
+      "lines": 138
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\tunnel\\token.ts": {
+      "mtime": 1786022652903,
+      "size": 2020,
+      "lines": 58
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\tunnel\\index.ts": {
+      "mtime": 1786026211116,
+      "size": 2888,
+      "lines": 98
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\tunnel\\tunnel.test.ts": {
+      "mtime": 1786027097334,
+      "size": 5041,
+      "lines": 139
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\tunnel\\auth-proxy.ts": {
+      "mtime": 1786023546857,
+      "size": 7851,
+      "lines": 225
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\tunnel\\localtunnel.ts": {
+      "mtime": 1786022984845,
+      "size": 2251,
+      "lines": 68
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\assets.d.ts": {
+      "mtime": 1778070480000,
+      "size": 675,
+      "lines": 40
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\planner\\index.ts": {
+      "mtime": 1781754003292,
+      "size": 283,
+      "lines": 5
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\planner\\graph.ts": {
+      "mtime": 1781753978847,
+      "size": 8529,
+      "lines": 234
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\planner\\prioritizer.ts": {
+      "mtime": 1781753997331,
+      "size": 4302,
+      "lines": 121
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\index.ts": {
+      "mtime": 1786026252069,
+      "size": 5224,
+      "lines": 131
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\agents\\decision-engine.ts": {
+      "mtime": 1782888539572,
+      "size": 14323,
+      "lines": 378
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\agents\\reflector.ts": {
+      "mtime": 1781754026484,
+      "size": 6309,
+      "lines": 154
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\src\\context\\compressor.ts": {
+      "mtime": 1781754043155,
+      "size": 3850,
+      "lines": 102
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\package.json": {
+      "mtime": 1786023349095,
+      "size": 732,
+      "lines": 28
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\tsconfig.json": {
+      "mtime": 1778070480000,
+      "size": 449,
+      "lines": 19
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\core\\test-prompt-session.ts": {
+      "mtime": 1786019174626,
+      "size": 1556,
+      "lines": 32
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\server.ts": {
+      "mtime": 1786035289755,
+      "size": 514179,
+      "lines": 9578
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\proxy\\pool-manager.ts": {
+      "mtime": 1785310736395,
+      "size": 13770,
+      "lines": 511
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\proxy\\ban-detector.ts": {
+      "mtime": 1785870232467,
+      "size": 11007,
+      "lines": 363
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\proxy\\config-store.ts": {
+      "mtime": 1785305262862,
+      "size": 2995,
+      "lines": 104
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\proxy\\http-client.ts": {
+      "mtime": 1785870279223,
+      "size": 14879,
+      "lines": 420
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\vulnerability\\point-verifier.ts": {
+      "mtime": 1784703352780,
+      "size": 7759,
+      "lines": 212
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\index.html": {
+      "mtime": 1781677418192,
+      "size": 583,
+      "lines": 18
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\self-healing\\restart.ts": {
+      "mtime": 1783478378276,
+      "size": 3896,
+      "lines": 126
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\self-healing\\bypass.ts": {
+      "mtime": 1783478394144,
+      "size": 6289,
+      "lines": 185
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\self-healing\\watchdog.ts": {
+      "mtime": 1786036518832,
+      "size": 21936,
+      "lines": 578
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\priority-queue.ts": {
+      "mtime": 1783492166197,
+      "size": 9481,
+      "lines": 323
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\safety-guard.ts": {
+      "mtime": 1786028188670,
+      "size": 26170,
+      "lines": 729
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\persistence\\checkpoint.ts": {
+      "mtime": 1783478413848,
+      "size": 5145,
+      "lines": 178
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\persistence\\recovery.ts": {
+      "mtime": 1786036504023,
+      "size": 5461,
+      "lines": 157
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\safety-audit.ts": {
+      "mtime": 1784539127764,
+      "size": 5336,
+      "lines": 187
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\persistence.ts": {
+      "mtime": 1786034985451,
+      "size": 10880,
+      "lines": 321
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\decision\\fallback.ts": {
+      "mtime": 1783490772355,
+      "size": 14861,
+      "lines": 387
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\decision\\heuristics.ts": {
+      "mtime": 1783483818444,
+      "size": 9137,
+      "lines": 243
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\decision\\planner.ts": {
+      "mtime": 1786022931511,
+      "size": 45335,
+      "lines": 1053
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\tool-registry.ts": {
+      "mtime": 1783478168516,
+      "size": 15648,
+      "lines": 377
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\scan-profile.ts": {
+      "mtime": 1785743208659,
+      "size": 9293,
+      "lines": 298
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\builtin-probes.ts": {
+      "mtime": 1783505472491,
+      "size": 21339,
+      "lines": 607
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\orchestrator.ts": {
+      "mtime": 1786036382012,
+      "size": 172867,
+      "lines": 3591
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\solver-checkpoint.ts": {
+      "mtime": 1783607558745,
+      "size": 8848,
+      "lines": 289
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\task-manager.ts": {
+      "mtime": 1783508134093,
+      "size": 9721,
+      "lines": 313
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\phases\\recon.ts": {
+      "mtime": 1786036357310,
+      "size": 18594,
+      "lines": 413
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\phases\\verification.ts": {
+      "mtime": 1786036561243,
+      "size": 6263,
+      "lines": 175
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\phases\\vulnerability.ts": {
+      "mtime": 1786036450887,
+      "size": 16867,
+      "lines": 366
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\phases\\exploitation.ts": {
+      "mtime": 1786028332512,
+      "size": 10017,
+      "lines": 261
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\phases\\reporting.ts": {
+      "mtime": 1783505698749,
+      "size": 33581,
+      "lines": 770
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\solver-dedup.ts": {
+      "mtime": 1783607501449,
+      "size": 7167,
+      "lines": 200
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\report\\generator.ts": {
+      "mtime": 1783478630440,
+      "size": 5504,
+      "lines": 160
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\report\\templates\\technical-details.md": {
+      "mtime": 1783478644580,
+      "size": 1252,
+      "lines": 72
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\report\\templates\\remediation.md": {
+      "mtime": 1783478658612,
+      "size": 2460,
+      "lines": 91
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\report\\templates\\executive-summary.md": {
+      "mtime": 1783478638156,
+      "size": 1270,
+      "lines": 50
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\index.ts": {
+      "mtime": 1783582778331,
+      "size": 4877,
+      "lines": 159
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\llm-analyzer.ts": {
+      "mtime": 1783505788076,
+      "size": 9290,
+      "lines": 251
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\feedback-loop.ts": {
+      "mtime": 1786021817267,
+      "size": 14215,
+      "lines": 353
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\logger.ts": {
+      "mtime": 1783493792735,
+      "size": 2344,
+      "lines": 73
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous\\resource-manager.ts": {
+      "mtime": 1786019036512,
+      "size": 12734,
+      "lines": 343
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\config\\company-store.ts": {
+      "mtime": 1786033423475,
+      "size": 2814,
+      "lines": 61
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\config\\enterprise-boundary.ts": {
+      "mtime": 1786023029851,
+      "size": 18276,
+      "lines": 387
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\config\\boundary-parser.ts": {
+      "mtime": 1786020134363,
+      "size": 7585,
+      "lines": 175
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\c2\\cleanup-registry.ts": {
+      "mtime": 1786019060152,
+      "size": 5889,
+      "lines": 158
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\c2\\orchestrator.ts": {
+      "mtime": 1786022494806,
+      "size": 13053,
+      "lines": 305
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\c2\\types.ts": {
+      "mtime": 1786018821856,
+      "size": 6014,
+      "lines": 189
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\c2\\playbooks\\host-enum.ts": {
+      "mtime": 1786019179937,
+      "size": 15883,
+      "lines": 361
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\c2\\playbooks\\analyzers.ts": {
+      "mtime": 1786019357891,
+      "size": 18511,
+      "lines": 341
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\c2\\index.ts": {
+      "mtime": 1786020882131,
+      "size": 956,
+      "lines": 27
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\c2\\aggressor-client.ts": {
+      "mtime": 1786018927176,
+      "size": 8200,
+      "lines": 222
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\c2\\config-store.ts": {
+      "mtime": 1786018884428,
+      "size": 1497,
+      "lines": 48
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\monitor\\DashboardOverview.tsx": {
+      "mtime": 1783209385410,
+      "size": 2820,
+      "lines": 48
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\monitor\\page.tsx": {
+      "mtime": 1784538428114,
+      "size": 30362,
+      "lines": 531
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\monitor\\CompressionControls.tsx": {
+      "mtime": 1783209398429,
+      "size": 7022,
+      "lines": 137
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\monitor\\SwConnectionStatus.tsx": {
+      "mtime": 1784541831351,
+      "size": 9929,
+      "lines": 249
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\monitor\\SwStatus.tsx": {
+      "mtime": 1784538397895,
+      "size": 12067,
+      "lines": 274
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\lateral\\page.tsx": {
+      "mtime": 1783361497022,
+      "size": 21303,
+      "lines": 365
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\proxy\\proxy-pool-manager.tsx": {
+      "mtime": 1785322091247,
+      "size": 29654,
+      "lines": 711
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\recovery\\SafetyGatekeeper.tsx": {
+      "mtime": 1784541275653,
+      "size": 6581,
+      "lines": 184
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\recovery\\RecoveryCard.tsx": {
+      "mtime": 1782999750643,
+      "size": 9279,
+      "lines": 207
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\recovery\\SafetyConfirmDialog.tsx": {
+      "mtime": 1784539207346,
+      "size": 13066,
+      "lines": 296
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\recovery\\RecoveryPage.tsx": {
+      "mtime": 1782999727501,
+      "size": 26015,
+      "lines": 454
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\captcha\\CaptchaDialog.tsx": {
+      "mtime": 1782989071383,
+      "size": 7771,
+      "lines": 200
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\captcha\\CaptchaStatus.tsx": {
+      "mtime": 1782989076406,
+      "size": 2050,
+      "lines": 45
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\autonomous\\AutonomousDashboard.tsx": {
+      "mtime": 1786036197174,
+      "size": 113135,
+      "lines": 2004
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\autonomous\\TaskCard.tsx": {
+      "mtime": 1783591010964,
+      "size": 9348,
+      "lines": 217
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\switch.tsx": {
+      "mtime": 1781666606623,
+      "size": 1711,
+      "lines": 33
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\scroll-area.tsx": {
+      "mtime": 1781666606364,
+      "size": 1614,
+      "lines": 54
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\textarea.tsx": {
+      "mtime": 1781666606108,
+      "size": 846,
+      "lines": 19
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\label.tsx": {
+      "mtime": 1781666606343,
+      "size": 508,
+      "lines": 19
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\separator.tsx": {
+      "mtime": 1781666606078,
+      "size": 549,
+      "lines": 26
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\slider.tsx": {
+      "mtime": 1781666606452,
+      "size": 1142,
+      "lines": 23
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\json-editor-dialog.tsx": {
+      "mtime": 1781666606532,
+      "size": 2469,
+      "lines": 65
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\badge.tsx": {
+      "mtime": 1781666606652,
+      "size": 1929,
+      "lines": 53
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\dropdown-menu.tsx": {
+      "mtime": 1781666606312,
+      "size": 8726,
+      "lines": 267
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\card.tsx": {
+      "mtime": 1781666606592,
+      "size": 2645,
+      "lines": 104
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\select.tsx": {
+      "mtime": 1781666606287,
+      "size": 6721,
+      "lines": 123
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\collapsible.tsx": {
+      "mtime": 1781666606476,
+      "size": 699,
+      "lines": 16
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\tabs.tsx": {
+      "mtime": 1781666606199,
+      "size": 3487,
+      "lines": 81
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\input.tsx": {
+      "mtime": 1781666606508,
+      "size": 1044,
+      "lines": 21
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\tooltip.tsx": {
+      "mtime": 1781666606255,
+      "size": 2850,
+      "lines": 67
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\button.tsx": {
+      "mtime": 1781666606136,
+      "size": 3304,
+      "lines": 43
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\dialog.tsx": {
+      "mtime": 1781666606563,
+      "size": 3972,
+      "lines": 103
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\sidebar.tsx": {
+      "mtime": 1781666606395,
+      "size": 21553,
+      "lines": 722
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\skeleton.tsx": {
+      "mtime": 1781666606224,
+      "size": 279,
+      "lines": 14
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\sheet.tsx": {
+      "mtime": 1781666606168,
+      "size": 4423,
+      "lines": 139
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\ui\\table.tsx": {
+      "mtime": 1781666606424,
+      "size": 2406,
+      "lines": 117
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\config\\api-keys.tsx": {
+      "mtime": 1781666606759,
+      "size": 3686,
+      "lines": 88
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\config\\scanners.tsx": {
+      "mtime": 1782215117967,
+      "size": 10253,
+      "lines": 215
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\config\\tunnel.tsx": {
+      "mtime": 1786035230382,
+      "size": 10129,
+      "lines": 214
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\config\\models.tsx": {
+      "mtime": 1781751919942,
+      "size": 27853,
+      "lines": 515
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\config\\host.tsx": {
+      "mtime": 1781676342249,
+      "size": 11338,
+      "lines": 200
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\config\\page.tsx": {
+      "mtime": 1786035335182,
+      "size": 1254,
+      "lines": 32
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\config\\skills.tsx": {
+      "mtime": 1781666606872,
+      "size": 6966,
+      "lines": 160
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\config\\mcp.tsx": {
+      "mtime": 1781666606936,
+      "size": 35647,
+      "lines": 669
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\config\\tools.tsx": {
+      "mtime": 1781752664179,
+      "size": 16561,
+      "lines": 301
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\config\\token-config.tsx": {
+      "mtime": 1783209562028,
+      "size": 5643,
+      "lines": 115
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\config\\providers.tsx": {
+      "mtime": 1784878295031,
+      "size": 45188,
+      "lines": 638
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\config\\prompts.tsx": {
+      "mtime": 1781666606811,
+      "size": 37630,
+      "lines": 711
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\shell.tsx": {
+      "mtime": 1781666607036,
+      "size": 352,
+      "lines": 10
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\message-list.tsx": {
+      "mtime": 1781666607082,
+      "size": 1431,
+      "lines": 37
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\RestoreDialog.tsx": {
+      "mtime": 1784742413508,
+      "size": 4980,
+      "lines": 112
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\official\\format.ts": {
+      "mtime": 1781666607152,
+      "size": 834,
+      "lines": 25
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\official\\messages.ts": {
+      "mtime": 1781691653068,
+      "size": 11838,
+      "lines": 256
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\official\\tools\\renderers\\bash-renderer.ts": {
+      "mtime": 1781666607284,
+      "size": 1752,
+      "lines": 44
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\official\\tools\\renderers\\default-renderer.ts": {
+      "mtime": 1781666607312,
+      "size": 3392,
+      "lines": 86
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\official\\tools\\renderer-registry.ts": {
+      "mtime": 1781666607376,
+      "size": 1773,
+      "lines": 46
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\official\\tools\\types.ts": {
+      "mtime": 1781666607348,
+      "size": 388,
+      "lines": 12
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\official\\tools\\index.ts": {
+      "mtime": 1781666607239,
+      "size": 756,
+      "lines": 21
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\official\\message-renderer-registry.ts": {
+      "mtime": 1781666607400,
+      "size": 709,
+      "lines": 22
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\official\\console-block.ts": {
+      "mtime": 1781752565781,
+      "size": 2694,
+      "lines": 77
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\official\\message-list-element.ts": {
+      "mtime": 1781691608389,
+      "size": 3751,
+      "lines": 103
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\official\\thinking-block.ts": {
+      "mtime": 1781752684178,
+      "size": 1999,
+      "lines": 59
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\page.tsx": {
+      "mtime": 1781666607007,
+      "size": 61,
+      "lines": 2
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\detail-page.tsx": {
+      "mtime": 1785325856749,
+      "size": 46307,
+      "lines": 930
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\types.ts": {
+      "mtime": 1784711290941,
+      "size": 8052,
+      "lines": 243
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\runtime\\list-page.tsx": {
+      "mtime": 1784881763065,
+      "size": 26739,
+      "lines": 516
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\c2\\page.tsx": {
+      "mtime": 1786022577681,
+      "size": 34592,
+      "lines": 511
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\challenge\\page.tsx": {
+      "mtime": 1783207997676,
+      "size": 104183,
+      "lines": 1793
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\challenge\\attack-flow.tsx": {
+      "mtime": 1783361569835,
+      "size": 97791,
+      "lines": 2058
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\browser\\session-card.tsx": {
+      "mtime": 1782987454144,
+      "size": 4429,
+      "lines": 97
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\browser\\page.tsx": {
+      "mtime": 1782987473865,
+      "size": 14656,
+      "lines": 274
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\browser\\verification-modal.tsx": {
+      "mtime": 1784635466836,
+      "size": 10048,
+      "lines": 232
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\browser\\BrowserConsole.tsx": {
+      "mtime": 1783479608096,
+      "size": 43466,
+      "lines": 790
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\evasion\\page.tsx": {
+      "mtime": 1786001063292,
+      "size": 14050,
+      "lines": 253
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\miniapp\\page.tsx": {
+      "mtime": 1783211222122,
+      "size": 8275,
+      "lines": 203
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\miniapp\\UploadZone.tsx": {
+      "mtime": 1783211140180,
+      "size": 8422,
+      "lines": 258
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\miniapp\\StatsCard.tsx": {
+      "mtime": 1783211145525,
+      "size": 2030,
+      "lines": 78
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\miniapp\\TaskList.tsx": {
+      "mtime": 1783211165140,
+      "size": 9013,
+      "lines": 241
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\miniapp\\TaskDetail.tsx": {
+      "mtime": 1783211200584,
+      "size": 17158,
+      "lines": 434
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\vuln-mining\\page.tsx": {
+      "mtime": 1786001014606,
+      "size": 9877,
+      "lines": 185
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\assets\\findings-detail-dialog.tsx": {
+      "mtime": 1783209541080,
+      "size": 16714,
+      "lines": 291
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\assets\\page.tsx": {
+      "mtime": 1783209530360,
+      "size": 11474,
+      "lines": 207
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\enterprise\\CompanyDetail.tsx": {
+      "mtime": 1786035103847,
+      "size": 42900,
+      "lines": 759
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\enterprise\\SRCManager.tsx": {
+      "mtime": 1784705860141,
+      "size": 15109,
+      "lines": 345
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\enterprise\\BoundaryConfig.tsx": {
+      "mtime": 1786019329114,
+      "size": 9438,
+      "lines": 278
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\scan\\InterfaceScanner.tsx": {
+      "mtime": 1783209320700,
+      "size": 36692,
+      "lines": 576
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\reports\\page.tsx": {
+      "mtime": 1785950015824,
+      "size": 49292,
+      "lines": 768
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\code-audit\\page.tsx": {
+      "mtime": 1786018650462,
+      "size": 12512,
+      "lines": 245
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\memory\\page.tsx": {
+      "mtime": 1783209647690,
+      "size": 10948,
+      "lines": 176
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\composer\\page.tsx": {
+      "mtime": 1781749709784,
+      "size": 52427,
+      "lines": 786
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\components\\easm\\page.tsx": {
+      "mtime": 1786036620551,
+      "size": 53255,
+      "lines": 939
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\mcp-servers\\ffuf-fuzzer.ts": {
+      "mtime": 1781689026078,
+      "size": 6202,
+      "lines": 147
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\mcp-servers\\mcp-protocol.ts": {
+      "mtime": 1781688976538,
+      "size": 2407,
+      "lines": 70
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\mcp-servers\\code-audit.ts": {
+      "mtime": 1786001333053,
+      "size": 11395,
+      "lines": 237
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\mcp-servers\\httpx-prober.ts": {
+      "mtime": 1781689056452,
+      "size": 4979,
+      "lines": 105
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\mcp-servers\\captcha-solver.ts": {
+      "mtime": 1786033020474,
+      "size": 18301,
+      "lines": 405
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\mcp-servers\\browser-automation.ts": {
+      "mtime": 1786034494082,
+      "size": 26396,
+      "lines": 617
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\mcp-servers\\dalfox-xss.ts": {
+      "mtime": 1781689070737,
+      "size": 4740,
+      "lines": 104
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\mcp-servers\\vuln-mining.ts": {
+      "mtime": 1786001285150,
+      "size": 8635,
+      "lines": 171
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\mcp-servers\\katana-spider.ts": {
+      "mtime": 1781689089726,
+      "size": 6353,
+      "lines": 156
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\mcp-servers\\subfinder-enum.ts": {
+      "mtime": 1781689039376,
+      "size": 4215,
+      "lines": 102
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\mcp-servers\\nuclei-scanner.ts": {
+      "mtime": 1781689005794,
+      "size": 5771,
+      "lines": 146
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\mcp-servers\\evasion.ts": {
+      "mtime": 1786001432294,
+      "size": 11982,
+      "lines": 268
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\tools\\captcha-tool.ts": {
+      "mtime": 1786036398742,
+      "size": 24031,
+      "lines": 617
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\rules\\captcha-rules.ts": {
+      "mtime": 1786025697960,
+      "size": 10075,
+      "lines": 315
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\rules\\js-sensitive-rules.ts": {
+      "mtime": 1782209877749,
+      "size": 4534,
+      "lines": 158
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\rules\\ctf-platform-evidence.ts": {
+      "mtime": 1785743048364,
+      "size": 7485,
+      "lines": 142
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\rules\\prompt-augment.ts": {
+      "mtime": 1785743084096,
+      "size": 6527,
+      "lines": 161
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\rules\\miniapp-sensitive-rules.ts": {
+      "mtime": 1782214674088,
+      "size": 21583,
+      "lines": 608
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\rules\\captcha-tracker.ts": {
+      "mtime": 1786036573468,
+      "size": 22908,
+      "lines": 634
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\rules\\safety-rules.ts": {
+      "mtime": 1786027696471,
+      "size": 17535,
+      "lines": 531
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\server\\token-usage.ts": {
+      "mtime": 1786025647971,
+      "size": 2529,
+      "lines": 62
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\server\\code-audit.ts": {
+      "mtime": 1786021105468,
+      "size": 11692,
+      "lines": 236
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\server\\vuln-mining.ts": {
+      "mtime": 1786019001041,
+      "size": 6863,
+      "lines": 168
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\server\\evasion.ts": {
+      "mtime": 1786021913111,
+      "size": 11461,
+      "lines": 259
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\checkpoints\\cleanup.ts": {
+      "mtime": 1782989118614,
+      "size": 2999,
+      "lines": 120
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\checkpoints\\recovery.ts": {
+      "mtime": 1782989112512,
+      "size": 5364,
+      "lines": 171
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\checkpoints\\index.ts": {
+      "mtime": 1782989120222,
+      "size": 113,
+      "lines": 6
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\checkpoints\\storage.ts": {
+      "mtime": 1782989099959,
+      "size": 12901,
+      "lines": 440
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\lib\\elk-layout.ts": {
+      "mtime": 1781666607796,
+      "size": 3735,
+      "lines": 105
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\lib\\api.ts": {
+      "mtime": 1786034842398,
+      "size": 60148,
+      "lines": 1750
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\lib\\sw-api.ts": {
+      "mtime": 1784538364752,
+      "size": 8164,
+      "lines": 276
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\lib\\ddddocr-solver.ts": {
+      "mtime": 1786030818063,
+      "size": 11589,
+      "lines": 330
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\lib\\utils.ts": {
+      "mtime": 1781666607860,
+      "size": 168,
+      "lines": 7
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\lib\\browser-control.ts": {
+      "mtime": 1783209414345,
+      "size": 3814,
+      "lines": 112
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\lib\\sw-bridge.ts": {
+      "mtime": 1784635454115,
+      "size": 16976,
+      "lines": 599
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\lib\\miniapp-unpacker.ts": {
+      "mtime": 1783214382173,
+      "size": 25650,
+      "lines": 790
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\lib\\ocr-engine.ts": {
+      "mtime": 1784538479144,
+      "size": 16533,
+      "lines": 492
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\browser\\playwright-engine.ts": {
+      "mtime": 1786034124034,
+      "size": 11788,
+      "lines": 302
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\browser\\verification-bus.ts": {
+      "mtime": 1782987369295,
+      "size": 5635,
+      "lines": 185
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\browser\\session-store.ts": {
+      "mtime": 1782987051112,
+      "size": 5215,
+      "lines": 188
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\browser\\challenge-detector.ts": {
+      "mtime": 1786033603600,
+      "size": 9073,
+      "lines": 189
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\browser\\ai-vision.ts": {
+      "mtime": 1782987358557,
+      "size": 9326,
+      "lines": 270
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\browser\\intervention-bridge.ts": {
+      "mtime": 1783479482416,
+      "size": 7787,
+      "lines": 232
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\report\\reproduce-report.ts": {
+      "mtime": 1786023527716,
+      "size": 31486,
+      "lines": 721
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\index.ts": {
+      "mtime": 1781666607720,
+      "size": 59,
+      "lines": 2
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\hooks\\useCaptcha.ts": {
+      "mtime": 1782989056093,
+      "size": 5767,
+      "lines": 172
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\hooks\\use-mobile.ts": {
+      "mtime": 1781666607640,
+      "size": 565,
+      "lines": 20
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\hooks\\useSafety.ts": {
+      "mtime": 1784542080842,
+      "size": 9166,
+      "lines": 257
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\hooks\\use-fetch.ts": {
+      "mtime": 1781760300415,
+      "size": 698,
+      "lines": 24
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\hooks\\use-event-source-reconnect.ts": {
+      "mtime": 1784633977390,
+      "size": 6774,
+      "lines": 194
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\hooks\\useMiniapp.ts": {
+      "mtime": 1783211116916,
+      "size": 8486,
+      "lines": 297
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\cli\\safety-respond.ts": {
+      "mtime": 1785831041459,
+      "size": 13000,
+      "lines": 382
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\app.tsx": {
+      "mtime": 1786025433780,
+      "size": 24494,
+      "lines": 441
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\security\\boundary-checker.ts": {
+      "mtime": 1786022253828,
+      "size": 10080,
+      "lines": 310
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\__tests__\\api.test.ts": {
+      "mtime": 1785831067647,
+      "size": 4525,
+      "lines": 139
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\app.css": {
+      "mtime": 1781676199244,
+      "size": 6218,
+      "lines": 206
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\data\\app-nav.ts": {
+      "mtime": 1786035516155,
+      "size": 3739,
+      "lines": 116
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\data\\agent-nodes.ts": {
+      "mtime": 1781751292045,
+      "size": 23756,
+      "lines": 369
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\main.tsx": {
+      "mtime": 1784538404377,
+      "size": 752,
+      "lines": 23
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\exploit\\router.ts": {
+      "mtime": 1782987550416,
+      "size": 6455,
+      "lines": 126
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\types\\elkjs-lib.d.ts": {
+      "mtime": 1781666607952,
+      "size": 79,
+      "lines": 4
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\types\\miniapp.ts": {
+      "mtime": 1783211087980,
+      "size": 2809,
+      "lines": 105
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\types\\proxy.ts": {
+      "mtime": 1785304524075,
+      "size": 2327,
+      "lines": 104
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\server-standalone.ts": {
+      "mtime": 1785831044018,
+      "size": 27054,
+      "lines": 648
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\autonomous-worker.ts": {
+      "mtime": 1786034951884,
+      "size": 21998,
+      "lines": 569
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\scanners\\miniapp-scanner.ts": {
+      "mtime": 1783214441442,
+      "size": 23126,
+      "lines": 735
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\scanners\\js-scanner.ts": {
+      "mtime": 1782211858260,
+      "size": 14020,
+      "lines": 455
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\scanners\\api-scanner.ts": {
+      "mtime": 1782209977508,
+      "size": 17024,
+      "lines": 544
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\easm\\store.ts": {
+      "mtime": 1786025815970,
+      "size": 16678,
+      "lines": 421
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\easm\\types.ts": {
+      "mtime": 1786025984899,
+      "size": 1802,
+      "lines": 74
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\easm\\diff.ts": {
+      "mtime": 1786036751368,
+      "size": 6697,
+      "lines": 168
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\src\\easm\\pipeline.ts": {
+      "mtime": 1786028266254,
+      "size": 16164,
+      "lines": 361
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\index.html": {
+      "mtime": 1781762307377,
+      "size": 541,
+      "lines": 17
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\stop.ts": {
+      "mtime": 1785846241964,
+      "size": 2275,
+      "lines": 66
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\package.json": {
+      "mtime": 1785831045318,
+      "size": 1830,
+      "lines": 59
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\tsconfig.json": {
+      "mtime": 1781690829266,
+      "size": 505,
+      "lines": 21
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\dev.ts": {
+      "mtime": 1785849199697,
+      "size": 4847,
+      "lines": 147
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\components.json": {
+      "mtime": 1781666828087,
+      "size": 579,
+      "lines": 26
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\proxy.ts": {
+      "mtime": 1785831035041,
+      "size": 4554,
+      "lines": 155
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\public\\sw.js": {
+      "mtime": 1785831038946,
+      "size": 42829,
+      "lines": 1312
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\dev-server.ts": {
+      "mtime": 1785831042746,
+      "size": 11439,
+      "lines": 351
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\vite.config.ts": {
+      "mtime": 1785837708591,
+      "size": 525,
+      "lines": 26
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\start-vite.ts": {
+      "mtime": 1781773767810,
+      "size": 665,
+      "lines": 28
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\start-prod.ts": {
+      "mtime": 1781776974181,
+      "size": 117,
+      "lines": 4
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\packages\\ui-pentest\\build.ts": {
+      "mtime": 1781686715160,
+      "size": 395,
+      "lines": 17
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\scripts\\generate-builtin-assets.ts": {
+      "mtime": 1778070480000,
+      "size": 3481,
+      "lines": 88
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\scripts\\install.ts": {
+      "mtime": 1778070480000,
+      "size": 1297,
+      "lines": 40
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\scripts\\test-glm-sdk.ts": {
+      "mtime": 1786018607806,
+      "size": 3693,
+      "lines": 94
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\scripts\\build.ts": {
+      "mtime": 1786022084609,
+      "size": 3946,
+      "lines": 105
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\scripts\\devlog-hook.mjs": {
+      "mtime": 1786017811996,
+      "size": 8474,
+      "lines": 254
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\docs\\security-whitepaper.md": {
+      "mtime": 1785947402625,
+      "size": 35901,
+      "lines": 640
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\docs\\第二届腾讯云黑客松智能渗透挑战赛MCP接入文档.md": {
+      "mtime": 1778070480000,
+      "size": 21076,
+      "lines": 521
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\docs\\features-and-tools.md": {
+      "mtime": 1786036060760,
+      "size": 20608,
+      "lines": 444
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\docs\\code-audit-report.md": {
+      "mtime": 1785999691085,
+      "size": 21125,
+      "lines": 240
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\docs\\第二届腾讯云黑客松智能渗透挑战赛API文档.md": {
+      "mtime": 1778070480000,
+      "size": 11700,
+      "lines": 469
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\docs\\new-modules-outline.md": {
+      "mtime": 1786036175957,
+      "size": 17509,
+      "lines": 243
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\AGENTS.md": {
+      "mtime": 1785937198546,
+      "size": 5464,
+      "lines": 175
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\CLAUDE.md": {
+      "mtime": 1778070480000,
+      "size": 94,
+      "lines": 2
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\ARCHITECTURE.md": {
+      "mtime": 1778070480000,
+      "size": 5219,
+      "lines": 117
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\package.json": {
+      "mtime": 1786032516906,
+      "size": 1508,
+      "lines": 36
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\bunfig.toml": {
+      "mtime": 1778070480000,
+      "size": 49,
+      "lines": 3
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\tsconfig.json": {
+      "mtime": 1786033228041,
+      "size": 912,
+      "lines": 25
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\docker-compose.yml": {
+      "mtime": 1786018825896,
+      "size": 1614,
+      "lines": 55
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\Dockerfile": {
+      "mtime": 1784266807669,
+      "size": 1528,
+      "lines": 46
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\.dockerignore": {
+      "mtime": 1781578493602,
+      "size": 83,
+      "lines": 9
+    },
+    "\\\\wsl$\\Ubuntu\\home\\kali\\BreachWeave-main\\.gitignore": {
+      "mtime": 1786036232805,
+      "size": 625,
+      "lines": 50
+    }
+  },
+  "lastRun": "2026-08-06 17:19:50 UTC"
+}

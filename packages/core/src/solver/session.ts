@@ -1,0 +1,243 @@
+import { createAgentSession, SessionManager } from "@mariozechner/pi-coding-agent"
+import type { AgentSession, CreateAgentSessionOptions, ExtensionFactory } from "@mariozechner/pi-coding-agent"
+import { mkdir } from "node:fs/promises"
+import { ConfigManager } from "../config/index"
+import type { PromptFile } from "../config/prompts/index"
+import type { SolverInitPayload } from "./rpc/rpc-types"
+import { solverDir, solverSessionDir, solverWorkspaceDir } from "../runtime/types"
+import { challengeObserverExtension } from "./extension/challenge-observer/index"
+import { pentestCompactionExtension } from "./extension/pentest-compaction"
+import { scopeGuardExtension } from "./extension/scope-guard"
+import type { ScopeGuardMode } from "./extension/scope-guard"
+import { accountGuardExtension } from "./extension/account-guard"
+import { largeToolResultExtension } from "./extension/large-tool-result"
+import { readRunPolicy } from "../config/tools/pentest-workspace"
+
+export interface SolverSession {
+    session: AgentSession
+    sessionDir: string
+    workspaceDir: string
+}
+
+export interface SubagentSession {
+    session: AgentSession
+    baseDir: string
+    sessionDir: string
+    workspaceDir: string
+}
+
+export type SolverStartupDebugValue = string | number | boolean | null | undefined | SolverStartupDebugValue[] | { [key: string]: SolverStartupDebugValue }
+
+export interface SolverStartupSnapshot {
+    createdAt: number
+    init: SolverInitPayload
+    prompt: PromptFile
+    paths: { solverDir: string; sessionDir: string; workspaceDir: string }
+    sessionOptions: SolverStartupDebugValue
+}
+
+export interface SubagentStartupSnapshot {
+    createdAt: number
+    init: { promptName: string; task: string; parentToolCallId?: string; step?: number }
+    prompt: PromptFile
+    paths: { subagentDir: string; sessionDir: string; workspaceDir: string }
+    sessionOptions: SolverStartupDebugValue
+}
+
+function readInjectedPath(name: string): string | undefined {
+    const value = process.env[name]?.trim()
+    return value ? value : undefined
+}
+
+export function buildSolverStartupSnapshot(
+    init: SolverInitPayload,
+    prompt: PromptFile,
+    sessionOpts: CreateAgentSessionOptions,
+    paths: { solverDir: string; sessionDir: string; workspaceDir: string },
+): SolverStartupSnapshot {
+    return {
+        createdAt: Date.now(),
+        init,
+        prompt,
+        paths,
+        sessionOptions: sanitizeForDebug(sessionOpts),
+    }
+}
+
+export function buildSubagentStartupSnapshot(
+    promptName: string,
+    task: string,
+    parentToolCallId: string | undefined,
+    step: number | undefined,
+    prompt: PromptFile,
+    sessionOpts: CreateAgentSessionOptions,
+    paths: { subagentDir: string; sessionDir: string; workspaceDir: string },
+): SubagentStartupSnapshot {
+    return {
+        createdAt: Date.now(),
+        init: { promptName, task, parentToolCallId, step },
+        prompt,
+        paths,
+        sessionOptions: sanitizeForDebug(sessionOpts),
+    }
+}
+
+function sanitizeForDebug(value: unknown, depth = 0): SolverStartupDebugValue {
+    if (value == null) return value
+    if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") return value
+    if (typeof value === "function") return `[Function ${value.name || "anonymous"}]`
+    if (depth >= 4) return `[${value.constructor?.name || "Object"}]`
+
+    if (Array.isArray(value)) {
+        return value.map((item) => sanitizeForDebug(item, depth + 1))
+    }
+
+    if (typeof value === "object") {
+        const entries = Object.entries(value as Record<string, unknown>)
+        if (entries.length === 0) return `[${value.constructor?.name || "Object"}]`
+
+        return Object.fromEntries(entries.map(([key, item]) => [key, sanitizeForDebug(item, depth + 1)]))
+    }
+
+    return String(value)
+}
+
+/**
+ * Create an AgentSession configured for a solver.
+ * Resolves prompt config, prepares directories, returns the session.
+ * Caller is responsible for sending prompts and disposing.
+ */
+export async function createSolverSession(init: SolverInitPayload): Promise<SolverSession> {
+    const config = await ConfigManager.getInstance()
+
+    const workspaceDir = readInjectedPath("TCH_SOLVER_WORKSPACE") ?? solverWorkspaceDir(init.solverId)
+    const sessionDir = readInjectedPath("TCH_SOLVER_SESSION_DIR") ?? solverSessionDir(init.solverId)
+    const baseDir = readInjectedPath("TCH_SOLVER_BASE_DIR") ?? solverDir(init.solverId)
+    const startupPath = readInjectedPath("TCH_SOLVER_STARTUP_PATH") ?? `${baseDir}/startup.json`
+    await mkdir(baseDir, { recursive: true })
+    await mkdir(sessionDir, { recursive: true })
+    await mkdir(workspaceDir, { recursive: true })
+
+    const prompt = await config.getPrompt(init.promptName)
+    if (!prompt) {
+        throw new Error(`prompt not found: ${init.promptName}`)
+    }
+    if (prompt.meta.isSubagent) {
+        throw new Error(`subagent prompt cannot be started as solver: ${init.promptName}`)
+    }
+
+    const observerEnabled = prompt.meta.observerEnabled === true
+    const promptModel = typeof prompt.meta.model === "string" && prompt.meta.model.trim() ? prompt.meta.model.trim() : undefined
+    const observerModel = typeof prompt.meta.observerModel === "string" && prompt.meta.observerModel.trim() ? prompt.meta.observerModel.trim() : promptModel
+
+    const hostSettings = await config.getHostSettings()
+    const safetyMode = hostSettings.safety?.enabled === true ? (hostSettings.safety?.mode ?? "enforce") : undefined
+
+    // 主求解器 scopeGuard 用 audit 模式：仅观测+告警，不阻断（保护现有 pentest 流程）。
+    // largeToolResultEntry 截断 >32k 的工具结果到 .tool-results/ 溢出文件，防止上下文被大输出挤爆。
+    // 注：esafetyMode 的 accountGuard 仍按原逻辑条件挂载。
+    // 显式提取 ScopeGuardMode 类型是为了在 audit/enforce 之间切换时获得编译期保护。
+    const mainScopeGuardMode: ScopeGuardMode = "audit"
+    const extensions = [
+        largeToolResultExtension({ workspaceRoot: workspaceDir }),
+        challengeObserverExtension({ observerEnabled, observerModel }),
+        scopeGuardExtension({ workspaceRoot: workspaceDir, agentRole: "main", mode: mainScopeGuardMode }),
+        pentestCompactionExtension(),
+        ...(safetyMode ? [accountGuardExtension({ workspaceRoot: workspaceDir, mode: safetyMode, agentRole: "main" })] : []),
+    ]
+
+    const sessionOpts = await config.resolvePromptSession(init.promptName, extensions)
+    if (!sessionOpts) {
+        throw new Error(`prompt not found: ${init.promptName}`)
+    }
+    const startupSnapshot = buildSolverStartupSnapshot(init, prompt, sessionOpts, {
+        solverDir: baseDir,
+        sessionDir,
+        workspaceDir,
+    })
+    await Bun.write(startupPath, JSON.stringify(startupSnapshot, null, 2))
+
+    const { session } = await createAgentSession({
+        ...sessionOpts,
+        cwd: workspaceDir,
+        sessionManager: SessionManager.create(workspaceDir, sessionDir),
+    })
+    await session.bindExtensions({})
+
+    return { session, sessionDir, workspaceDir }
+}
+
+export async function createSubagentSession(promptName: string, task: string): Promise<SubagentSession> {
+    const solverWorkspace = process.env.TCH_SOLVER_WORKSPACE?.trim()
+    if (!solverWorkspace) {
+        throw new Error("TCH_SOLVER_WORKSPACE is required for subagent sessions")
+    }
+
+    const config = await ConfigManager.getInstance()
+    const prompt = await config.getPrompt(promptName)
+    if (!prompt) {
+        throw new Error(`prompt not found: ${promptName}`)
+    }
+    if (prompt.meta.isSubagent !== true) {
+        throw new Error(`prompt is not a subagent: ${promptName}`)
+    }
+
+    const baseDir = process.cwd()
+    const sessionDir = `${baseDir}/session`
+    const workspaceDir = solverWorkspace
+    const parentToolCallId = process.env.TCH_SUBAGENT_PARENT_TOOL_CALL_ID?.trim() || undefined
+    const stepValue = process.env.TCH_SUBAGENT_STEP?.trim()
+    const step = stepValue && Number.isFinite(Number(stepValue)) ? Number(stepValue) : undefined
+    await mkdir(baseDir, { recursive: true })
+    await mkdir(sessionDir, { recursive: true })
+    await mkdir(workspaceDir, { recursive: true })
+
+    const hostSettings = await config.getHostSettings()
+    const safetyMode = hostSettings.safety?.enabled === true ? (hostSettings.safety?.mode ?? "enforce") : undefined
+
+    // 子 agent scopeGuard 用 enforce 模式 + 探索预算（按 run-policy.max_tool_calls[role]）。
+    // promptName → 角色映射：subagent prompt 名通常为 recon/targeted-pentest/payload-research/custom。
+    // 读取 run-policy 拿到该角色的 max_tool_calls；读不到则不设上限（maxToolCalls undefined → 跳过预算块）。
+    const subagentScopeGuardMode: ScopeGuardMode = "enforce"
+    const policyRole = (promptName as string).trim() as "recon" | "targeted-pentest" | "payload-research" | "custom"
+    let subagentMaxToolCalls: number | undefined
+    try {
+        const policy = await readRunPolicy(workspaceDir)
+        subagentMaxToolCalls = policyRole ? policy.max_tool_calls[policyRole] : undefined
+    } catch {
+        // run-policy 尚未初始化（非 pentest 子 agent 场景）→ 不强制预算
+    }
+
+    const extensionFactories: ExtensionFactory[] = [
+        largeToolResultExtension({ workspaceRoot: workspaceDir }),
+        pentestCompactionExtension(),
+        scopeGuardExtension({
+            workspaceRoot: workspaceDir,
+            agentRole: "subagent",
+            mode: subagentScopeGuardMode,
+            ...(subagentMaxToolCalls !== undefined ? { maxToolCalls: subagentMaxToolCalls } : {}),
+        }),
+        ...(safetyMode ? [accountGuardExtension({ workspaceRoot: workspaceDir, mode: safetyMode, agentRole: "subagent" })] : []),
+    ]
+
+    const sessionOpts = await config.resolvePromptSession(promptName, extensionFactories)
+    if (!sessionOpts) {
+        throw new Error(`prompt not found: ${promptName}`)
+    }
+
+    const startupSnapshot = buildSubagentStartupSnapshot(promptName, task, parentToolCallId, step, prompt, sessionOpts, {
+        subagentDir: baseDir,
+        sessionDir,
+        workspaceDir,
+    })
+    await Bun.write(`${baseDir}/startup.json`, JSON.stringify(startupSnapshot, null, 2))
+
+    const { session } = await createAgentSession({
+        ...sessionOpts,
+        cwd: workspaceDir,
+        sessionManager: SessionManager.create(workspaceDir, sessionDir),
+    })
+    await session.bindExtensions({})
+
+    return { session, baseDir, sessionDir, workspaceDir }
+}
