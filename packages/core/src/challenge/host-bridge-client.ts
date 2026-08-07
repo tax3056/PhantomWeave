@@ -17,7 +17,14 @@ function serializeJsonLine(value: unknown): string {
     return `${JSON.stringify(value)}\n`
 }
 
-export async function requestHostBridge<T>(action: HostBridgeAction, params: unknown): Promise<T> {
+/**
+ * 向宿主发起一次 host_bridge 请求并 await 回复（容器内 stdio JSONL RPC）。
+ *
+ * @param timeoutMs 超时毫秒，默认 30_000。审批类长操作（safety_check_request）
+ *   须传更长的超时（如 600_000），对齐 safety-guard 的 confirmationTimeoutMs，
+ *   否则 IPC 30s 先超时→误拒（人在决策但 IPC 已 reject）。
+ */
+export async function requestHostBridge<T>(action: HostBridgeAction, params: unknown, timeoutMs: number = 30_000): Promise<T> {
     const requestId = crypto.randomUUID()
     const event: HostBridgeRequestEvent = {
         type: "host_bridge_request",
@@ -30,7 +37,7 @@ export async function requestHostBridge<T>(action: HostBridgeAction, params: unk
         const timer = setTimeout(() => {
             pendingRequests.delete(requestId)
             reject(new Error(`host bridge timeout: ${action}`))
-        }, 30_000)
+        }, timeoutMs)
 
         pendingRequests.set(requestId, {
             resolve: (value) => resolve(value as T),

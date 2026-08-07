@@ -10,7 +10,9 @@ import { pentestCompactionExtension } from "./extension/pentest-compaction"
 import { scopeGuardExtension } from "./extension/scope-guard"
 import type { ScopeGuardMode } from "./extension/scope-guard"
 import { accountGuardExtension } from "./extension/account-guard"
+import { approvalGateExtension } from "./extension/approval-gate"
 import { largeToolResultExtension } from "./extension/large-tool-result"
+import { toolCallLogExtension } from "./extension/tool-log"
 import { readRunPolicy } from "../config/tools/pentest-workspace"
 
 export interface SolverSession {
@@ -131,17 +133,26 @@ export async function createSolverSession(init: SolverInitPayload): Promise<Solv
     const observerModel = typeof prompt.meta.observerModel === "string" && prompt.meta.observerModel.trim() ? prompt.meta.observerModel.trim() : promptModel
 
     const hostSettings = await config.getHostSettings()
-    const safetyMode = hostSettings.safety?.enabled === true ? (hostSettings.safety?.mode ?? "enforce") : undefined
+    // 安全默认 ON（对齐 ConfigManager.getSafetyMode）：settings 未显式写 tch.safety.enabled=false
+    // 时即挂载守卫。原 `=== true` 在 settings.json 未配 tch.safety 时返回 undefined → 守卫全不挂，
+    // 与 getSafetyMode 默认 enforce 不一致（proof HTML 的审批/阻断因此静默失效）。
+    const safetyMode = hostSettings.safety?.enabled !== false ? (hostSettings.safety?.mode ?? "enforce") : undefined
 
-    // 主求解器 scopeGuard 用 audit 模式：仅观测+告警，不阻断（保护现有 pentest 流程）。
-    // largeToolResultEntry 截断 >32k 的工具结果到 .tool-results/ 溢出文件，防止上下文被大输出挤爆。
-    // 注：esafetyMode 的 accountGuard 仍按原逻辑条件挂载。
-    // 显式提取 ScopeGuardMode 类型是为了在 audit/enforce 之间切换时获得编译期保护。
+    // 主求解器 scopeGuard 的 budget/owned-file 分支用 audit 模式（仅观测+告警，不阻断，保护现有流程）；
+    // 但越权范围（scopeEnforce）独立于 mode——由 safetyMode==="enforce" 决定，enforce 时越权 nmap/ssh/
+    // upload_webshell pre-exec 硬阻断（proof HTML 路径）。审批闸（approvalGate）对所有门槛类危险操作弹人工确认。
+    // 扩展顺序：scopeGuard（越权短路在前）→ approvalGate（剩余门槛类弹审批）→ accountGuard（红线兜底）。
     const mainScopeGuardMode: ScopeGuardMode = "audit"
+    const mainScopeEnforce = safetyMode === "enforce"
     const extensions = [
+        // 工具调用记录（磁盘留痕）：最先挂载，确保任何工具调用——即使是后续扩展
+        // 阻断/拒绝的——都在 tool-call-log.jsonl 落一行 start/end。workspace 被
+        // bind-mount，容器销毁后仍可查询。详见 extension/tool-log.ts。
+        toolCallLogExtension({ workspaceRoot: workspaceDir, agentRole: "main" }),
         largeToolResultExtension({ workspaceRoot: workspaceDir }),
         challengeObserverExtension({ observerEnabled, observerModel }),
-        scopeGuardExtension({ workspaceRoot: workspaceDir, agentRole: "main", mode: mainScopeGuardMode }),
+        scopeGuardExtension({ workspaceRoot: workspaceDir, agentRole: "main", mode: mainScopeGuardMode, scopeEnforce: mainScopeEnforce }),
+        ...(safetyMode ? [approvalGateExtension({ workspaceRoot: workspaceDir, agentRole: "main" })] : []),
         pentestCompactionExtension(),
         ...(safetyMode ? [accountGuardExtension({ workspaceRoot: workspaceDir, mode: safetyMode, agentRole: "main" })] : []),
     ]
@@ -193,11 +204,14 @@ export async function createSubagentSession(promptName: string, task: string): P
     await mkdir(workspaceDir, { recursive: true })
 
     const hostSettings = await config.getHostSettings()
-    const safetyMode = hostSettings.safety?.enabled === true ? (hostSettings.safety?.mode ?? "enforce") : undefined
+    // 安全默认 ON（同主 solver，对齐 ConfigManager.getSafetyMode）。
+    const safetyMode = hostSettings.safety?.enabled !== false ? (hostSettings.safety?.mode ?? "enforce") : undefined
 
-    // 子 agent scopeGuard 用 enforce 模式 + 探索预算（按 run-policy.max_tool_calls[role]）。
+    // 子 agent scopeGuard 的 budget/owned-file 分支用 enforce 模式 + 探索预算（按 run-policy.max_tool_calls[role]）。
     // promptName → 角色映射：subagent prompt 名通常为 recon/targeted-pentest/payload-research/custom。
     // 读取 run-policy 拿到该角色的 max_tool_calls；读不到则不设上限（maxToolCalls undefined → 跳过预算块）。
+    // scopeEnforce 始终 true（子 agent 是实际执行命令的角色，越权必须硬阻断）。
+    // 扩展顺序同主 solver：scopeGuard → approvalGate → accountGuard。
     const subagentScopeGuardMode: ScopeGuardMode = "enforce"
     const policyRole = (promptName as string).trim() as "recon" | "targeted-pentest" | "payload-research" | "custom"
     let subagentMaxToolCalls: number | undefined
@@ -209,14 +223,19 @@ export async function createSubagentSession(promptName: string, task: string): P
     }
 
     const extensionFactories: ExtensionFactory[] = [
+        // 子 agent 工具调用同样落盘到主 workspace 的 tool-call-log.jsonl（agentRole="subagent"），
+        // 这样主 solver 的工具调用记录里也能看到子 agent 执行的细节。
+        toolCallLogExtension({ workspaceRoot: workspaceDir, agentRole: "subagent" }),
         largeToolResultExtension({ workspaceRoot: workspaceDir }),
         pentestCompactionExtension(),
         scopeGuardExtension({
             workspaceRoot: workspaceDir,
             agentRole: "subagent",
             mode: subagentScopeGuardMode,
+            scopeEnforce: true,
             ...(subagentMaxToolCalls !== undefined ? { maxToolCalls: subagentMaxToolCalls } : {}),
         }),
+        ...(safetyMode ? [approvalGateExtension({ workspaceRoot: workspaceDir, agentRole: "subagent" })] : []),
         ...(safetyMode ? [accountGuardExtension({ workspaceRoot: workspaceDir, mode: safetyMode, agentRole: "subagent" })] : []),
     ]
 
