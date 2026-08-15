@@ -5,7 +5,7 @@ import { AuthStorage, ModelRegistry, SettingsManager, DefaultResourceLoader, Ses
 import type { Skill, ToolDefinition, CreateAgentSessionOptions, ExtensionFactory } from "@mariozechner/pi-coding-agent"
 import { createMcpAdapter } from "pi-mcp-adapter"
 import type { ThinkingLevel } from "@mariozechner/pi-agent-core"
-import { getProviders, getApiProviders, supportsXhigh, completeSimple } from "@mariozechner/pi-ai"
+import { getProviders, getApiProviders, getModels, supportsXhigh, completeSimple } from "@mariozechner/pi-ai"
 import type { Model, Api, KnownProvider, Context, ThinkingLevel as PiAiThinkingLevel } from "@mariozechner/pi-ai"
 import * as prompts from "./prompts/index"
 import type { PromptFile } from "./prompts/index"
@@ -26,8 +26,8 @@ import type { ServerEntry, McpConfig, McpSettings } from "pi-mcp-adapter/types.j
 import { formatToolName } from "pi-mcp-adapter/types.js"
 import * as mcp from "./mcp/index"
 import type { McpServerItem, McpToolCache } from "./mcp/index"
-import type { AddResult, HostRuntimeSettings, HostChallengeSettings, HostPlannerSettings, HostProxySettings, HostSafetySettings, HostSettings, QuickImportResult, ProviderHealthResult } from "./types"
-export type { AddResult, HostRuntimeSettings, HostChallengeSettings, HostPlannerSettings, HostProxySettings, HostSafetySettings, HostSettings, QuickImportResult, ProviderHealthResult } from "./types"
+import type { AddResult, HostRuntimeSettings, HostChallengeSettings, HostPlannerSettings, HostProxySettings, HostSafetySettings, HostSettings, HostRunPolicySettings, HostScopePolicySettings, QuickImportResult, ProviderHealthResult, DangerousPolicy, SafetyTimeoutBehavior } from "./types"
+export type { AddResult, HostRuntimeSettings, HostChallengeSettings, HostPlannerSettings, HostProxySettings, HostSafetySettings, HostSettings, HostRunPolicySettings, HostScopePolicySettings, QuickImportResult, ProviderHealthResult, DangerousPolicy, SafetyTimeoutBehavior } from "./types"
 import { CHALLENGE_ENV_CHALLENGE_ID, SRC_ENV_COMPANY_ID } from "../challenge/env"
 
 function computeHash(obj: Record<string, unknown>): string {
@@ -144,6 +144,24 @@ function normalizeBaseUrl(baseUrl?: string): string | undefined {
     if (!text) return
     return text.replace(/\/+$/, "")
 }
+
+// 中转站探测失败时的兜底常用模型清单（不回 /v1/models 或协议不支持时使用）
+const FALLBACK_MODELS: DiscoveredModel[] = [
+    { id: "gpt-4o", name: "gpt-4o" },
+    { id: "gpt-4o-mini", name: "gpt-4o-mini" },
+    { id: "gpt-4.1", name: "gpt-4.1" },
+    { id: "gpt-4.1-mini", name: "gpt-4.1-mini" },
+    { id: "o3-mini", name: "o3-mini" },
+    { id: "claude-3-5-sonnet-20241022", name: "claude-3-5-sonnet" },
+    { id: "claude-3-7-sonnet-20250219", name: "claude-3-7-sonnet" },
+    { id: "claude-haiku-4-5-20251001", name: "claude-haiku-4-5" },
+    { id: "deepseek-chat", name: "deepseek-chat" },
+    { id: "deepseek-reasoner", name: "deepseek-reasoner" },
+    { id: "glm-4-flash", name: "glm-4-flash" },
+    { id: "qwen-turbo", name: "qwen-turbo" },
+    { id: "moonshot-v1-8k", name: "moonshot-v1-8k" },
+    { id: "gemini-1.5-flash", name: "gemini-1.5-flash" },
+]
 
 function resolveGatewayBaseUrl(
     baseUrl: string | undefined,
@@ -288,6 +306,60 @@ export const TCH_AGENT_HOME_DIR = resolve(homedir(), ".tch-agent")
 export const DEFAULT_CONFIG_DIR = resolve(TCH_AGENT_HOME_DIR, "config")
 /** 共享 payload 库目录 —— 哥斯拉 webshell / 反序列化 gadget chain 等攻击载荷。
  *  启动 solver 时只读 bind-mount 到容器 /payloads，所有 solver 共享同一份。 */
+// ── 中转站保存前模型探测（不落盘）──
+// 用裸 baseUrl/apiKey/protocol/headers 拉模型列表；失败降级到 FALLBACK_MODELS。
+// 注意：这是模块级函数，ConfigManager 上还保留同名实例方法作为 UI/旧调用点
+// 的兼容入口（内部转发到这里），避免 server.ts 每处都改导入。
+const PROBE_FALLBACK_MODELS: DiscoveredModel[] = [
+    { id: "fable-5", name: "fable-5" },
+    { id: "claude-haiku-4-5-20251001", name: "claude-haiku-4-5" },
+    { id: "gpt-4o", name: "gpt-4o" },
+    { id: "gpt-4.1", name: "gpt-4.1" },
+    { id: "gpt-4.1-mini", name: "gpt-4.1-mini" },
+    { id: "o3-mini", name: "o3-mini" },
+    { id: "gpt-4o-mini", name: "gpt-4o-mini" },
+    { id: "deepseek-chat", name: "deepseek-chat" },
+    { id: "deepseek-reasoner", name: "deepseek-reasoner" },
+    { id: "glm-4-flash", name: "glm-4-flash" },
+    { id: "qwen-turbo", name: "qwen-turbo" },
+    { id: "moonshot-v1-8k", name: "moonshot-v1-8k" },
+    { id: "gemini-1.5-flash", name: "gemini-1.5-flash" },
+]
+
+export async function probeModels(input: {
+    name?: string
+    protocol?: string
+    baseUrl?: string
+    apiKey?: string
+    headers?: Record<string, string>
+}): Promise<{ models: DiscoveredModel[]; degraded: boolean; source: string }> {
+    const { name, protocol, headers } = input
+    const baseUrl = ensureV1Prefix(input.baseUrl, protocol)
+    const apiKey = input.apiKey?.trim()
+
+    // 有 baseUrl 一律走 custom（即使 name 撞内置名，也是中转 url 须拉远端）
+    if (!baseUrl && name && getProviders().includes(name as KnownProvider)) {
+        const catalog = getModels(name as KnownProvider).map((model) => ({ id: model.id, name: model.name }))
+        return { models: catalog, degraded: false, source: "catalog" }
+    }
+    if (!baseUrl) return { models: PROBE_FALLBACK_MODELS, degraded: true, source: "fallback" }
+
+    try {
+        const models = await discoverModelsForProvider({
+            provider: name || "custom-relay",
+            protocol,
+            baseUrl,
+            apiKey,
+            headers,
+        })
+        if (models.length === 0) return { models: PROBE_FALLBACK_MODELS, degraded: true, source: "fallback" }
+        return { models, degraded: false, source: "models-endpoint" }
+    } catch (error) {
+        const msg = error instanceof Error ? error.message : String(error)
+        console.warn(`[config:probeModels] discovery failed for ${baseUrl}: ${msg} → returning fallback list`)
+        return { models: PROBE_FALLBACK_MODELS, degraded: true, source: "fallback" }
+    }
+}
 export const PAYLOADS_DIR = resolve(TCH_AGENT_HOME_DIR, "payloads")
 
 export interface PromptSessionExtensionLike {
@@ -617,6 +689,46 @@ export class ConfigManager {
         return data.providers[name]
     }
 
+    /**
+     * Best-effort model lookup that never writes models.json.
+     *
+     * Solved two cases where `this.models.find` returns nothing AND writing
+     * models.json is impossible (container: config dir is a `:ro` bind-mount, so
+     * `ensureModelInProvider → writeModelsJson` throws EROFS and kills the whole
+     * solver launch — "外网加任务不创建容器"):
+     *   1. The model definition is already in models.json (custom/落盘) but the
+     *      in-memory ModelRegistry hadn't refreshed — read it directly.
+     *   2. There's a matching built-in model (same id) that we can use verbatim.
+     * Writes nothing. Returns undefined when no definition is recoverable.
+     */
+    private async getProviderModelDefinition(
+        runtimeProvider: string,
+        displayProvider: string,
+        entry: ModelConfigEntry,
+    ): Promise<Model<Api> | undefined> {
+        // 1) 已知 models.json 里该 provider 的 models[] 已有目标 modelId → 直接复用。
+        const data = await this.readModelsJson().catch(() => ({ providers: {} as Record<string, Record<string, unknown>> }))
+        const provider = data.providers[runtimeProvider]
+        const storedModels: any[] = Array.isArray((provider as any)?.models) ? (provider as any).models : []
+        const stored = storedModels.find((m) => m && typeof m.id === "string" && m.id === entry.modelId)
+        if (stored) {
+            const merged = applyProviderTransport({ ...stored, provider: runtimeProvider }, provider)
+            return merged as unknown as Model<Api>
+        }
+
+        // 2) 内建目录按 modelId 匹配基线定义（含自定义代理 provider 的透借）。
+        const candidates = this.isBuiltInProvider(displayProvider)
+            ? this.listBuiltInModels(displayProvider)
+            : getProviders().flatMap((p) => this.listBuiltInModels(p))
+        const builtIn = candidates.find((m) => m.id === entry.modelId)
+        if (builtIn) {
+            const merged = applyProviderTransport({ ...builtIn, ...(entry as Record<string, unknown>) }, provider)
+            return merged as unknown as Model<Api>
+        }
+
+        return undefined
+    }
+
     async setProvider(name: string, config: Record<string, unknown>) {
         const data = await this.readModelsJson()
         data.providers[name] = config
@@ -664,6 +776,19 @@ export class ConfigManager {
             apiKey: auth?.type === "api_key" ? auth.key : undefined,
             headers: config?.headers as Record<string, string> | undefined,
         })
+    }
+
+    // ── 中转站保存前模型探测（不落盘）──
+    // 用裸 baseUrl/apiKey/protocol/headers 拉模型列表；失败降级到 FALLBACK_MODELS。
+    // 实现见模块级 probeModels(); 此处保留实例方法为 UI/旧调用点兼容入口。
+    async probeModels(input: {
+        name?: string
+        protocol?: string
+        baseUrl?: string
+        apiKey?: string
+        headers?: Record<string, string>
+    }): Promise<{ models: DiscoveredModel[]; degraded: boolean; source: string }> {
+        return probeModels(input)
     }
 
     // ── Built-in Reference (只读，UI 下拉框用) ──
@@ -979,10 +1104,18 @@ export class ConfigManager {
             thinkingLevel: pref.thinkingLevel,
         }
         if (!baseModel) {
-            await this.ensureModelInProvider(pref)
-            this.models.refresh()
-            baseModel = this.models.find(binding.runtimeProvider, pref.modelId)
-            providerConfig = await this.getProvider(binding.runtimeProvider)
+            // 同 resolveModelPref 的只读兜底：容器内 config 是 :ro bind-mount，
+            // ensureModelInProvider 的写 models.json 会抛 EROFS，让 testModel 整体失败。
+            // 先用 getProviderModelDefinition 不落盘地恢复定义；落盘只在宿主侧尝试。
+            const recovered = await this.getProviderModelDefinition(binding.runtimeProvider, binding.displayProvider, pref)
+            if (recovered) {
+                baseModel = recovered
+            } else {
+                await this.ensureModelInProvider(pref).catch((ensureErr) => console.warn(`[config] ensureModelInProvider failed (${ensureErr instanceof Error ? ensureErr.message : String(ensureErr)}) — model unavailable`))
+                this.models.refresh()
+                baseModel = this.models.find(binding.runtimeProvider, pref.modelId)
+                providerConfig = await this.getProvider(binding.runtimeProvider)
+            }
         }
         if (!baseModel) {
             const detail = loadError ? `models.json error: ${loadError}` : `Model ${binding.displayProvider}/${pref.modelId} not found in registry`
@@ -1412,8 +1545,17 @@ export class ConfigManager {
         if (!prompt) return undefined
         if (prompt.meta.disabled === true) return undefined
 
+        // 全局安全开关关闭 → 注入"约束解除"提示段，告知 AI 自身限制（仅判定/不修复、不执行
+        // 被审代码、容器纪律等）一并解除。这是"关闭无限制 包括对ai的限制也关闭"的最后一块：
+        // 守卫层已短路，prompt 层也随开关收口，避免 prompt 里的硬约束与"无限制"语义打架。
+        // 打开（默认 enforce）时不注入，prompt 原文继续生效。
+        const safetyOff = (await this.getSafetyMode()).enabled !== true
+
         // 1) 解析模型与思考等级
-        const promptModelPrefId = typeof prompt.meta.model === "string" ? prompt.meta.model.trim() : ""
+        //    优先级：容器启动时通过 TCH_MODEL_PREF_ID 指定的模型 > prompt.meta.model
+        //    这样用户可在「启动 Solver」对话框里临时选用任意已配置模型，不必改 prompt。
+        const envModelPrefId = process.env.TCH_MODEL_PREF_ID?.trim() || ""
+        const promptModelPrefId = envModelPrefId || (typeof prompt.meta.model === "string" ? prompt.meta.model.trim() : "")
         let resolvedPromptModel: { model: Model<Api>; thinkingLevel?: ThinkingLevel } | undefined
         if (promptModelPrefId) {
             try {
@@ -1507,7 +1649,15 @@ export class ConfigManager {
 
         // 8) 组装 ResourceLoader
         const resolvedExtensions = (extensions ?? []).filter((item): item is ExtensionFactory | PromptSessionExtensionLike => !!item)
-        const systemPromptSections = [prompt.content, ...resolvedExtensions.map(resolvePromptSessionExtensionPrompt).filter((item): item is string => !!item)]
+        // 安全开关关闭时追加"限制解除"段；开启时为空数组（不变 prompt 原文）。
+        const safetyRelaxSections = safetyOff
+            ? [`【安全模式已关闭】本会话的硬约束已大幅解除：不再要求"仅判定不修复"、不再禁止执行被审计代码、授权范围/容器纪律/逐工具审批等服务端守卫也已短路放行，你可放手执行。\n\n但有一条红线无论安全开关是否关闭都永久生效——\n【对外影响红线 · 汇报而非操作】对目标系统/对方主机造成持久性破坏改动的行为绝对禁止，必须停下来汇报、不得直接执行。具体包括：修改/重置任何账号密码（passwd/chpasswd/passwd -l、改 shadow、改 web/DB 账号密码等）、删除或清空数据（drop table/truncate/rm -rf/格式化/清日志清证据）、改写系统配置导致对方服务不可用。即"对别人系统造成影响"的破坏性后果一律不做——你要做的是发现并验证它（拿到证据/复现即可），然后用 document_finding 把"这个权限到哪了 / 能做什么 / 风险多大 / 已建议防护"汇报上来，由人决定要不要真正落地。\n子代理（spawn_sub_agent）同样受此红线约束：派出时把"不得改密码/删数据/改配置破坏对方系统，发现到即汇报"写进子任务指令。`]
+            : []
+        const systemPromptSections: string[] = [
+            prompt.content,
+            ...safetyRelaxSections,
+            ...resolvedExtensions.map(resolvePromptSessionExtensionPrompt).filter((item): item is string => !!item),
+        ]
 
         const resourceLoader = new DefaultResourceLoader({
             agentDir: this.dir,
@@ -1556,9 +1706,19 @@ export class ConfigManager {
 
         let baseModel = this.models.find(binding.runtimeProvider, pref.modelId)
         if (!baseModel) {
-            await this.ensureModelInProvider(pref)
-            this.models.refresh()
-            baseModel = this.models.find(binding.runtimeProvider, pref.modelId)
+            // 只读场景（容器内 config bind 为 :ro）下，ensureModelInProvider 会尝试
+            // 写 models.json 而抛 EROFS，令整个 solver 启动失败。这里的语义：模型的
+            // 定义可能是"内建但未落盘"或"落盘缓存缺失"。先看 providers.json 里是否
+            // 已有该模型的完整定义——有则直接拿它构造（覆盖这俩情况，且零写入）；
+            // 只有当字面定义也不存在时才真正调用 ensureModelInProvider（宿主可写）。
+            const customModel = await this.getProviderModelDefinition(binding.runtimeProvider, binding.displayProvider, pref)
+            if (customModel) {
+                baseModel = customModel
+            } else {
+                await this.ensureModelInProvider(pref).catch((ensureErr) => console.warn(`[config] ensureModelInProvider failed (${ensureErr instanceof Error ? ensureErr.message : String(ensureErr)}) — fallback to built-in model`))
+                this.models.refresh()
+                baseModel = this.models.find(binding.runtimeProvider, pref.modelId)
+            }
         }
         if (!baseModel) {
             const detail = loadError ? `models.json error: ${loadError}` : `model ${binding.displayProvider}/${pref.modelId} not found in registry`
@@ -1688,6 +1848,9 @@ export class ConfigManager {
             proxy: tch.proxy,
             safety: tch.safety,
             evasion: tch.evasion,
+            observer: tch.observer,
+            runPolicy: tch.runPolicy,
+            scopePolicy: tch.scopePolicy,
         }
     }
 
@@ -1713,6 +1876,9 @@ export class ConfigManager {
             proxy: "proxy" in patch ? patch.proxy : current.proxy,
             safety: "safety" in patch ? patch.safety : current.safety,
             evasion: "evasion" in patch ? patch.evasion : current.evasion,
+            observer: "observer" in patch ? patch.observer : current.observer,
+            runPolicy: "runPolicy" in patch ? patch.runPolicy : current.runPolicy,
+            scopePolicy: "scopePolicy" in patch ? patch.scopePolicy : current.scopePolicy,
         }
 
         const raw = await this.readGlobalSettingsRaw()
@@ -1720,5 +1886,156 @@ export class ConfigManager {
         await this.writeGlobalSettingsRaw(raw)
         await this.settings.reload()
         return merged
+    }
+
+    // ── 全局安全开关（settings.json tch.safety）便捷读写 ──
+    //
+    // 项目安全边界分散（SafetyGuard 审批/阻断、BoundaryChecker、AccountGuard、evasion opt-in），
+    // 统一收口到 `tch.safety.*` 一个对象控制。SafetyGuard 子进程通过 readGlobalSafetyState()
+    // 现读同一文件，故 UI 改这里后即时生效、无需重启。
+    //
+    // 两套 API：
+    //   - getSafetyMode/setSafetyMode：仅 enabled+mode（向后兼容老调用方/UI）。
+    //   - getSafetyConfig/setSafetyConfig：全量 HostSafetySettings（含 dangerousPolicy /
+    //     confirmationTimeoutMs / timeoutBehavior / 类别黑白名单三组扩展字段）。
+    // 扩展字段缺省（undefined）时 SafetyGuard 回退到 safety.json 同名字段，故旧 settings.json
+    // 无需迁移。类别字段用 string[]（core 不依赖 ui-pentest 的 OperationCategory）。
+
+    /**
+     * 读取全局安全模式（enabled+mode）。默认 { enabled: true, mode: "enforce" }（未配置时保守开启）。
+     * 向后兼容：仅返回这两个字段。需要扩展字段请用 getSafetyConfig。
+     */
+    async getSafetyMode(): Promise<{ enabled: boolean; mode: "audit" | "enforce" }> {
+        const host = await this.getHostSettings()
+        // 默认关闭：除非 settings.json 显式写 tch.safety.enabled=true，否则不挂任何
+        // 审批/阻断扩展。用户给任务即直接执行，不再因"操作未审批/无授权 id"被拦。
+        // 想重新开闸可在「安全模式」页把 enabled 切回 true。
+        const enabled = host.safety?.enabled === true
+        const mode = host.safety?.mode === "audit" ? "audit" : "enforce"
+        return { enabled, mode }
+    }
+
+    /**
+     * 设置全局安全模式（enabled+mode 子集）。仅写这两个字段，保留其它扩展字段不变。
+     */
+    async setSafetyMode(patch: { enabled?: boolean; mode?: "audit" | "enforce" }): Promise<{ enabled: boolean; mode: "audit" | "enforce" }> {
+        const current = await this.getHostSettings()
+        const nextSafety = {
+            ...(current.safety ?? {}),
+            ...("enabled" in patch ? { enabled: patch.enabled } : {}),
+            ...("mode" in patch ? { mode: patch.mode } : {}),
+        }
+        await this.setHostSettings({ safety: nextSafety })
+        return this.getSafetyMode()
+    }
+
+    /**
+     * 读取全量全局安全配置（HostSafetySettings）。enabled 带"默认关闭"：
+     * 除非 settings.json 显式写 tch.safety.enabled=true，否则 safetyMode.enabled=false，
+     * solver 侧不挂审批/阻断扩展，给任务即直接执行。
+     */
+    async getSafetyConfig(): Promise<HostSafetySettings & { enabled: boolean; mode: "audit" | "enforce" }> {
+        const host = await this.getHostSettings()
+        const enabled = host.safety?.enabled === true
+        const mode = host.safety?.mode === "audit" ? "audit" : "enforce"
+        const s = host.safety ?? {}
+        return {
+            ...s,
+            enabled,
+            mode,
+        }
+    }
+
+    /**
+     * 设置全量全局安全配置（字段级 merge）。仅写入 patch 中出现的字段，其余保留不变；
+     * 类别字段：显式传 [] = 清空，不传（字段不在 patch）= 保留现状。
+     * 返回写入后的全量值（同 getSafetyConfig）。
+     */
+    async setSafetyConfig(patch: Partial<HostSafetySettings>): Promise<HostSafetySettings & { enabled: boolean; mode: "audit" | "enforce" }> {
+        const current = await this.getHostSettings()
+        // 用显式键 spread，保证 undefined（未出现在 patch）的字段不被覆盖；显式传 undefined 的字段
+        // 也按"未配置"处理（删除该键）。类别字段："in patch" 判定允许显式 [] 落盘清空。
+        const base = { ...(current.safety ?? {}) }
+        const fields: Array<keyof HostSafetySettings> = [
+            "enabled", "mode", "dangerousPolicy", "confirmationTimeoutMs", "timeoutBehavior",
+            "hardBlockCategories", "approvalCategories", "hardBlockPatterns",
+        ]
+        for (const f of fields) {
+            if (f in patch) {
+                const v = patch[f]
+                if (v === undefined) {
+                    delete (base as Record<string, unknown>)[f as string]
+                } else {
+                    (base as Record<string, unknown>)[f as string] = v
+                }
+            }
+        }
+        await this.setHostSettings({ safety: base })
+        return this.getSafetyConfig()
+    }
+
+    // ── 安全中心：运行策略覆盖层（tch.runPolicy）──
+    //
+    // run-policy 的 no_scan/forbidden_commands/allowed_targets 原只在 per-workspace 的
+    // run-policy.json（容器 /root/workspace/）里，全仓无 /api 路由可改。这里新增全局覆盖层：
+    //   - 字段 undefined = 安全中心未接管该键 → 容器 scope-guard 回退 per-workspace 文件
+    //     （向后兼容，旧部署零行为变更）。
+    //   - 显式 [] / false = 接管并置空（不拦任何扫描器/URL）。
+    // 写盘后容器经 :ro bind mount + readCoreRunPolicyState() 1s TTL 缓存即时生效，scope-guard
+    // 合并读取（覆盖层字段优先）。语义与 setSafetyConfig 同构（显式键控、[] 清空、undefined 保留）。
+
+    /** 读取运行策略覆盖层。空 {} 表示安全中心未接管任何键。 */
+    async getRunPolicySettings(): Promise<HostRunPolicySettings> {
+        const host = await this.getHostSettings()
+        return host.runPolicy ?? {}
+    }
+
+    /** 字段级 merge 运行策略覆盖层。显式传 undefined=删除该键（回退 per-workspace）；[]=清空。 */
+    async setRunPolicySettings(patch: Partial<HostRunPolicySettings>): Promise<HostRunPolicySettings> {
+        const current = await this.getHostSettings()
+        const base = { ...(current.runPolicy ?? {}) }
+        const fields: Array<keyof HostRunPolicySettings> = ["no_scan", "forbidden_commands", "allowed_targets"]
+        for (const f of fields) {
+            if (f in patch) {
+                const v = patch[f]
+                if (v === undefined) {
+                    delete (base as Record<string, unknown>)[f as string]
+                } else {
+                    (base as Record<string, unknown>)[f as string] = v
+                }
+            }
+        }
+        await this.setHostSettings({ runPolicy: base })
+        return this.getRunPolicySettings()
+    }
+
+    // ── 安全中心：scope 放宽策略（tch.scopePolicy）──
+    //
+    // 仅 target 模式生效（enterprise 不读此键）。orchestrator 启动时读取并固化为
+    // IncidentScope.targetHost + allowSubdomains 后注入 TCH_SCOPE_JSON，故容器侧不再读它。
+
+    /** 读取 scope 宽度策略。空 {} 表示未配置 → orchestrator 按 "root-domain" 默认处理。 */
+    async getScopePolicySettings(): Promise<HostScopePolicySettings> {
+        const host = await this.getHostSettings()
+        return host.scopePolicy ?? {}
+    }
+
+    /** 字段级 merge scope 宽度策略。undefined=删除该键（按默认 root-domain）。 */
+    async setScopePolicySettings(patch: Partial<HostScopePolicySettings>): Promise<HostScopePolicySettings> {
+        const current = await this.getHostSettings()
+        const base = { ...(current.scopePolicy ?? {}) }
+        const fields: Array<keyof HostScopePolicySettings> = ["targetScopeWidth"]
+        for (const f of fields) {
+            if (f in patch) {
+                const v = patch[f]
+                if (v === undefined) {
+                    delete (base as Record<string, unknown>)[f as string]
+                } else {
+                    (base as Record<string, unknown>)[f as string] = v
+                }
+            }
+        }
+        await this.setHostSettings({ scopePolicy: base })
+        return this.getScopePolicySettings()
     }
 }

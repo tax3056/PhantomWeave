@@ -1,7 +1,9 @@
 import Dockerode from "dockerode"
 import { basename, dirname, resolve } from "node:path"
-import { appendFile, cp, mkdir, readdir, rename, rm, writeFile } from "node:fs/promises"
+import { appendFile, cp, mkdir, readdir, rename, rm, stat, writeFile } from "node:fs/promises"
 import type {
+    ArchiveDeleteResult,
+    ArchivedSolverEntry,
     ContainerConfig,
     HostBridgeHandler,
     RuntimeMessageThread,
@@ -11,8 +13,9 @@ import type {
     OrphanContainerInfo,
     DockerDiskInfo,
     CleanupStoppedResult,
+    RuntimeConcurrencyStatus,
 } from "./types"
-import { ARCHIVE_SOLVERS_DIR, SOLVERS_DIR, solverDir, solverSessionDir, solverStartupPath, solverWorkspaceDir } from "./types"
+import { ARCHIVE_SOLVERS_DIR, SOLVERS_DIR, archiveDir, solverDir, solverSessionDir, solverStartupPath, solverWorkspaceDir } from "./types"
 import { ConfigManager, DEFAULT_CONFIG_DIR, PAYLOADS_DIR } from "../config/index"
 import { CHALLENGE_ENV_CHALLENGE_ID } from "../challenge/env"
 import type { AgentSessionEvent } from "@mariozechner/pi-coding-agent"
@@ -81,6 +84,18 @@ function sanitizeContainerLabel(raw?: string): string {
     return s || "target"
 }
 const DOCKER_PROXY_ENV_KEYS = ["HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "all_proxy", "no_proxy"] as const
+
+/** Read the max concurrent solver launches from TCH_MAX_SOLVERS, coerced to [1,200].
+ *  Default 8. Caps how many docker attach pipes + stdout readers + heartbeat
+ *  timers run at once; excess launches queue FIFO (see acquireLaunchSlot). */
+function readMaxConcurrentLaunches(): number {
+    const raw = process.env.TCH_MAX_SOLVERS
+    if (raw && /^\d+$/.test(raw)) {
+        const n = parseInt(raw, 10)
+        if (n >= 1) return Math.min(n, 200)
+    }
+    return 8
+}
 
 /** Parse the trailing solverId segment from a "tch-solver-{label-}?{id}" container name.
  *  Returns the 8-hex id when the last `-` segment matches /^[0-9a-f]{8}$/, else "" (malformed). */
@@ -407,6 +422,181 @@ async function removeSolverDir(dir: string): Promise<void> {
     if (errs.length > 0) throw new Error(errs[0])
 }
 
+/** Bulk-delete archived solver dirs. Mirrors removeSolverDirs but mounts
+ *  ARCHIVE_SOLVERS_DIR (not SOLVERS_DIR) so the Docker-root fallback can rm
+ *  root-owned files written by containers. Direct fs.rm is tried first (fast
+ *  path for user-owned files); failures with EACCES/EPERM fall through to a
+ *  helper container running `rm -rf` as root. Returns per-dir errors. */
+async function removeArchiveDirs(dirs: string[]): Promise<string[]> {
+    if (dirs.length === 0) return []
+    const errors: string[] = []
+
+    const remaining: string[] = []
+    for (const dir of dirs) {
+        try {
+            await rm(dir, { recursive: true, force: true })
+        } catch (err: any) {
+            if (err?.code === "EACCES" || err?.code === "EPERM") {
+                remaining.push(dir)
+            } else if (err?.code === "ENOENT") {
+                // already gone
+            } else {
+                errors.push(`${dir}: ${err.message}`)
+            }
+        }
+    }
+
+    if (remaining.length === 0) return errors
+
+    const bin = getDockerBin()
+    const relativePaths = remaining.map(d => d.replace(ARCHIVE_SOLVERS_DIR + "/", "")).filter(Boolean)
+    const safe = relativePaths.filter(p => !p.includes("..") && !p.startsWith("/"))
+    const targets = safe.map(p => `/archives/${p}`)
+
+    const proc = Bun.spawn(
+        [bin, "run", "--rm", "--entrypoint", "rm", "-v", `${ARCHIVE_SOLVERS_DIR}:/archives:rw`, SOLVER_IMAGE, "-rf", ...targets],
+        { stdout: "ignore", stderr: "pipe" },
+    )
+    const exitCode = await proc.exited
+    if (exitCode !== 0) {
+        const stderr = await new Response(proc.stderr).text()
+        errors.push(`Docker archive cleanup failed (exit ${exitCode}): ${stderr}`)
+    }
+    return errors
+}
+
+/** Module-level cache for computeArchiveSizes: key = `<entryId>@<mtimeMs>` →
+ *  bytes. Archive dirs are append-only at archive time and never mutated
+ *  after, so mtime is a stable correctness guard across list refreshes. */
+const archiveSizeCache = new Map<string, number>()
+
+/** Single-line regex test for a bare 8-hex solverId (no stamp). */
+const ARCHIVE_ENTRY_ID_RE = /^([0-9a-f]{8})(-\d{4}-[0-9T:-]+Z)?$/
+
+/** Recursively sum file sizes via readdir+stat (no shell `du` — that hangs on
+ *  the WSL 9p mount for 2+ minutes per dir). Returns 0 on unreadable paths. */
+async function walkDirSize(dirPath: string): Promise<number> {
+    let size = 0
+    let entries: import("node:fs").Dirent[]
+    try {
+        entries = await readdir(dirPath, { withFileTypes: true })
+    } catch {
+        return 0
+    }
+    for (const entry of entries) {
+        const full = resolve(dirPath, entry.name)
+        try {
+            if (entry.isDirectory()) {
+                size += await walkDirSize(full)
+            } else if (entry.isFile()) {
+                size += (await stat(full)).size
+            }
+        } catch { /* skip unreadable entry */ }
+    }
+    return size
+}
+
+/** Describe a single archive dir name → ArchivedSolverEntry. Reads startup.json
+ *  then init-payload.json for metadata, resolves createdAt by fallback chain,
+ *  and extracts a target from the task text. Never throws — malformed/empty
+ *  dirs yield metaSource "none" entries (still listed & deletable). */
+async function describeArchive(entryId: string): Promise<ArchivedSolverEntry> {
+    const dir = archiveDir(entryId)
+    const m = entryId.match(/^([0-9a-f]{8})(-\d{4}-[0-9T:-]+Z)?$/)
+    const solverId = m?.[1] ?? entryId
+    const isDuplicate = !!(m && m[2])
+
+    let dirMtime = 0
+    try {
+        dirMtime = (await stat(dir)).mtimeMs
+    } catch { /* dir vanished */ }
+
+    const startup: any = await readStartup(resolve(dir, "startup.json"))
+    const init = (startup && typeof startup === "object" && "init" in startup)
+        ? (startup as any).init
+        : undefined
+    const initObj = init && typeof init === "object" ? init : undefined
+
+    let promptName = ""
+    let task = ""
+    let containerLabel: string | undefined
+    let createdAt: number | undefined
+    let metaSource: "startup" | "init-payload" | "none" = "none"
+
+    if (startup && typeof startup === "object") {
+        metaSource = "startup"
+    }
+
+    if (metaSource === "startup") {
+        if (typeof startup.createdAt === "number" && Number.isFinite(startup.createdAt)) createdAt = startup.createdAt
+        const p = initObj?.promptName
+        const t = initObj?.task
+        const c = initObj?.containerLabel
+        if (typeof p === "string") promptName = p
+        if (typeof t === "string") task = t
+        if (typeof c === "string") containerLabel = c
+    }
+
+    if (metaSource === "none") {
+        try {
+            const initPayload: any = await Bun.file(resolve(dir, "init-payload.json")).json()
+            if (initPayload && typeof initPayload === "object") {
+                metaSource = "init-payload"
+                const p = initPayload.promptName
+                const t = initPayload.task
+                const c = initPayload.containerLabel
+                if (typeof p === "string") promptName = p
+                if (typeof t === "string") task = t
+                if (typeof c === "string") containerLabel = c
+            }
+        } catch { /* not init-payload.json */ }
+    }
+
+    if (createdAt === undefined) createdAt = await parseSessionCreatedAt(dir, dirMtime)
+
+    const cleanedTask = task.replace(/\s+/g, " ").slice(0, 160)
+    return {
+        entryId,
+        solverId,
+        isDuplicate,
+        promptName,
+        task: cleanedTask,
+        target: extractTarget(task),
+        createdAt,
+        dirMtime,
+        sizeBytes: 0,
+        containerLabel,
+        metaSource,
+    }
+}
+
+/** Resolve createdAt ms from the first session/*.jsonl filename's ISO prefix,
+ *  falling back to dir mtime. */
+async function parseSessionCreatedAt(dir: string, fallback: number): Promise<number> {
+    try {
+        const files = await readdir(resolve(dir, "session")).catch(() => [] as string[])
+        for (const f of files) {
+            if (!f.endsWith(".jsonl")) continue
+            const m = f.match(/^(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2})/)
+            if (m) {
+                const ms = Date.parse(m[1].replace(/-(\d{2}-\d{2}-)/, "T$1"))
+                if (Number.isFinite(ms)) return ms
+            }
+        }
+    } catch { /* no session dir */ }
+    return fallback
+}
+
+/** Extract a display target from task text: 目标[:：] value, then a URL, then an IP. */
+function extractTarget(task: string): string | undefined {
+    if (!task) return undefined
+    const m = task.match(/目标[:：]\s*(\S+)/)
+        || task.match(/(https?:\/\/[^\s，。；、,.]+)/i)
+        || task.match(/(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})[^\s，。；、]*/)
+    if (!m) return undefined
+    return (m[1] ?? m[0]).replace(/[，。；、,.]+$/, "").slice(0, 80)
+}
+
 export class RuntimeManager {
     private docker: Dockerode
     private config: ContainerConfig
@@ -458,6 +648,23 @@ export class RuntimeManager {
     /** Whether Dockerode is usable — if false, all image ops go through CLI */
     private dockerodeOk = true
 
+    // ── Concurrency control ──
+    // Caps how many solvers are *running at once* (running + idle + stale all
+    // occupy a slot). Excess launches sit FIFO in runningQueue until a slot frees.
+    // Global cap is hot-tunable (setConcurrency) and persistable via
+    // HostRuntimeSettings.maxRunningSolvers; per-label quotas override the global
+    // budget per containerLabel when set. Default from TCH_MAX_SOLVERS, [1,200], 8.
+    private maxRunning: number
+    private runningCount = 0
+    private runningQueue: Array<() => void> = []
+    private labelLimits = new Map<string, number>()
+    private labelActive = new Map<string, number>()
+    private labelQueues = new Map<string, Array<() => void>>()
+    private perSolverConcurrency = new Map<string, number>()
+    private stallPolicy: "never_suspend" | "restart" = "never_suspend"
+    /** Per-solver stdout-silence threshold (ms); 0 → built-in READ_STALL_TIMEOUT_MS */
+    private stallThresholdMsOverride = 0
+
     constructor(config: ConfigManager, hostBridgeHandlers: HostBridgeHandler[]) {
         // C-01: 直接用 Dockerode 默认解析（/var/run/docker.sock 或 DOCKER_HOST 环境变量）。
         this.docker = new Dockerode()
@@ -467,6 +674,7 @@ export class RuntimeManager {
         }
         this.hostConfig = config
         this.hostBridgeHandlers = hostBridgeHandlers
+        this.maxRunning = readMaxConcurrentLaunches()
         this.ready = this.reloadFromConfig()
     }
 
@@ -477,6 +685,18 @@ export class RuntimeManager {
     async reloadFromConfig(): Promise<void> {
         const hostSettings = await this.hostConfig.getHostSettings()
         this.config = { ...this.config, ...hostSettings.runtime }
+        // Adopt persisted concurrency defaults (hot-tunable later via setConcurrency).
+        const runtimeCfg = hostSettings.runtime
+        const mr = runtimeCfg?.maxRunningSolvers
+        if (typeof mr === "number" && mr >= 1) this.maxRunning = Math.min(mr, 200)
+        if (runtimeCfg?.labelLimits) this.labelLimits = new Map(Object.entries(runtimeCfg.labelLimits))
+        if (runtimeCfg?.perSolverConcurrency) this.perSolverConcurrency = new Map(Object.entries(runtimeCfg.perSolverConcurrency))
+        if (runtimeCfg?.stallPolicy === "restart" || runtimeCfg?.stallPolicy === "never_suspend") {
+            this.stallPolicy = runtimeCfg.stallPolicy
+        }
+        if (typeof runtimeCfg?.stallThresholdMs === "number" && runtimeCfg.stallThresholdMs >= 0) {
+            this.stallThresholdMsOverride = runtimeCfg.stallThresholdMs
+        }
     }
 
     /** Whether the Docker image and solver binary are ready. */
@@ -697,6 +917,14 @@ export class RuntimeManager {
     }
 
     private clearSolverRuntimeState(solverId: string): void {
+        // Release the running slot when a solver leaves a live status. The caller has
+        // already set the terminal status (stopped/error) by this point, so this frees
+        // the global+label budget and wakes the next queued launcher. Solvers that were
+        // still queued never acquired a slot → skip the release for them.
+        const solver = this.solvers.get(solverId)
+        if (solver && solver.status !== "queued") {
+            this.releaseRunningSlot(solver.containerLabel ?? "")
+        }
         this.stopHeartbeat(solverId)
         this.procs.delete(solverId)
         this.solverEnvs.delete(solverId)
@@ -886,6 +1114,12 @@ export class RuntimeManager {
     /** Record that data was read from container stdout */
     private recordReadActivity(solverId: string) {
         this.lastReadTimestamps.set(solverId, Date.now())
+        // Recover stalled → running when stdout resumes (slot was held throughout).
+        const solver = this.solvers.get(solverId)
+        if (solver?.status === "stalled") {
+            solver.status = "running"
+            this.appendSolverStartupLog(solverId, `[health-watchdog] recovered from stall → running`).catch(() => {})
+        }
     }
 
     /** Check if a solver process is alive */
@@ -916,8 +1150,8 @@ export class RuntimeManager {
             return
         }
 
-        // Only monitor live solvers
-        if (solver.status !== "running" && solver.status !== "idle" && solver.status !== "starting") {
+        // Only monitor live solvers (stalled is still live — it keeps running under never_suspend)
+        if (solver.status !== "running" && solver.status !== "idle" && solver.status !== "starting" && solver.status !== "stalled") {
             return
         }
 
@@ -950,9 +1184,14 @@ export class RuntimeManager {
         // ── Primary health signal: stdout read activity ──
         const lastRead = this.lastReadTimestamps.get(solverId) ?? now
         const readStallMs = now - lastRead
+        const stallThreshold = this.stallThresholdMsOverride > 0 ? this.stallThresholdMsOverride : READ_STALL_TIMEOUT_MS
 
-        if (readStallMs > READ_STALL_TIMEOUT_MS) {
-            console.warn(`[runtime:${solverId}] stdout stalled for ${Math.round(readStallMs / 1000)}s (limit ${READ_STALL_TIMEOUT_MS / 1000}s)`)
+        if (readStallMs > stallThreshold) {
+            // If stdout just woke up after a stall, recover stalled → running.
+            if (solver.status === "stalled") {
+                // already flagged; keep waiting (recovery happens in recordReadActivity)
+            }
+            console.warn(`[runtime:${solverId}] stdout stalled for ${Math.round(readStallMs / 1000)}s (limit ${Math.round(stallThreshold / 1000)}s)`)
             this.handleHungSolver(solverId, `stdout stalled for ${Math.round(readStallMs / 1000)}s`)
             return
         }
@@ -961,9 +1200,10 @@ export class RuntimeManager {
         this.sendHeartbeat(solverId)
     }
 
-    /** Handle a hung solver — decide whether to auto-restart or give up.
-     *  When MAX_AUTO_RESTART_ATTEMPTS is 0 (never_restart mode), just log a warning
-     *  and let the solver continue running until natural completion. */
+    /** Handle a hung solver — decide whether to stall (keep running) or restart/give up.
+     *  Stall policy defaults to never_suspend: the solver is flagged "stalled" and
+     *  keeps running until natural completion; no kill, no slot release. restart mode
+     *  restores the historical kill+auto-restart behavior. */
     private async handleHungSolver(solverId: string, reason: string) {
         const solver = this.solvers.get(solverId)
         if (!solver) return
@@ -973,11 +1213,23 @@ export class RuntimeManager {
         // ── Idle solvers: never auto-restart. They are waiting for user input ──
         if (solver.status === "idle") return
 
-        // ── never_restart mode: log warning, don't stop — task continues until natural completion ──
+        // ── never_suspend (default): mark stalled and keep running ──
+        if (this.stallPolicy === "never_suspend") {
+            if (solver.status !== "stalled") {
+                solver.status = "stalled"
+                await this.appendSolverStartupLog(solverId, `[health-watchdog] stalled: ${reason} — still running (never_suspend)`)
+                // Notify UI for status refresh. reason avoids fatal keywords so the
+                // server-side hung handler does not treat this as a relaunch trigger.
+                if (this.onSolverHung) this.onSolverHung(solverId, `stalled-but-alive: ${reason}`)
+            }
+            // Don't stop heartbeat, don't mark error, don't release the slot — keep waiting.
+            return
+        }
+
+        // ── restart mode: never_restart short-circuit (keeps legacy behavior) ──
         if (MAX_AUTO_RESTART_ATTEMPTS <= 0) {
             console.log(`[runtime:${solverId}] ${solver.id.slice(0, 12)} is running slow (${reason}) but will not be restarted (never_restart mode)`)
             await this.appendSolverStartupLog(solverId, `[health-watchdog] slow-but-alive: ${reason} — continuing to wait (never_restart)`)
-            // Don't stop heartbeat, don't mark error — keep waiting
             return
         }
 
@@ -1124,8 +1376,15 @@ export class RuntimeManager {
         }
     }
 
-    /** Start a new solver container for a given prompt */
-    async launch(promptName: string, task: string, solverEnv?: Record<string, string>, options?: { solverId?: string; containerLabel?: string; autonomousTaskId?: string }): Promise<SolverInstance> {
+    /** Start a new solver container for a given prompt.
+     *  Acquires a running slot (queues FIFO when the global/label budget is full),
+     *  runs the launch, and keeps the slot held for the container's lifetime —
+     *  it is released when the solver leaves a live status (stopped/error/stopping). */
+    async launch(promptName: string, task: string, solverEnv?: Record<string, string>, options?: {
+        solverId?: string; containerLabel?: string; autonomousTaskId?: string
+        /** 额外 host:container[:mode] bind mounts（如审计源码 /root/source:ro）。 */
+        extraBinds?: string[]
+    }): Promise<SolverInstance> {
         await this.ensureReady()
         if (!this._dockerAvailable) {
             throw new Error(`Docker 未连接。${this._dockerLastError ?? "请按 d 重连"}`)
@@ -1134,14 +1393,187 @@ export class RuntimeManager {
             if (this._imageBuildPromise) {
                 throw new Error(`Docker 镜像构建中... 请等待完成后再创建容器。进度: ${this._imageBuildProgress}`)
             }
-            // Image not building — start build and tell user to wait
             this._startImageBuild()
             throw new Error("Docker 镜像尚未构建，已开始后台构建。请等待 5-30 分钟后重试。")
         }
 
         const id = options?.solverId?.trim() || crypto.randomUUID().slice(0, 8)
         const label = sanitizeContainerLabel(options?.containerLabel)
+
+        // Register the solver as "queued" before blocking so the UI sees it while waiting.
+        const queued = this.placeQueued(id, label, { promptName, task, autonomousTaskId: options?.autonomousTaskId?.trim() })
+
+        // Fast path: a slot is free right now → acquire inline (resolves in a microtask)
+        // and run the real launch before returning. The caller gets a running solver.
+        if (this.runningCount < this.maxRunning && this.labelSlotOk(label)) {
+            await this.acquireRunningSlot(label)
+            return this.runQueuedLaunch(promptName, task, solverEnv, options, label, queued.id)
+        }
+        // Slow path: no slot yet. Return the queued placeholder immediately so the HTTP
+        // request does not block on the FIFO wait; the real launch runs in the background
+        // once a slot frees (status transitions queued → starting → running via SSE).
+        this.queueBackgroundLaunch(label, () => this.runQueuedLaunch(promptName, task, solverEnv, options, label, queued.id))
+        return queued
+    }
+
+    /** True when the per-label budget (if any) still has room. */
+    private labelSlotOk(label: string): boolean {
+        const q = this.labelLimits.get(label)
+        if (!q || q <= 0) return true
+        return (this.labelActive.get(label) ?? 0) < q
+    }
+
+    /** Flip queued → starting, run doLaunch, and release the slot on failure.
+     *  The caller MUST have already acquired the running slot for `solverId`. */
+    private async runQueuedLaunch(
+        promptName: string, task: string, solverEnv: Record<string, string> | undefined,
+        options: { solverId?: string; containerLabel?: string; autonomousTaskId?: string; extraBinds?: string[] } | undefined,
+        label: string, solverId: string,
+    ): Promise<SolverInstance> {
+        const existing = this.solvers.get(solverId)
+        if (existing?.status === "queued") {
+            existing.status = "starting"
+            delete existing.queuePosition
+        }
+        try {
+            return await this.doLaunch(promptName, task, solverEnv, options)
+        } catch (err) {
+            // On launch failure the container never went live — free the slot now.
+            this.releaseRunningSlot(label)
+            const s = this.solvers.get(solverId)
+            if (s && s.status !== "queued") {
+                s.status = "error"
+                s.error = err instanceof Error ? err.message : String(err)
+            }
+            throw err
+        }
+        // On success the slot stays held until a live→terminal transition.
+    }
+
+    /** Wait for a running slot in the background, then run runQueuedLaunch.
+     *  Used by the slow path so launch() can return a queued placeholder immediately.
+     *  Errors flip the placeholder to error and release the slot. */
+    private queueBackgroundLaunch(label: string, run: () => Promise<SolverInstance>) {
+        this.acquireRunningSlot(label)
+            .then(() => run())
+            .catch(() => {
+                // run() already released the slot and marked the solver; swallow.
+            })
+            .catch(() => {
+                // acquire itself rejected (should not happen with current FIFO impl).
+            })
+    }
+
+    /** Is a solver operational enough to count against the running budget? */
+    private static isLiveStatus(status: string): boolean {
+        return status === "running" || status === "idle" || status === "starting" || status === "stalled"
+    }
+
+    /** Acquire a running slot, waiting FIFO (global then per-label) when at capacity.
+     *  The slot for a successfully launched solver is held until it goes terminal. */
+    private acquireRunningSlot(label: string): Promise<void> {
+        const globalOk = () => this.runningCount < this.maxRunning
+        const labelOk = () => {
+            const q = this.labelLimits.get(label)
+            if (!q || q <= 0) return true
+            return (this.labelActive.get(label) ?? 0) < q
+        }
+        if (globalOk() && labelOk()) {
+            this.runningCount += 1
+            this.labelActive.set(label, (this.labelActive.get(label) ?? 0) + 1)
+            return Promise.resolve()
+        }
+
+        return new Promise<void>((resolve) => {
+            const waiter = () => {
+                // Recheck both budgets when woken (limits may have changed via hot-tune).
+                this.labelQueues.get(label)?.splice(this.labelQueues.get(label)!.indexOf(waiter), 1)
+                if (globalOk() && labelOk()) {
+                    this.runningCount += 1
+                    this.labelActive.set(label, (this.labelActive.get(label) ?? 0) + 1)
+                    resolve()
+                } else {
+                    // Still blocked — requeue at end.
+                    this.enqueueWaiter(label, waiter)
+                }
+            }
+            this.enqueueWaiter(label, waiter)
+        })
+    }
+
+    /** Append a waiter to the per-label FIFO (global queue is implied by the label's own queue). */
+    private enqueueWaiter(label: string, waiter: () => void) {
+        let q = this.labelQueues.get(label)
+        if (!q) { q = []; this.labelQueues.set(label, q) }
+        q.push(waiter)
+    }
+
+    /** Free one slot for the given label and wake the next queued launcher (FIFO). */
+    private releaseRunningSlot(label: string) {
+        if (this.runningCount > 0) this.runningCount -= 1
+        const cur = this.labelActive.get(label) ?? 0
+        if (cur > 0) this.labelActive.set(label, cur - 1)
+        const q = this.labelQueues.get(label)
+        const next = q && q.length ? q.shift()! : undefined
+        if (next) next()
+        if (!q || !q.length) this.labelQueues.delete(label)
+    }
+
+    /** Wake any queued launchers when a budget increased. Returns count woken. */
+    private drainQueues(label?: string): number {
+        const labels = label ? [label] : [...this.labelQueues.keys()]
+        let woken = 0
+        for (const lb of labels) {
+            const q = this.labelQueues.get(lb)
+            while (q && q.length && this.runningCount < this.maxRunning) {
+                const lim = this.labelLimits.get(lb)
+                if (lim && lim > 0 && (this.labelActive.get(lb) ?? 0) >= lim) break
+                const next = q.shift()!
+                this.runningCount += 1
+                this.labelActive.set(lb, (this.labelActive.get(lb) ?? 0) + 1)
+                next()
+                woken += 1
+            }
+        }
+        return woken
+    }
+
+    /** Total number of solvers currently queued for a running slot. */
+    private totalQueued(): number {
+        let n = 0
+        for (const s of this.solvers.values()) if (s.status === "queued") n++
+        return n
+    }
+
+    /** Insert a solver as "queued" (status placeholder) before it blocks on the slot.
+     *  Returns the placeholder so the caller can release it on failure. */
+    private placeQueued(id: string, label: string, partial: { promptName: string; task: string; autonomousTaskId?: string }): SolverInstance {
+        if (!this.solvers.has(id)) {
+            const solver: SolverInstance = {
+                id,
+                containerId: id,
+                name: `${SOLVER_NAME_PREFIX}-${label ? `${label}-` : ""}${id}`,
+                promptName: partial.promptName,
+                task: partial.task,
+                containerLabel: label || undefined,
+                autonomousTaskId: partial.autonomousTaskId || undefined,
+                status: "queued",
+                queuePosition: this.totalQueued(),
+                createdAt: Date.now(),
+            }
+            this.solvers.set(id, solver)
+            return solver
+        }
+        return this.solvers.get(id)!
+    }
+
+    private async doLaunch(promptName: string, task: string, solverEnv?: Record<string, string>, options?: {
+        solverId?: string; containerLabel?: string; autonomousTaskId?: string; extraBinds?: string[]
+    }): Promise<SolverInstance> {
+        const id = options?.solverId?.trim() || crypto.randomUUID().slice(0, 8)
+        const label = sanitizeContainerLabel(options?.containerLabel)
         const autonomousTaskId = options?.autonomousTaskId?.trim() || undefined
+        const extraBinds = options?.extraBinds ?? []
         const name = label ? `${SOLVER_NAME_PREFIX}-${label}-${id}` : `${SOLVER_NAME_PREFIX}-${id}`
 
         let normalizedSolverEnv = this.normalizeSolverEnv(solverEnv)
@@ -1181,11 +1613,14 @@ export class RuntimeManager {
         try {
             const prompt = await this.hostConfig.getPrompt(promptName)
             if (prompt) {
-                const modelPrefId = typeof prompt.meta.model === "string" ? prompt.meta.model.trim() : ""
+                // 容器启动时注入的 TCH_MODEL_PREF_ID 优先于 prompt.meta.model
+                const envModelPrefId = normalizedSolverEnv.TCH_MODEL_PREF_ID?.trim() || ""
+                const modelPrefId = envModelPrefId || (typeof prompt.meta.model === "string" ? prompt.meta.model.trim() : "")
+                const modelSource = envModelPrefId ? "user-selected (TCH_MODEL_PREF_ID)" : "prompt default"
                 if (modelPrefId) {
                     const resolved = await this.hostConfig.resolveModelPref(modelPrefId)
                     const m = resolved.model
-                    await this.appendSolverStartupLog(id, `🤖 Model: ${(m as any).provider ?? "?"}/${m.id}`)
+                    await this.appendSolverStartupLog(id, `🤖 Model [${modelSource}]: ${(m as any).provider ?? "?"}/${m.id}`)
                     await this.appendSolverStartupLog(id, `🌐 API: ${m.api ?? "?"} → ${m.baseUrl ?? "(default)"}`)
                     const comp = (m as any).compat
                     await this.appendSolverStartupLog(id, `⚙️  Compat: ${comp ? JSON.stringify(comp) : "(none) — pure OpenAI format"}`)
@@ -1216,6 +1651,8 @@ export class RuntimeManager {
             `${baseDir}:${containerRuntimeDir}`,
             `${workspaceDir}:${containerWorkspaceDir}`,
             `${PAYLOADS_DIR}:${containerPayloadsDir}:ro`,
+            // 调用方请求的额外 bind（如代码审计源码 /root/source:ro）。
+            ...extraBinds,
         ]
 
         const injection = await resolveSolverInjection()
@@ -1266,9 +1703,15 @@ export class RuntimeManager {
             const initPayload: SolverInitPayload = { solverId: id, promptName, task: safeTask, challengeId: solver.challengeId, containerLabel: label || undefined, autonomousTaskId }
             await writeFile(resolve(baseDir, "init-payload.json"), JSON.stringify(initPayload), "utf-8")
 
+            const perSolver = this.perSolverConcurrency.get(id)
+            const solverEnvWithId: Record<string, string> = { ...normalizedSolverEnv, TCH_SOLVER_ID: id, TCH_SOLVER_BASE_DIR: containerRuntimeDir, TCH_SOLVER_SESSION_DIR: containerSessionDir, TCH_SOLVER_WORKSPACE: containerWorkspaceDir, TCH_PAYLOADS_DIR: containerPayloadsDir }
+            if (typeof perSolver === "number" && perSolver > 0) {
+                solverEnvWithId.TCH_MAX_PARALLEL_TOOLS = String(perSolver)
+                solver.labelConcurrency = perSolver
+            }
             const command = this.buildSolverRpcCommand(
                 injection.cmd,
-                { ...normalizedSolverEnv, TCH_SOLVER_ID: id, TCH_SOLVER_BASE_DIR: containerRuntimeDir, TCH_SOLVER_SESSION_DIR: containerSessionDir, TCH_SOLVER_WORKSPACE: containerWorkspaceDir, TCH_PAYLOADS_DIR: containerPayloadsDir },
+                solverEnvWithId,
             )
             const args = this.buildDockerArgs(name, binds, command, containerWorkspaceDir)
 
@@ -1469,6 +1912,15 @@ export class RuntimeManager {
         const solver = this.solvers.get(solverId)
         if (!solver) throw new Error(`Solver ${solverId} not found`)
 
+        // If still queued, it never took a live slot — just drop the placeholder.
+        if (solver.status === "queued") {
+            this.clearSolverRuntimeState(solverId)
+            this.solvers.delete(solverId)
+            return
+        }
+
+        // Releasing the live slot before we teardown lets a queued launch start sooner.
+        this.releaseRunningSlot(solver.containerLabel ?? "")
         solver.status = "stopping"
 
         // Stop health watchdog
@@ -1495,6 +1947,64 @@ export class RuntimeManager {
 
         solver.status = "stopped"
         this.clearSolverRuntimeState(solverId)
+    }
+
+    // ── Concurrency status & control (runtime-tunable, persisted via HostSettings) ──
+
+    /** Snapshot of the live concurrency state for the UI / SSE. */
+    getConcurrencyStatus(): RuntimeConcurrencyStatus {
+        const labels: Record<string, { limit: number; active: number; queued: number }> = {}
+        const seen = new Set<string>()
+        for (const s of this.solvers.values()) {
+            if (!s.containerLabel) continue
+            seen.add(s.containerLabel)
+        }
+        for (const lb of [...this.labelLimits.keys(), ...seen]) {
+            if (labels[lb]) continue
+            labels[lb] = {
+                limit: this.labelLimits.get(lb) ?? 0,
+                active: this.labelActive.get(lb) ?? 0,
+                queued: this.labelQueues.get(lb)?.length ?? 0,
+            }
+        }
+        return {
+            maxRunning: this.maxRunning,
+            running: this.runningCount,
+            queued: this.totalQueued(),
+            labelLimits: labels,
+            stallPolicy: this.stallPolicy,
+            stallThresholdMs: this.stallThresholdMsOverride > 0 ? this.stallThresholdMsOverride : READ_STALL_TIMEOUT_MS,
+            perSolverConcurrency: Object.fromEntries(this.perSolverConcurrency),
+        }
+    }
+
+    /** Hot-tune concurrency limits. Raises wake queued launchers; lowering freezes
+     *  future acquires (does not kill running solvers). Returns the new status. */
+    setConcurrency(patch: {
+        maxRunning?: number
+        labelLimits?: Record<string, number>
+        perSolverConcurrency?: Record<string, number>
+        stallPolicy?: "never_suspend" | "restart"
+        stallThresholdMs?: number
+    }): RuntimeConcurrencyStatus {
+        if (typeof patch.maxRunning === "number" && patch.maxRunning >= 1) {
+            this.maxRunning = Math.min(patch.maxRunning, 200)
+        }
+        if (patch.labelLimits) {
+            this.labelLimits = new Map(Object.entries(patch.labelLimits).filter(([, v]) => typeof v === "number"))
+        }
+        if (patch.perSolverConcurrency) {
+            this.perSolverConcurrency = new Map(Object.entries(patch.perSolverConcurrency).filter(([, v]) => typeof v === "number"))
+        }
+        if (patch.stallPolicy === "never_suspend" || patch.stallPolicy === "restart") {
+            this.stallPolicy = patch.stallPolicy
+        }
+        if (typeof patch.stallThresholdMs === "number" && patch.stallThresholdMs >= 0) {
+            this.stallThresholdMsOverride = patch.stallThresholdMs
+        }
+        // A raise may let queued launchers proceed.
+        this.drainQueues()
+        return this.getConcurrencyStatus()
     }
 
     /** List all tracked solver instances */
@@ -1954,6 +2464,144 @@ export class RuntimeManager {
         }
 
         return { deleted, errors }
+    }
+
+    /** Enumerate archived solver sessions under ARCHIVE_SOLVERS_DIR (the
+     *  deleteSolver()-archive path). Invisible to listAll(), so this is the only
+     *  way to surface them for cleanup. Fast: one stat per dir + one small JSON
+     *  read, parallelized with a concurrency cap — no recursive size walk. */
+    async listArchivedSolvers(): Promise<ArchivedSolverEntry[]> {
+        let names: string[]
+        try {
+            const dirents = await readdir(ARCHIVE_SOLVERS_DIR, { withFileTypes: true })
+            names = dirents.filter(d => d.isDirectory()).map(d => d.name)
+        } catch {
+            return []
+        }
+
+        const CONCURRENCY = 16
+        const entries = new Array<ArchivedSolverEntry | undefined>(names.length)
+        let idx = 0
+        async function worker() {
+            while (true) {
+                const i = idx++
+                if (i >= names.length) break
+                entries[i] = await describeArchive(names[i])
+            }
+        }
+        // run a bounded pool
+        const pool: Promise<void>[] = []
+        for (let i = 0; i < Math.min(CONCURRENCY, names.length); i++) pool.push(worker())
+        await Promise.all(pool)
+
+        const out = entries.filter((e): e is ArchivedSolverEntry => e !== undefined)
+        return out.sort((a, b) => b.createdAt - a.createdAt)
+    }
+
+    /** Compute on-disk sizes for a set of archive entryIds, lazily for the
+     *  currently visible page. No shell `du` (hangs on the WSL 9p mount); uses
+     *  an in-process recursive walk, cached by entryId+mtime. */
+    async computeArchiveSizes(entryIds: string[]): Promise<Record<string, number>> {
+        const out: Record<string, number> = {}
+        const ids = entryIds.filter(id => ARCHIVE_ENTRY_ID_RE.test(id))
+        const CONCURRENCY = 8
+        let idx = 0
+        async function worker() {
+            while (true) {
+                const i = idx++
+                if (i >= ids.length) break
+                const id = ids[i]
+                try {
+                    const dir = archiveDir(id)
+                    const st = await stat(dir)
+                    const cacheKey = `${id}@${st.mtimeMs}`
+                    const cached = archiveSizeCache.get(cacheKey)
+                    if (cached !== undefined) {
+                        out[id] = cached
+                    } else {
+                        const bytes = await walkDirSize(dir)
+                        archiveSizeCache.set(cacheKey, bytes)
+                        out[id] = bytes
+                    }
+                } catch {
+                    out[id] = 0
+                }
+            }
+        }
+        const workers: Promise<void>[] = []
+        for (let i = 0; i < Math.min(CONCURRENCY, ids.length); i++) workers.push(worker())
+        await Promise.all(workers)
+        return out
+    }
+
+    /** Delete a single archived solver session (delegates to bulk). */
+    async deleteArchivedSolver(entryId: string): Promise<ArchiveDeleteResult> {
+        return this.bulkDeleteArchives([entryId])
+    }
+
+    /** Permanently delete archived solver dirs. Validates entryId shape
+     *  (rejects traversal/absolute paths), fs.rm user-owned files directly, and
+     *  routes root-owned leftovers through removeArchiveDirs (Docker-root rm).
+     *  Partial success is reported per-entry; one bad dir never fails the whole
+     *  batch. */
+    async bulkDeleteArchives(entryIds: string[]): Promise<ArchiveDeleteResult> {
+        const results: string[] = []
+        const errors: string[] = []
+        let deleted = 0
+        const remaining: string[] = []
+
+        for (const id of entryIds) {
+            if (typeof id !== "string" || !ARCHIVE_ENTRY_ID_RE.test(id) || id.includes("..") || id.startsWith("/")) {
+                errors.push(`${id}: invalid entry id`)
+                results.push(`skipped invalid archive: ${id}`)
+                continue
+            }
+            const dir = archiveDir(id)
+            let ok = false
+            try {
+                await rm(dir, { recursive: true, force: true })
+                ok = true
+            } catch (err: any) {
+                if (err?.code === "EACCES" || err?.code === "EPERM") {
+                    remaining.push(dir)
+                } else if (err?.code === "ENOENT") {
+                    ok = true // already gone — count as deleted
+                } else {
+                    errors.push(`${id}: ${err.message}`)
+                }
+            }
+            if (ok) {
+                deleted++
+                results.push(`deleted archive: ${id}`)
+            }
+        }
+
+        if (remaining.length > 0) {
+            const rmErrors = await removeArchiveDirs(remaining)
+            errors.push(...rmErrors)
+            // removeArchiveDirs reports only failures; re-check existence to
+            // decide which each remaining dir actually got removed.
+            for (const dir of remaining) {
+                const id = dir.split("/").pop() ?? dir
+                let gone = false
+                try { gone = !(await pathExists(dir)) } catch { gone = false }
+                if (gone) {
+                    deleted++
+                    results.push(`deleted archive: ${id}`)
+                } else {
+                    results.push(`failed archive: ${id}`)
+                }
+            }
+        }
+
+        // clear size cache for deleted entries
+        for (const id of [...entryIds]) {
+            for (const key of [...archiveSizeCache.keys()]) {
+                if (key.startsWith(`${id}@`)) archiveSizeCache.delete(key)
+            }
+        }
+
+        return { ok: true, deleted, errors, results }
     }
 
     /** Scan for running Docker containers on startup and reconnect to them */
