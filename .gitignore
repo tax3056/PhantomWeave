@@ -12,8 +12,8 @@ coverage
 
 # logs
 logs
-_.log
-report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+*.log
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 # dotenv environment variable files
 .env
@@ -41,9 +41,38 @@ fix-deps.sh
 
 # Claude Code personal settings (machine-specific)
 .claude/settings.local.json
+.claude/devlog.state.json
+.claude/skills/ui-ux-pro-max/scripts/__pycache__/
+
+# 本地 dev 进程 pid(运行时产物,机器相关)
+packages/ui-pentest/.dev-pids.json
+*.pid
 
 # Large local backups / Windows reserved-name artifacts (never commit)
 /kali-backup.tar
-/nul
+nul
 *.tar
+*.tar.gz
+*.zip
+*.whl
+*.traineddata
+*.pyc
+__pycache__/
+*.bak
+/tmp-tsc-out.txt
+tmp-*
+
+# deploy/ 离线产物(大文件)不进库;脚本/配置/Dockerfile 保留
+# 反向规则:先忽略整个 deploy/,再 ! 白名单源码类
+deploy/**
+!deploy/
+!deploy/**/
+!deploy/**/*.sh
+!deploy/**/*.service
+!deploy/**/*.json
+!deploy/**/*.md
+!deploy/**/*.py
+!deploy/**/*.txt
+!deploy/**/*.cna
+!deploy/**/Dockerfile*
 

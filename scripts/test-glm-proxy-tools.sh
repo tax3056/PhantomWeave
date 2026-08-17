@@ -2,8 +2,8 @@
 # GLM 代理工具调用连通性诊断
 # 用法: bash scripts/test-glm-proxy-tools.sh
 
-PROXY_URL="${1:-http://43.226.44.211:65533}"
-API_KEY="${2:-sk-8cj92yNxmMKuC2NntxFyQYf2sFf1IcxmCoPCnwRGDBztXpXQ}"
+PROXY_URL="${1:-http://YOUR_PROXY_HOST:PORT}"
+API_KEY="${2:-sk-YOUR_API_KEY_HERE}"
 MODEL="${3:-glm-5.2}"
 
 RED='\033[0;31m'
@@ -193,7 +193,7 @@ RESP4=$(curl -s --max-time 120 "$PROXY_URL/v1/chat/completions" \
       {\"type\":\"function\",\"function\":{\"name\":\"browser_fill\",\"description\":\"Fill form field\",\"parameters\":{\"type\":\"object\",\"properties\":{\"selector\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"}},\"required\":[\"selector\",\"value\"]}}},
       {\"type\":\"function\",\"function\":{\"name\":\"browser_screenshot\",\"description\":\"Take screenshot\",\"parameters\":{\"type\":\"object\",\"properties\":{}}},
       {\"type\":\"function\",\"function\":{\"name\":\"security_kimi_search\",\"description\":\"Security knowledge search\",\"parameters\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"]}}},
-      {\"type\":\"function\",\"function\":{\"name\":\"spawn_sub_agent\",\"description\":\"Spawn sub-agent\",\"parameters\":{\"type\":\"object\",\"properties\":{\"prompt\":{\"type\":\"string\"}},\"required\":[\"prompt\"]}}},
+      {\"type\":\"function\",\"function\":{\"name\":\"subagent\",\"description\":\"Spawn sub-agent\",\"parameters\":{\"type\":\"object\",\"properties\":{\"prompt\":{\"type\":\"string\"}},\"required\":[\"prompt\"]}}},
       {\"type\":\"function\",\"function\":{\"name\":\"ingest_sub_agent_output\",\"description\":\"Ingest sub-agent output\",\"parameters\":{\"type\":\"object\",\"properties\":{\"agent_id\":{\"type\":\"string\"}},\"required\":[\"agent_id\"]}}},
       {\"type\":\"function\",\"function\":{\"name\":\"document_finding\",\"description\":\"Document a finding\",\"parameters\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"severity\":{\"type\":\"string\"},\"description\":{\"type\":\"string\"}},\"required\":[\"name\",\"severity\",\"description\"]}}},
       {\"type\":\"function\",\"function\":{\"name\":\"captcha_recognize_text\",\"description\":\"Recognize CAPTCHA text\",\"parameters\":{\"type\":\"object\",\"properties\":{\"image_url\":{\"type\":\"string\"}},\"required\":[\"image_url\"]}}},
