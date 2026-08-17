@@ -19,8 +19,12 @@
 #               → {"x": <缺口的 x 像素>, "y": <y 像素>}  (滑块要拖到的目标坐标)
 #
 # 诚实边界:ddddocr 是通用预训练。文字码命中率不错;点选/滑块对部分站点特殊样式
-# 会偏。本 sidecar 只负责"本地能解就解",解不了由 TS 端降级到 Tesseract→AI Vision→人工。
+# 会偏。det(点选)对目标过小/紧邻/低对比会漏框,TS 端按 targets 数量比对,
+# 不足即降级 AI Vision/人工,不强行误点。本 sidecar 只负责"本地能解就解",
+# 解不了由 TS 端降级到 Tesseract→AI Vision→人工。
 # 不接付费打码 API —— 用户硬约束:免费/离线,失败归人工。
+# cv2 注意:ddddocr 1.6.1 import 即 safe_import_opencv(缺失 raise,非软失败),
+# 故 opencv-python-headless 是硬依赖 —— 文字 classify 路径也必须装 cv2。
 
 import sys
 import json
@@ -151,18 +155,34 @@ def handle_slide(payload):
         # slide_comparison 需要两张同尺寸完整图;backgound 作 target 不对,
         # 退化:只有背景无小图时,ddddocr 没法可靠定位 → 返回 not_solved,让 TS 降级。
         return {"ok": True, "result": {"solved": False, "reason": "no_slider_piece: slide_match 需要 slider 小图"}}
-    # res 形如 {"target_y": ..., "target": [x1,y1,x2,y2]}
+    # ddddocr 1.6.1 slide_match 返回形如
+    #   {"target": [x, y], "target_x": x, "target_y": y, "confidence": ..}
+    # (simple_target=True 时 target 是 2 元素 [x,y],非 4 元素 bbox)。
+    # 旧版/非 simple 可能给 4 元素 [x1,y1,x2,y2] —— 两种都兼容。
     if not res or "target" not in res:
         return {"ok": True, "result": {"solved": False}}
-    x1, y1, x2, y2 = res["target"]
+    t = res["target"]
+    w = h = None
+    if len(t) == 4:
+        x1, y1, x2, y2 = t
+        x, y = float(x1), float((y1 + y2) / 2)
+        w, h = float(x2 - x1), float(y2 - y1)
+    elif len(t) == 2:
+        x, y = float(t[0]), float(t[1])
+        # simple 模式不给宽高
+    else:
+        return {"ok": True, "result": {"solved": False, "reason": f"unexpected target shape: {t}"}}
+    # 优先用 ddddocr 直接给的 target_x/target_y(若有),更准
+    x = float(res.get("target_x", x))
+    y = float(res.get("target_y", y))
     return {
         "ok": True,
         "result": {
             "solved": True,
-            "x": float(x1),          # 滑块要拖到的目标 x (像素)
-            "y": float((y1 + y2) / 2),
-            "width": float(x2 - x1),
-            "height": float(y2 - y1),
+            "x": x,                    # 滑块要拖到的目标 x (像素)
+            "y": y,
+            "width": w,                # 1.6.1 simple 模式下为 None
+            "height": h,
         },
     }
 

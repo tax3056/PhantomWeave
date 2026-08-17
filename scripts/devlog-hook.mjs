@@ -40,7 +40,6 @@ function relOf(abs) {
 
 function areaOf(rel) {
     if (rel.startsWith("packages/core/")) return "core"
-    if (rel.startsWith("packages/ui-web/")) return "ui-web"
     if (rel.startsWith("packages/ui-tui/")) return "ui-tui"
     if (rel.startsWith("packages/ui-pentest/")) return "ui-pentest"
     if (rel.startsWith("packages/libs/")) return "libs"
@@ -132,7 +131,7 @@ function fmtDelta(c) {
 
 function summarize(changed) {
     // group by area, preserve a stable order
-    const order = ["core", "ui-web", "ui-tui", "ui-pentest", "libs", "cli", "scripts", "docs", "root"]
+    const order = ["core", "ui-tui", "ui-pentest", "libs", "cli", "scripts", "docs", "root"]
     const groups = {}
     for (const c of changed) {
         const a = areaOf(c.rel)

@@ -64,6 +64,13 @@ await mkdir(dirname(outfile), { recursive: true })
 // 本项目通过 unix socket / 本地 docker CLI 连接 Docker daemon，从不使用 SSH 通道，
 // 因此把 ssh2 / cpu-features 桩成空模块，既避免编译期解析 .node 失败，
 // 也避免运行期 "Cannot find package 'ssh2'"（external 在编译二进制的 $bunfs 里找不到模块）。
+//
+// playwright-core@1.61 的 coreBundle.js 用 require("chromium-bidi/...") 引用其内置
+// BiDi 桥，但 chromium-bidi 既不在 package.json deps 里也不在 node_modules 里
+// （playwright 自己用别的方式分发）。Bun 编译期解析不到 → "Could not resolve" +
+// 级联的 "await can only be used inside async" 解析错。本项目浏览器自动化走 CDP
+// （browser MCP / playwright-engine），从不使用 WebDriver BiDi，故把 chromium-bidi/*
+// 桩成空模块，让 bundler 过解析；运行期 BiDi 路径不会被触达。
 const stubNativeDeps = {
     name: "stub-native-deps",
     setup(build: any) {
@@ -71,6 +78,7 @@ const stubNativeDeps = {
         const stub = (path: string) => ({ path, namespace: "stub-dep" })
         build.onResolve({ filter: /^ssh2$/ }, (args: any) => stub("ssh2"))
         build.onResolve({ filter: /^cpu-features$/ }, (args: any) => stub("cpu-features"))
+        build.onResolve({ filter: /^chromium-bidi/ }, (args: any) => stub("chromium-bidi"))
         build.onLoad({ filter: /.*/, namespace: "stub-dep" }, (args: any) => ({
             contents: STUB,
             loader: "js",
