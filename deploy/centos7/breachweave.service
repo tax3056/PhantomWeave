@@ -1,0 +1,83 @@
+# breachweave.service — systemd unit,守护宿主 web 进程
+#
+# 装到 /etc/systemd/system/breachweave.service
+# 启用: systemctl daemon-reload && systemctl enable --now breachweave
+#
+# 宿主进程: /opt/breachweave/tch-agent-linux-x64 web --listen 0.0.0.0:3000
+# 这是 Bun --compile 产出的自包含二进制(bun-linux-x64-baseline 目标,glibc≥2.17 可在
+# CentOS7 跑)。服务器不需要 bun / node / 源码。
+
+[Unit]
+Description=BreachWeave host (web UI + solver orchestration)
+Documentation=https://github.com/your-org/breachweave
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+# 依赖 docker:solver 容器靠 docker.sock 起。docker 没起则宿主起任务会失败,
+# 但宿主自身(web UI)能起,等 docker 起来后 UI 里点重连即可。
+
+[Service]
+Type=simple
+
+# ── 二进制 ──
+ExecStart=/opt/breachweave/tch-agent-linux-x64 web --listen 0.0.0.0:3000
+WorkingDirectory=/opt/breachweave
+
+# ── 用户 ──
+# 用 root:最省事,docker.sock 默认 root 可读写。
+# 若改非 root:确保该用户在 docker 组(usermod -aG docker <u>),且能读 ~/.tch-agent/。
+User=root
+
+# ── 环境变量 ──
+Environment=NODE_ENV=production
+Environment=HOME=/root
+
+# 并发上限:TCH_MAX_CONCURRENT_TASKS(范围 1-200,默认 5)。
+# 等价旧 docker-compose dev 的 200;CentOS7 服务器按内存调,16G 建议 20,32G 可 50。
+Environment=TCH_MAX_CONCURRENT_TASKS=20
+
+# 内存阈值:ResourceManager 构造时读取覆盖默认(65/80/90)。
+# 超 EMERGENCY 触发 emergencyReclaim 真实暂停低优任务。CentOS7 内存紧可调低。
+Environment=MEMORY_THRESHOLD_HIGH=65
+Environment=MEMORY_THRESHOLD_CRITICAL=80
+Environment=MEMORY_THRESHOLD_EMERGENCY=90
+
+# 安全模式的安全闸门由 ~/.tch-agent/config/settings.json 的 tch.safety 控制
+# (SafetyGuard 实时读同一真值源,1s 缓存)。默认 enforce:
+#   - safe/dangerous 自动放行
+#   - critical(webshell上传/SQL写)弹人工审批
+#   - blocked(数据销毁/DoS/改密)硬拦不可放行
+# 如需切换:改 settings.json,或 UI 全局安全开关页 vermeiden 重启。
+
+# ── LLM API 出站代理(按需开) ──
+# Environment=HTTPS_PROXY=http://127.0.0.1:7890
+# Environment=HTTP_PROXY=http://127.0.0.1:7890
+# Environment=NO_PROXY=127.0.0.1,localhost,::1
+
+# ── 资源上限(可选,systemd 层兜底) ──
+# MemoryMax=8G
+# CPUQuota=300%
+
+# ── 重启策略 ──
+Restart=on-failure
+RestartSec=5s
+# 崩溃频繁则退避:每次重启间隔翻倍,上限 60s
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+# ── 日志 → journald(journalctl -u breachweave 看) ──
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=breachweave
+
+# ── 优雅停止:给 solver 容器收尾时间 ──
+# 宿主收到 SIGTERM 会停所有 running solver(docker stop -t 5),给 30s 余量。
+KillSignal=SIGTERM
+TimeoutStopSec=30s
+
+# ── 安全加固(尽量收紧,但保留 docker.sock + 网络能力) ──
+# 注意:不能用 ProtectSystem=strict / ReadOnlyRoot,因为宿主要写 ~/.tch-agent/
+# (solvers/config/runtime/evolve 全在那)。保留默认可写权限。
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

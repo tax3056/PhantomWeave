@@ -144,7 +144,7 @@ async function main() {
         .option("--tunnel-token <user:pass>", "tunnel credential; omit to auto-generate a random one")
         .option("--tunnel-port <port>", "local auth-proxy listen port (default: random)")
         .action(async (opts) => {
-            const { startWeb } = await import("@tch/ui-web")
+            const { startWeb } = await import("@tch/ui-pentest")
             const listen = parseListenAddress(String(opts.listen ?? DEFAULT_WEB_LISTEN))
             const server = await startWeb(listen)
 

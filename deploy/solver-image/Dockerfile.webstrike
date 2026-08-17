@@ -1,0 +1,225 @@
+# Dockerfile.webstrike — 精简版 Kali solver 镜像(仅 web 打点能力)
+#
+# 基于 packages/core/src/runtime/assets/Dockerfile,剥离 AD / 内网横移工具链,
+# 保留 web 打站完整工具链 + 浏览器自动化(过登录/渲染)。
+#
+# 保留: nmap/whatweb/curl · ffuf/gobuster/dirsearch/wfuzz+seclists ·
+#        nuclei+nuclei-templates/sslscan/sqlmap · hashcat/hydra/john/fcrackzip ·
+#        subfinder/katana/dalfox · chromium+agent-browser ·
+#        python(pwntools/pycryptodome/flask/jinja2/pyjwt 等)
+# 砍掉(makes 镜像更小、web 打站能力零损失):
+#        impacket/bloodhound/certipy-ad/NetExec/kerbrute/noPac/zerologon/PetitPotam/
+#        krbrelayx/PKINITtools/Rubeus/coercer/bloodyAD/adidnsdump/dsinternals/
+#        requests_ntlm2/ldapdomaindump · default-jre-headless/jwt_tool(pyjwt 足够)
+#        · default-mysql-client/redis-tools/responder/enum4linux/pipx/fscan
+#
+# 产物镜像名固定 tch-agent:latest —— 宿主 RuntimeManager.config.image 硬编码该名。
+# 宿主 _buildImage() 只要 hasImage()+架构==amd64 即判 ready,不会重建,故 VPS 离线
+# load 此镜像后不碰公网。build-offline.sh / build-solver-image.sh 会打
+# ai.tch-agent.dockerfile-sha256 label(信息用,非就绪判定依据)。
+# 架构锁定 linux/amd64(RUNTIME_IMAGE_ARCH="amd64")。
+#
+# 构建机:FROM kali-base:local(本地加载的 Kali 镜像,见 kali-base.tar)。
+#   构建机需有网络(apt/pip/npm 走国内镜像);VPS 不参与构建,只 docker load。
+
+FROM kali-base:local AS base
+
+ARG KALI_MIRROR=http://mirrors.ustc.edu.cn/kali
+ARG HTTP_PROXY
+ARG HTTPS_PROXY
+ARG ALL_PROXY
+ARG NO_PROXY
+ARG http_proxy
+ARG https_proxy
+ARG all_proxy
+ARG no_proxy
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV AGENT_BROWSER_HEADLESS=1
+ENV AGENT_BROWSER_EXECUTABLE_PATH=/usr/bin/chromium
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN set -eux; \
+    printf 'deb %s kali-rolling main contrib non-free non-free-firmware\n' "$KALI_MIRROR" > /etc/apt/sources.list; \
+    printf 'deb-src %s kali-rolling main contrib non-free non-free-firmware\n' "$KALI_MIRROR" >> /etc/apt/sources.list; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        wget \
+        git \
+        7zip \
+        7zip-rar \
+        unzip \
+        jq \
+        file \
+        xxd \
+        binutils \
+        openssh-client \
+        openssh-server \
+        iproute2 \
+        iputils-ping \
+        xdg-utils \
+        python3 \
+        python-is-python3 \
+        python3-pip \
+        python3-venv \
+        sqlite3 \
+        \
+        chromium \
+        chromium-sandbox \
+        fonts-liberation \
+        fonts-noto-color-emoji \
+        fonts-noto-cjk \
+        \
+        fcrackzip \
+        hashcat \
+        hydra \
+        john \
+        nmap \
+        gobuster \
+        whatweb \
+        rarcrack \
+        sslscan \
+        sqlmap \
+        proxychains4 \
+        seclists \
+        wfuzz \
+        dirsearch; \
+    rm -rf /var/lib/apt/lists/*
+
+# ── pip & git mirror config (before any pip/git operations) ──
+RUN pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple \
+    && pip config set global.trusted-host pypi.tuna.tsinghua.edu.cn \
+    && git config --global url."https://github.com/".insteadOf git://github.com/ \
+    && git config --global http.lowSpeedLimit 0 \
+    && git config --global http.lowSpeedTime 999999 \
+    && if [ -n "$HTTPS_PROXY" ]; then \
+         git config --global http.proxy "$HTTPS_PROXY"; \
+       elif [ -n "$https_proxy" ]; then \
+         git config --global http.proxy "$https_proxy"; \
+       elif [ -n "$HTTP_PROXY" ]; then \
+         git config --global http.proxy "$HTTP_PROXY"; \
+       fi
+
+# 仅 web 打点向 python 库(AD/内网向 impacket/certipy/bloodhound 等已剥离)
+RUN python -m pip install --break-system-packages --ignore-installed --no-cache-dir \
+        "cryptography>=36.0.1" \
+        httpx \
+        "idna>=3.3" \
+        "pyOpenSSL>=22.0.0" \
+        "requests>=2.27.0" \
+        websocket-client \
+        dnspython \
+        pwntools \
+        pycryptodome \
+        pypsrp \
+        scapy \
+        beautifulsoup4 \
+        "lxml>=4.9.2" \
+        pyyaml \
+        jsbeautifier \
+        python-socketio \
+        colorama \
+        tqdm \
+        rich \
+        flask \
+        jinja2 \
+        flask-unsign \
+        pyjwt \
+        sympy \
+        z3-solver \
+        tldextract \
+        urllib3
+
+# nodejs(agent-browser 依赖;构建机有网,走 nodesource)
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - 2>/dev/null \
+    && apt-get install -y --no-install-recommends nodejs 2>/dev/null \
+    && rm -rf /var/lib/apt/lists/* \
+    || echo "nodejs install skipped (network unavailable)"
+
+ENV PATH="/root/.local/bin:$PATH"
+
+RUN apt-get update \
+    && (apt-get install -y --no-install-recommends ncat || apt-get install -y --no-install-recommends netcat-openbsd || echo "No netcat variant available") \
+    && rm -rf /var/lib/apt/lists/*
+
+FROM base AS agent-browser-builder
+
+# agent-browser — 浏览器自动化打登录态/SPA 渲染(打站保留)。
+# 构建机有网 → npm install;失败则跳过(solver 降级到裸 chromium/CDP,主线打站不受影响)。
+ARG AGENT_BROWSER_VERSION=latest
+ARG AGENT_BROWSER_TAR=/opt/local/agent-browser.tar.gz
+RUN if [ -f "$AGENT_BROWSER_TAR" ]; then \
+        mkdir -p /opt/agent-browser && tar -zxf "$AGENT_BROWSER_TAR" -C /opt/agent-browser --strip-components=1; \
+    elif command -v npm >/dev/null 2>&1; then \
+        npm install -g --prefix /opt/agent-browser "agent-browser@${AGENT_BROWSER_VERSION}" 2>/dev/null || true; \
+    else echo "agent-browser skipped (no npm, no tar)"; fi
+RUN /opt/agent-browser/bin/agent-browser --version 2>/dev/null || echo "agent-browser not runnable (non-fatal)"
+
+# ffuf — 目录/参数爆破主力(保留)。优先用本地 tarball(build-resilience),缺则联网。
+COPY tarballs/ffuf.tar.gz /tmp/ffuf.tar.gz
+RUN tar -zxf /tmp/ffuf.tar.gz -C /tmp && cp /tmp/ffuf /opt/ffuf && chmod +x /opt/ffuf \
+    || (wget -q "https://github.com/ffuf/ffuf/releases/download/v2.1.0/ffuf_2.1.0_linux_amd64.tar.gz" \
+        && tar -zxf ffuf_2.1.0_linux_amd64.tar.gz && cp ffuf /opt/ffuf && chmod +x /opt/ffuf) \
+    || (echo "ffuf skipped" && touch /opt/ffuf)
+
+# nuclei — 漏洞扫描主力(保留)。优先用本地 zip(build-resilience),缺则联网。
+COPY tarballs/nuclei.zip /tmp/nuclei.zip
+RUN unzip -q /tmp/nuclei.zip -d /tmp/nuclei && cp /tmp/nuclei/nuclei /opt/nuclei && chmod +x /opt/nuclei \
+    || (wget -q "https://github.com/projectdiscovery/nuclei/releases/download/v3.3.7/nuclei_3.3.7_linux_amd64.zip" \
+        && unzip -q nuclei_3.3.7_linux_amd64.zip -d /tmp/nuclei && cp /tmp/nuclei/nuclei /opt/nuclei && chmod +x /opt/nuclei) \
+    || (echo "nuclei skipped" && touch /opt/nuclei)
+
+# subfinder — 真实被动子域名枚举(CT 日志+多源聚合),autonomous 单容器自跑全链必需。
+COPY tarballs/subfinder.zip /tmp/subfinder.zip
+RUN unzip -q -o /tmp/subfinder.zip -d /tmp/subfinder && cp /tmp/subfinder/subfinder /opt/subfinder && chmod +x /opt/subfinder \
+    || (wget -q "https://github.com/projectdiscovery/subfinder/releases/download/v2.6.7/subfinder_2.6.7_linux_amd64.zip" \
+        && unzip -q -o subfinder_2.6.7_linux_amd64.zip -d /tmp/subfinder && cp /tmp/subfinder/subfinder /opt/subfinder && chmod +x /opt/subfinder) \
+    || (echo "subfinder skipped" && touch /opt/subfinder)
+
+# katana — Web 爬虫,摊开端点/参数面。
+COPY tarballs/katana.zip /tmp/katana.zip
+RUN unzip -q -o /tmp/katana.zip -d /tmp/katana && cp /tmp/katana/katana /opt/katana && chmod +x /opt/katana \
+    || (wget -q "https://github.com/projectdiscovery/katana/releases/download/v1.1.2/katana_1.1.2_linux_amd64.zip" \
+        && unzip -q -o katana_1.1.2_linux_amd64.zip -d /tmp/katana && cp /tmp/katana/katana /opt/katana && chmod +x /opt/katana) \
+    || (echo "katana skipped" && touch /opt/katana)
+
+# dalfox — XSS 扫描/验证。
+COPY tarballs/dalfox.tar.gz /tmp/dalfox.tar.gz
+RUN tar -zxf /tmp/dalfox.tar.gz -C /tmp && cp /tmp/dalfox /opt/dalfox && chmod +x /opt/dalfox \
+    || (wget -q "https://github.com/hahwul/dalfox/releases/download/v2.9.3/dalfox_2.9.3_linux_amd64.tar.gz" \
+        && tar -zxf dalfox_2.9.3_linux_amd64.tar.gz && mv dalfox /opt/dalfox && chmod +x /opt/dalfox) \
+    || (echo "dalfox skipped" && touch /opt/dalfox)
+RUN rm -rf /tmp/nuclei /tmp/ffuf.tar.gz /tmp/nuclei.zip nuclei_*.tar.gz nuclei_*.zip ffuf ffuf_*.tar.gz \
+        subfinder_*.zip katana_*.zip dalfox_*.tar.gz /tmp/subfinder /tmp/katana /tmp/subfinder.zip /tmp/katana.zip /tmp/dalfox.tar.gz /tmp/dalfox 2>/dev/null || true
+
+FROM base
+
+COPY --from=agent-browser-builder /opt/agent-browser /opt/agent-browser
+COPY --from=agent-browser-builder /opt/ffuf /opt/ffuf
+COPY --from=agent-browser-builder /opt/nuclei /opt/nuclei
+COPY --from=agent-browser-builder /opt/subfinder /opt/subfinder
+COPY --from=agent-browser-builder /opt/katana /opt/katana
+COPY --from=agent-browser-builder /opt/dalfox /opt/dalfox
+
+RUN ln -sf /opt/agent-browser/bin/agent-browser /usr/local/bin/agent-browser 2>/dev/null || true
+RUN [ -f /opt/ffuf ] && chmod +x /opt/ffuf && ln -sf /opt/ffuf /usr/local/bin/ffuf || true
+RUN [ -f /opt/nuclei ] && chmod +x /opt/nuclei && ln -sf /opt/nuclei /usr/local/bin/nuclei || true
+RUN [ -f /opt/subfinder ] && chmod +x /opt/subfinder && ln -sf /opt/subfinder /usr/local/bin/subfinder || true
+RUN [ -f /opt/katana ] && chmod +x /opt/katana && ln -sf /opt/katana /usr/local/bin/katana || true
+RUN [ -f /opt/dalfox ] && chmod +x /opt/dalfox && ln -sf /opt/dalfox /usr/local/bin/dalfox || true
+
+# nuclei-templates(漏扫模板库,打站必需;网络失败可跳过,non-essential)
+RUN git clone --depth 1 https://github.com/projectdiscovery/nuclei-templates.git /root/nuclei-templates || true
+
+# rockyou 字典(弱口令爆破可能用)
+RUN gunzip -f /usr/share/wordlists/rockyou.txt.gz 2>/dev/null || true
+
+RUN rm -rf /tmp/setup /tmp/*.zip /tmp/*.deb /var/lib/apt/lists/*
+
+# SafetyGuard 等模块用它识别"当前在 solver 容器内,非目标机"。保留。
+RUN touch /root/THIS_IS_DOCKER_CONTAINER_NOT_TARGET_MACHINE.txt

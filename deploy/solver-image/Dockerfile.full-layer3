@@ -1,0 +1,43 @@
+# Dockerfile.full-layer3 — 最终修补:
+#   1. impacket 库的 cryptography 冲突 — declarative_asn1 被新版 cryptography 删。
+#      解法:装与 python3.13+ 兼容的 impacket dev 版(github 直连原始 tarball),
+#      并固定 cryptography==42(declarative_asn1 还在)兜底。
+#   2. NetExec — pip 直装走 tsinghua(pypi 镜像没有 netexec? 试 github release 二进制)。
+#   3. rockyou — 用 apt 包 kata-runtime? no; 直接 wget kali 仓库的 rockyou.txt.gz(网络跳过即降级)。
+#
+# FROM tch-agent:latest(layer2 产物,8.4GB)。
+
+FROM tch-agent:latest
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# ── 1. impacket/certipy 修复:回退到与已有 cryptography 兼容的组合 ──
+# python3.13 → cryptography 43+ 的 _rust 里删了 declarative_asn1。
+# 方案A: cryptography==42.0.8 保留 declarative_asn1 C 后端 + impacket 匹配。
+# 但 Kali py3.13 若需 cryptography>=43 才能编译,则只能等 impacket 出 compatible。
+# 先试 pin cryptography==42.0.8(Python 3.13 官方 wheel 支持到 42.0.x)。
+RUN python -m pip install --break-system-packages --ignore-installed --no-cache-dir \
+        "cryptography==42.0.8" \
+        "impacket>=0.12.0" \
+        certipy-ad \
+        bloodhound \
+        ldapdomaindump \
+        coercer \
+        dsinternals \
+        requests_ntlm2 2>/tmp/pip-err.log \
+        && python3 -c "from cryptography.hazmat.bindings._rust import *; print()" 2>/dev/null; \
+    python3 -c "import impacket,certipy,bloodhound,ldapdomaindump,coercer,dsinternals; print('AD libs import OK')" 2>&1 | tail -1 \
+    || python3 -c "import impacket; print('impacket alone OK')" 2>&1 | tail -1 \
+    || echo "AD libs partial (non-fatal; see /tmp/pip-err.log)"
+
+# ── 2. NetExec 尝试 github 直接发布 tarball(比 pipx git clone 稳) ──
+# NetExec 无官方 pip 名的 OSS wheel;这里试其 releases binary。
+RUN (curl -fsSL --max-time 60 https://github.com/Pennyw0rth/NetExec/releases/latest/download/nxc -o /usr/local/bin/nxc 2>/dev/null \
+        && chmod +x /usr/local/bin/nxc \
+        && ln -sf /usr/local/bin/nxc /usr/local/bin/netexec \
+        && echo "NetExec binary OK" \
+    ) || pip install --break-system-packages --no-cache-dir netexec 2>/dev/null && echo "NetExec via pip" \
+    || echo "NetExec skipped (no github release; pipx pipfallback absent)"
+
+RUN rm -rf /var/lib/apt/lists/*
+RUN touch /root/THIS_IS_DOCKER_CONTAINER_NOT_TARGET_MACHINE.txt

@@ -1,0 +1,31 @@
+# Python 依赖 —— 验证码本地求解 sidecar (scripts/ddddocr-sidecar.py)
+#
+# 用户硬约束:验证码求解"免费/离线优先,失败归人工,不接付费打码 API"。
+# ddddocr 是纯本地 ONNX 推理,无外发,免费。
+#
+# ⚠ 注意:只装 ddddocr+onnxruntime 两个顶层包是不够的 —— pip 会再拉
+#   numpy / Pillow / opencv-python-headless / coloredlogs / flatbuffers /
+#   packaging / protobuf / sympy / mpmath / humanfriendly 一整套传递依赖。
+#   ddddocr 1.6.1 在 import 时即 require cv2(safe_import_opencv,缺失 raise),
+#   故 opencv-python-headless 是文字 classify 路径的硬依赖,不是可选。
+#
+# ── 联网场景(开发机)────────────────────────────────────
+#   python3 -m pip install -r scripts/requirements-captcha.txt
+#   (pip 自动从 PyPI 解析全闭包)
+#
+# ── 离线场景(部署机,无外网)────────────────────────────
+#   离线 wheel 源在 deploy/offline-extras/captcha-wheels/(自洽,含全闭包)。
+#   由 scripts/fetch-captcha-wheels.sh 在有网的构建机上重建(幂等):
+#     bash scripts/fetch-captcha-wheels.sh
+#   部署机安装(--no-index 仅用本地源,pip 仍会自动解析全闭包):
+#     python3 -m pip install --no-index \
+#       --find-links deploy/offline-extras/captcha-wheels \
+#       ddddocr onnxruntime
+#
+#   onnxruntime wheel 是 cp310-only:目标机 python 须 3.10。换版本需用对应
+#   PYTHON= 重跑 fetch-captcha-wheels.sh。
+#
+# 不装也能跑:ddddocr-solver.ts 检测到 sidecar unavailable 会优雅降级到
+# Tesseract → AI Vision → 人工,不报错。
+ddddocr>=1.5.6
+onnxruntime>=1.20

@@ -1,0 +1,28 @@
+// settings.sample.json — BreachWeave 宿主配置样例(enforce 安全模式)
+//
+// 放到服务器 ~/.tch-agent/config/settings.json
+// SafetyGuard 实时读此文件的 tch.safety 作真值源(1s 缓存),UI 全局安全开关页
+// 写的也是它。enforce 是打站推荐档:不可逆动作拦/弹审批,全自动绕过风险太高。
+{
+  "tch": {
+    // ── 安全栅门(保留) ──
+    // enabled=false → 整体绕过(SafetyGuard 全 auto_approved)。打站别关。
+    // mode=enforce → blocked 硬拦、critical 弹审批、safe/dangerous 自动放行
+    // mode=audit   → blocked 退化为审批(可观察,但不硬拦)
+    "safety": {
+      "enabled": true,
+      "mode": "enforce"
+    },
+    // ── 免杀/规避(opt-in,默认关) ──
+    // 打站用不到;开了会在 solver 里注册 evasion 服务器 + 二次确认。
+    "evasion": {
+      "enabled": false
+    },
+    // ── 运行时参数 ──
+    // 并发 solver 数上限。CentOS7 16G 建议 20,32G 可 50。
+    // (systemd unit 里也设了 TCH_MAX_CONCURRENT_TASKS=20,环境变量优先)
+    "runtime": {
+      "maxConcurrentTasks": 20
+    }
+  }
+}

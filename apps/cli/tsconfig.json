@@ -10,7 +10,6 @@
         "jsx": "react-jsx",
         "paths": {
             "@tch/core": ["../../packages/core/src/index.ts"],
-            "@tch/ui-web": ["../../packages/ui-pentest/src/index.ts"],
             "@tch/ui-pentest": ["../../packages/ui-pentest/src/index.ts"],
             "@tch/ui-tui": ["../../packages/ui-tui/src/index.ts"]
         }
