@@ -114,7 +114,9 @@ function statsPath(root: string) {
 
 export async function ensureEvolveDirs(root: string): Promise<void> {
     await mkdir(root, { recursive: true })
-    for (const sub of [rawDir(root), candidatesDir(root), assetsDir(root), factsDir(root)]) {
+    // locks/ 必须先于 withDirectoryLock 调用存在，否则
+    // mkdir(.../locks/asset-X.lock)（非 recursive）因父目录缺失抛 ENOENT（非 EEXIST）→ GC fatal。
+    for (const sub of [rawDir(root), candidatesDir(root), assetsDir(root), factsDir(root), join(root, "locks")]) {
         await mkdir(sub, { recursive: true })
     }
 }

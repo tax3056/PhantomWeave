@@ -71,6 +71,19 @@ describe("checkTargetInScope — target mode", () => {
     test("empty target conservatively blocked", () => {
         expect(checkTargetInScope("", targetScope).allowed).toBe(false)
     })
+    test("allowSubdomains=false blocks sibling subdomain (hostname tighten)", () => {
+        const strictScope: IncidentScope = { source: "target", targetHost: "target.local", allowSubdomains: false }
+        // 精确 host 命中
+        expect(checkTargetInScope("target.local", strictScope).allowed).toBe(true)
+        // 同根子域被拒（root-domain 宽放时本应放行）
+        expect(checkTargetInScope("api.target.local", strictScope).allowed).toBe(false)
+    })
+    test("allowSubdomains undefined defaults to wide (root-domain)", () => {
+        // 缺字段=undefined→宽放，与历史行为一致（老 schema 不带 allowSubdomains）
+        const legacyScope: IncidentScope = { source: "target", targetHost: "example.com" }
+        expect(checkTargetInScope("blog.example.com", legacyScope).allowed).toBe(true)
+        expect(checkTargetInScope("api.sub.example.com", legacyScope).allowed).toBe(true)
+    })
 })
 
 describe("checkTargetInScope — enterprise mode", () => {

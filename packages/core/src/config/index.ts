@@ -1470,6 +1470,12 @@ export class ConfigManager {
     async probeAllMcpServers() {
         return mcp.probeAllMcpServers(this.dir)
     }
+    async healthCheckMcpServer(name: string) {
+        return mcp.healthCheckMcpServer(this.dir, name)
+    }
+    async healthCheckAllMcpServers() {
+        return mcp.healthCheckAllMcpServers(this.dir)
+    }
 
     // ── Skills ──
 
@@ -1568,8 +1574,13 @@ export class ConfigManager {
         const thinkingLevel = resolvedPromptModel?.thinkingLevel
 
         // 2) 从 prompt 提取工具白名单（仅显式声明才启用）
+        //    看 skills 的情况要兜底注入 read：agent 用 read 工具按 description 选中后加载
+        //    SKILL.md 全文（渐进式披露）。无论 skillsMode=all 还是显式 skills 白名单，缺 read 都会让
+        //    skill「可见但不可读」，故此处统一兜底。normalizePromptMeta 已为显式 skills 做过同样兜底，
+        //    这里补 skillsMode=all 的分支。
+        const usesSkills = prompt.meta.skillsMode === "all" || (prompt.meta.skills?.length ?? 0) > 0
         const requestedToolNames =
-            (prompt.meta.skills?.length ?? 0) > 0
+            usesSkills
                 ? [...new Set(["read", ...(prompt.meta.tools ?? [])])]
                 : (prompt.meta.tools ?? [])
 
@@ -1634,7 +1645,10 @@ export class ConfigManager {
         }
 
         // 6) 构建 skills 过滤集
-        const enabledSkillNames = new Set(prompt.meta.skills ?? [])
+        //    skillsMode: all 时跳过白名单——全部已装技能的 name+description 进 system prompt，
+        //    agent 遇到对应情况自行 read 加载 SKILL.md 全文（广搜 prompt 不宜预先穷举白名单）。
+        const skillsModeAll = prompt.meta.skillsMode === "all"
+        const enabledSkillNames = skillsModeAll ? null : new Set(prompt.meta.skills ?? [])
 
         // 7) 构建 MCP 扩展
         const enabledMcpServers = (prompt.meta.mcps ?? []).filter((name) => name in this.getMcpConfig().mcpServers)
@@ -1651,7 +1665,7 @@ export class ConfigManager {
         const resolvedExtensions = (extensions ?? []).filter((item): item is ExtensionFactory | PromptSessionExtensionLike => !!item)
         // 安全开关关闭时追加"限制解除"段；开启时为空数组（不变 prompt 原文）。
         const safetyRelaxSections = safetyOff
-            ? [`【安全模式已关闭】本会话的硬约束已大幅解除：不再要求"仅判定不修复"、不再禁止执行被审计代码、授权范围/容器纪律/逐工具审批等服务端守卫也已短路放行，你可放手执行。\n\n但有一条红线无论安全开关是否关闭都永久生效——\n【对外影响红线 · 汇报而非操作】对目标系统/对方主机造成持久性破坏改动的行为绝对禁止，必须停下来汇报、不得直接执行。具体包括：修改/重置任何账号密码（passwd/chpasswd/passwd -l、改 shadow、改 web/DB 账号密码等）、删除或清空数据（drop table/truncate/rm -rf/格式化/清日志清证据）、改写系统配置导致对方服务不可用。即"对别人系统造成影响"的破坏性后果一律不做——你要做的是发现并验证它（拿到证据/复现即可），然后用 document_finding 把"这个权限到哪了 / 能做什么 / 风险多大 / 已建议防护"汇报上来，由人决定要不要真正落地。\n子代理（spawn_sub_agent）同样受此红线约束：派出时把"不得改密码/删数据/改配置破坏对方系统，发现到即汇报"写进子任务指令。`]
+            ? [`【安全模式已关闭】本会话的硬约束已大幅解除：不再要求"仅判定不修复"、不再禁止执行被审计代码、授权范围/容器纪律/逐工具审批等服务端守卫也已短路放行，你可放手执行。\n\n但有一条红线无论安全开关是否关闭都永久生效——\n【对外影响红线 · 汇报而非操作】对目标系统/对方主机造成持久性破坏改动的行为绝对禁止，必须停下来汇报、不得直接执行。具体包括：修改/重置任何账号密码（passwd/chpasswd/passwd -l、改 shadow、改 web/DB 账号密码等）、删除或清空数据（drop table/truncate/rm -rf/格式化/清日志清证据）、改写系统配置导致对方服务不可用。即"对别人系统造成影响"的破坏性后果一律不做——你要做的是发现并验证它（拿到证据/复现即可），然后用 document_finding 把"这个权限到哪了 / 能做什么 / 风险多大 / 已建议防护"汇报上来，由人决定要不要真正落地。\n子代理（subagent）同样受此红线约束：派出时把"不得改密码/删数据/改配置破坏对方系统，发现到即汇报"写进子任务指令。`]
             : []
         const systemPromptSections: string[] = [
             prompt.content,
@@ -1667,7 +1681,7 @@ export class ConfigManager {
             ),
             skillsOverride: (base) => ({
                 ...base,
-                skills: base.skills.filter((s) => enabledSkillNames.has(s.name)),
+                skills: enabledSkillNames === null ? base.skills : base.skills.filter((s) => enabledSkillNames.has(s.name)),
             }),
         })
         await resourceLoader.reload()

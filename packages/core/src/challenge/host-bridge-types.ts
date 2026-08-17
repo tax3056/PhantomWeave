@@ -17,19 +17,15 @@ export type HostBridgeAction =
     // 弹窗→人工 approve/deny/modify；未回复前容器侧 Promise 冻结该工具调用（0 packets sent）。
     // 单次：一个 request_id 只对应一次 host_bridge_response，无重放。
     | "safety_check_request"
-    // ── C2 后渗透（AI 驱动 CS beacon）──
-    // Solver 容器内的 AI 经 host_bridge 触达宿主 C2Orchestrator/AggressorClient。
-    // 宿主是唯一可信落点：c2_run_command / c2_reveal_credential 必须走 safety-guard
-    // checkOperation 人工审批 + cleanup-registry 登记（复用 requestExecution 既有链路），
-    // 容器侧无法绕过。AI 只能拿到审批后的 beacon 输出，构成 AI↔CS 双向交互。
-    // c2_list_beacons / c2_engagement / c2_note 为只读/低风险，不闸。
-    | "c2_list_beacons"
-    | "c2_engagement"
-    | "c2_run_command"
-    | "c2_reveal_credential"
-    | "c2_upload"
-    | "c2_download"
-    | "c2_note"
+    // ── 加密流量代理（AICryptoProxy 融合） ──
+    // 容器只发明文/收明文，加解密在宿主编排（密钥宿主持有，不下发容器）。
+    // crypto_get_recipe：容器拿目标的「结构提示」（算法/字段映射/jsrpc action 名，无密钥）
+    // crypto_encrypt：容器把明文交宿主加密，宿主按 recipe.keySource 分流
+    //   （jsrpc→浏览器原生函数；static→node:crypto/Python SM4；dynamic→先取 key 再 static）
+    // crypto_decrypt：容器把密文交宿主解密，回明文
+    | "crypto_get_recipe"
+    | "crypto_encrypt"
+    | "crypto_decrypt"
 
 export interface HostBridgeRequestEvent {
     type: "host_bridge_request"

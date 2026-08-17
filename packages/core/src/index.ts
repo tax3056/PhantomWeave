@@ -7,7 +7,7 @@ export { buildAttackChain, classifyAttackNodeType, attackChainToMarkdown } from 
 export type { AttackNode, AttackNodeType, AttackChain } from "./challenge/attack-chain"
 export { saveKnowledgeChain, listKnowledgeChains, getKnowledgeChain, deleteKnowledgeChain, searchKnowledgeChains } from "./challenge/knowledge-store"
 export type { KnowledgeChainRecord } from "./challenge/knowledge-store"
-export { STRATEGIES, getStrategy, listStrategies, getDefaultStrategy, ATTACK_CATALOGS, getAttackCatalog, getCatalogsByObjective, listAttackCatalogs, AttackObjectiveLevel } from "./strategies/index"
+export { STRATEGIES, getDefaultStrategy, ATTACK_CATALOGS, AttackObjectiveLevel } from "./strategies/index"
 export type { AttackStrategy, StrategyPhase, TargetFingerprint, AttackCatalog, AttackTechnique } from "./strategies/index"
 export { matchStrategy, buildStrategyTaskPrompt, getNextPhase } from "./strategies/matcher"
 export type { TargetInfo } from "./strategies/matcher"
@@ -16,7 +16,6 @@ export type { TargetInfo } from "./strategies/matcher"
 export {
     runSupervisor,
     buildSupervisorPrompt,
-    buildLateralTrigger,
 } from "./planner/graph"
 export type {
     SupervisorState,
@@ -51,14 +50,45 @@ export type {
     Provenance,
     Fitness,
 } from "./evolve/index"
+export {
+    createDistillOptionsFromConfig,
+    reinforceChallengeOnFinish,
+    summarizeAttackChainForReinforce,
+    runEvolveCycleFromConfig,
+} from "./evolve/index"
+export type {
+    DistillOptionsResolved,
+    ChallengeFinishReinforceInput,
+    RunCycleFromConfigOptions,
+} from "./evolve/index"
 
 // ── Autonomous Decision Engine ──
 export { DecisionEngine, getDecisionEngine, ObjectiveLevel, createProgressTracker } from "./agents/decision-engine"
 export type { ProgressTracker, DirectionRecord, FindingEntry, DecisionResult } from "./agents/decision-engine"
 
 // ── Context Compression ──
-export { ContextCompressor } from "./context/compressor"
-export type { CompressorOptions } from "./context/compressor"
+export { ContextCompressor } from "./runtime/compressor"
+export type { CompressorOptions } from "./runtime/compressor"
+
+// ── 加密流量代理(CryptoRecipe 前端加密目标模型 + 检测) ──
+// AICryptoProxy 融合:宿主持有 recipe,容器只发明文经 host-bridge 调加解密。
+export type {
+    CryptoRecipe,
+    CryptoAlgorithm,
+    CryptoKeySource,
+    CryptoEncoding,
+    CryptoFieldMapping,
+    DynamicKeySpec,
+    SanitizedRecipe,
+    CryptoBridgeEncryptParams,
+    CryptoBridgeDecryptParams,
+    CryptoBridgeEncryptResult,
+    CryptoBridgeDecryptResult,
+    CryptoBridgeRecipeResult,
+} from "./crypto/recipe"
+export { sanitizeRecipeForContainer } from "./crypto/recipe"
+export { detectEncrypted, detectEncryptedResponse, scanJsForCryptoHints } from "./crypto/detect"
+export type { CryptoEvidence, CryptoDetectResult } from "./crypto/detect"
 
 // ── Runtime Helpers (disk-side session reading, usable without HTTP server) ──
 export {
@@ -67,22 +97,13 @@ export {
     readProgressJournal,
     buildProgressReport,
 } from "./runtime/helpers"
-export type { SolverSessionReportData, SolverProgressReport, ProgressJournalEntry } from "./runtime/helpers"
+export type { SolverSessionReportData, SolverProgressReport, ProgressJournalEntry, ToolCallLogEntry } from "./runtime/helpers"
+export { toolCallLogExtension, readToolCallLog } from "./solver/extension/tool-log"
+export type { ToolLogEntry, ToolCallLogOptions } from "./solver/extension/tool-log"
 
-// ── Proxy Client (Solver-side) ──
-export {
-  readSolverProxyConfig,
-  buildProxyUrl,
-  buildCurlProxyArgs,
-  detectBan,
-  detectBanFromError,
-  reportProxyResult,
-  setProxyEnv,
-  restoreProxyEnv,
-  buildProxychainsConfig,
-} from "./proxy/solver-proxy-client"
-export type { SolverProxyConfig, BanDetectionResult } from "./proxy/solver-proxy-client"
 
+
+// ── ESM (更稳定的 shim) ──
 import { ConfigManager } from "./config/index"
 import { ChallengeManager } from "./challenge/manager"
 import { createChallengeHostBridgeHandler } from "./challenge/host-bridge-handler"
@@ -90,7 +111,7 @@ import { RuntimeManager } from "./runtime/runtime"
 
 // ── 一键内网穿透 (localtunnel + 鉴权代理) ──
 export { startTunnel, TunnelManager } from "./tunnel/index"
-export type { StartTunnelOptions, TunnelHandle, TunnelCredential, TunnelState, TunnelStatus, TunnelStartInput } from "./tunnel/index"
+export type { StartTunnelOptions, TunnelHandle, TunnelCredential, TunnelState, TunnelStatus, TunnelMode, TunnelStartInput } from "./tunnel/index"
 
 export class DaemonManager {
     private static instance: Promise<DaemonManager> | undefined
@@ -128,3 +149,4 @@ export class DaemonManager {
         await this.runtime.reloadFromConfig()
     }
 }
+

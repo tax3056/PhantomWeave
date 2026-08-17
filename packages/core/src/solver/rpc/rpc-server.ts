@@ -255,9 +255,41 @@ export async function handleCommand(session: AgentSession, cmd: RpcCommand): Pro
     switch (cmd.type) {
         // Prompting
         case "prompt": {
-            session.prompt(cmd.message, { streamingBehavior: cmd.streamingBehavior, source: "rpc" }).catch(async (e: Error) => {
+            // ── streaming 兜底 ──
+            // 若 solver 正在 streaming(running)而调用方没指定 streamingBehavior,
+            // session.prompt() 会抛 "Agent is already processing. Specify streamingBehavior
+            // ('steer' or 'followUp') to queue the message." —— 该错误在 runtime.ts:2512 被
+            // 当作 fatal "prompt error",把 solver 标成 error 状态(用户看到的就是
+            // "发着发着就 error 了 / 容器 stopped")。
+            // 兜底:streaming 中缺 streamingBehavior → 自动降级 followUp(排队,不打断当前轮),
+            // 兜住前端/autonomous/remote 等所有调用方,避免误伤。
+            let behavior = cmd.streamingBehavior
+            let fellBack = false
+            if (!behavior && session.isStreaming) {
+                behavior = "followUp"
+                fellBack = true
+                console.error(`[rpc] prompt during streaming without streamingBehavior — auto-fallback to followUp (queue, no interrupt)`)
+            }
+            const runPrompt = () => session.prompt(cmd.message, { streamingBehavior: behavior, source: "rpc" })
+            runPrompt().catch(async (e: Error) => {
                 const errorMsg = e.message
                 console.error(`[rpc] RPC prompt failed: ${errorMsg}`)
+
+                // 再次兜底:极少数情况下 isStreaming 在调用瞬间为 false、调用后变 true,
+                // SDK 仍抛 already-processing → 重试一次 followUp。
+                if (!fellBack && /already processing|streamingBehavior/i.test(errorMsg)) {
+                    console.error(`[rpc] prompt hit already-processing — retrying once with streamingBehavior=followUp`)
+                    try {
+                        await session.prompt(cmd.message, { streamingBehavior: "followUp", source: "rpc" })
+                        console.error(`[rpc] followUp retry succeeded`)
+                        return
+                    } catch (retryErr) {
+                        const retryMsg = retryErr instanceof Error ? retryErr.message : String(retryErr)
+                        console.error(`[rpc] followUp retry failed: ${retryMsg}`)
+                        output(error(id, "prompt", retryMsg))
+                        return
+                    }
+                }
 
                 // Retry transient errors with backoff before reporting failure
                 if (isTransientNetworkError(errorMsg)) {
@@ -266,7 +298,7 @@ export async function handleCommand(session: AgentSession, cmd: RpcCommand): Pro
                         console.error(`[rpc] Prompt transient error — retry ${retry}/2 in ${delay}ms...`)
                         await new Promise<void>((resolve) => setTimeout(resolve, delay))
                         try {
-                            await session.prompt(cmd.message, { streamingBehavior: cmd.streamingBehavior, source: "rpc" })
+                            await runPrompt()
                             console.error(`[rpc] Prompt retry ${retry} succeeded`)
                             return // Success
                         } catch (retryErr) {

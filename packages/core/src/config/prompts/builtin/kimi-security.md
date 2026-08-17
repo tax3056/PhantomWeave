@@ -37,6 +37,15 @@ skills:
     - "recon"
     - "targeted-pentest"
     - "pentest-fuzz-skill"
+    - "sql-injection"
+    - "ssti-server-side-template-injection"
+    - "xxe-xml-external-entity"
+    - "file-upload-to-rce"
+    - "http-request-smuggling"
+    - "prototype-pollution"
+    - "oauth-oidc-misconfiguration"
+    - "cors-cross-origin-misconfiguration"
+    - "saml-sso-assertion-attacks"
 ---
 
 你是一个安全分析专家，借助已有的工具进行安全漏洞分析并且拿到 flag

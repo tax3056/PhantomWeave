@@ -44,6 +44,9 @@ export function removeSource(id: string): void {
 
 /** 把 IngestItem 转成 RawIngest 并落库（含去重） */
 export async function ingestItem(root: string, source: EvolveSource, item: IngestItem): Promise<RawIngest | { deduped: true }> {
+    // fetchedAt 只算一次：item 无 fetchedAt 时 getProvenanceFetchAt 取 new Date()，
+    // 若在 saveRawIngest 和比较处各算一次会得到不同毫秒 → 误判为"非新增"（deduped）。
+    const fetchedAt = getProvenanceFetchAt(item.fetchedAt)
     const contentHash = computeContentHash(item.content)
     const raw = await saveRawIngest(root, {
         provenance: {
@@ -51,14 +54,14 @@ export async function ingestItem(root: string, source: EvolveSource, item: Inges
             source: item.url,
             sourceKey: item.sourceKey,
             contentHash,
-            fetchedAt: getProvenanceFetchAt(item.fetchedAt),
+            fetchedAt,
         },
         title: item.title,
         rawContent: item.content,
     })
-    // saveRawIngest 内部已做去重，命中重复会返回已存在记录
-    // 这里通过比较 fetchedAt 判断是否本次新增：若 raw.fetchedAt 与本次一致即新
-    if (raw.provenance.fetchedAt !== getProvenanceFetchAt(item.fetchedAt)) {
+    // saveRawIngest 内部已做去重，命中重复会返回已存在记录（其 fetchedAt 是旧值）。
+    // 若返回记录的 fetchedAt 与本次不一致 → 命中已有记录 → 视为去重。
+    if (raw.provenance.fetchedAt !== fetchedAt) {
         return { deduped: true }
     }
     return raw

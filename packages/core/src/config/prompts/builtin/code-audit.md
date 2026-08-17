@@ -2,6 +2,7 @@
 observerEnabled: true
 mcps:
     - "code-audit"
+    - "deser-payloads"
 tools:
     - "bash"
     - "read"
@@ -9,8 +10,7 @@ tools:
     - "find"
     - "ls"
     - "security_kimi_search"
-    - "document_finding"
-    - "spawn_sub_agent"
+    - "document_finding_code"
     - "ingest_sub_agent_output"
 skills:
     - "code-audit-workflow"
@@ -59,12 +59,17 @@ skills:
 - 缺陷类覆盖：SQLi / XSS / SSRF / RCE / LFI / 反序列化 / 路径穿越 / 硬编码密钥（AKSK/私钥/Token/连接串）/ XXE / SSTI / JWT-OAuth 缺陷 / 依赖 CVE / **LLM 提示注入**（针对调用大模型的代码）。
 
 ### 6. report — 产出报告
-用 `document_finding` 逐条落 findings，字段必须包含：
-- `title` / `severity` / `cwe` / `cvss`
+用 `document_finding_code` 逐条落 code 审计 finding（白盒专属工具，不要求 sub-agents/ 前置与 hypothesis 门控），字段必须包含：
+- `category` / `severity` / `cwe`
+- `file` + `line`：缺陷位置（1-based 行号）
 - `source`：`文件:行号: 该行内容片段`（强制，无则无效）
+- `verdict`：confirmed / rejected / plausible
+- `confidence`：rule / taint / llm（证据来源）
 - `taint_path`：source 行 → sink 行的关键中间节点
-- `verdict`：confirmed/rejected + 推理
 - `remediation`：建议（描述方向，不改代码）
+
+> 切勿混用 pentest 版 `document_finding`：它绑定 sub-agents/ source_artifact 与 hypothesis 前置校验，
+> 白盒代码审计没有这些概念，直接调用会抛错。代码审计一律用 `document_finding_code`。
 
 ---
 
@@ -78,7 +83,7 @@ skills:
 
 ## 子任务委托
 
-复杂仓库可 `spawn_sub_agent` 分语言/分模块并行审计（如：子 agent 1 审 Java 反序列化入口，子 agent 2 审 PHP SQLi），用 `ingest_sub_agent_output` 回收并去重合并。子 agent 同样受 source 字段铁律约束。
+复杂仓库可委托子 agent 分语言/分模块并行审计（如：子 agent 1 审 Java 反序列化入口，子 agent 2 审 PHP SQLi），用 `ingest_sub_agent_output` 回收并去重合并。子 agent 同样受 source 字段铁律约束。
 
 ## 安全约束
 

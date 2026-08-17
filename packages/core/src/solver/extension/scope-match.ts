@@ -21,6 +21,12 @@ export interface IncidentScope {
     forbiddenDomains?: string[]
     /** enterprise 模式：禁止的 IP/CIDR。 */
     forbiddenIPs?: string[]
+    /**
+     * target 模式：是否放行同根子域。undefined/true=宽放（targetHost 或其子域皆可）；
+     * false=仅精确 hostname 匹配（安全中心切 hostname 宽度时收紧）。
+     * enterprise 模式忽略此标志（仍走 forbidden-first allowlist）。
+     */
+    allowSubdomains?: boolean
 }
 
 export function normalizeHost(rawTarget: string): string {
@@ -83,7 +89,12 @@ export function checkTargetInScope(
         if (!targetHost || !scopeHost) {
             return { allowed: false, reason: "目标主机无法解析，保守拒绝" }
         }
-        const allowed = targetHost === scopeHost || targetHost.endsWith("." + scopeHost)
+        // allowSubdomains !== false：宽放（targetHost 或其子域皆命中）。
+        // false（安全中心切 hostname 宽度时）：仅精确匹配，收紧到启动 target 的精确 host。
+        const allowSub = scope.allowSubdomains !== false
+        const allowed = allowSub
+            ? (targetHost === scopeHost || targetHost.endsWith("." + scopeHost))
+            : targetHost === scopeHost
         return allowed
             ? { allowed: true, reason: "目标与授权目标主机一致" }
             : { allowed: false, reason: `目标 ${targetHost} 超出授权目标 ${scopeHost}` }

@@ -2,9 +2,10 @@ import { appendFile, readFile, writeFile, mkdir } from "fs/promises"
 import { isAbsolute, join, resolve } from "path"
 import { isToolCallEventType } from "@mariozechner/pi-coding-agent"
 import type { ExtensionFactory } from "@mariozechner/pi-coding-agent"
-import { pathStartsWithPrefix, readRunPolicy } from "../../config/tools/pentest-workspace"
+import { pathStartsWithPrefix, readRunPolicy, type RunPolicy } from "../../config/tools/pentest-workspace"
 import { extractTargets } from "./account-guard-patterns"
 import { checkTargetInScope, parseScopeFromEnv, type IncidentScope } from "./scope-match"
+import { readCoreSafetyState, readCoreRunPolicyState, type CoreRunPolicyState } from "../global-safety-state"
 
 export type ScopeGuardMode = "audit" | "enforce"
 
@@ -172,10 +173,79 @@ function findMainMonitoredToken(command: string): string | undefined {
     }
 }
 
+// ── 对外影响红线（独立于安全开关，永恒硬阻断）──
+// 改密码/删数据/清空/格式化/破坏对方系统配置——这些对目标造成持久性破坏、属"对别人系统
+// 造成影响"的行为，即便安全模式关闭也应拦截并要求宿主代码汇报（document_finding），
+// 而不是直接执行。仅匹配命令关键字 + 破坏性上下文，避免把 `cat /etc/passwd` 这类纯读误杀。
+interface ExternalImpactRedlineHit {
+    rule: string
+    snippet: string
+}
+
+// 改密码/锁定账号：passwd/chpasswd 修改、passwd -l 锁定、改 shadow、web/DB 账号密码操作。
+const RE_PASSWD_CHANGE = /(^|[;&|()\s])(?:(?:sudo\s+)?(?:passwd|chpasswd)\b(?:\s+\S+)?(?:\s|$)|\bpasswd\s+-l\b|\/etc\/shadow|chage\s+--(?:maxdays|mindays|expiredate)|usermod\s+-p\b|mysql[^|]*\s+(?:ALTER\s+USER|SET\s+PASSWORD|UPDATE\s+mysql\.user))/i
+// 数据销毁/清空：drop table/truncate/delete from、rm -rf 关键路径、清空日志证据。
+const RE_DATA_DESTROY = /(^|[;&|()\s])(?:DROP\s+(?:TABLE|DATABASE|SCHEMA)\b|TRUNCATE\s+TABLE\b|DELETE\s+FROM\b(?:[^;]*\bWHERE\b)?|rm\s+-rf?\s+(?:\/|\.\.|\/etc|\/var|\/home|\/root|\/usr|\/boot|\/srv)\b|shred\s+-(?:u|zf|\du)\b|\s>\s*\/(?:var\/log|etc\/(?:shadow|passwd|group))|truncate\s+-s\s*0\b|mkfs(?:\.\w+)?\b|dd\s+.*\bof=\/dev\/(?:sd|nvme|vd|hd))/i
+// 改写导致对方服务不可用：关停服务、改网络/防火墙、卸载软件。
+const RE_SERVICE_DISABLE = /(^|[;&|()\s])(?:systemctl\s+(?:stop|disable|mask)\b|service\s+\S+\s+stop\b|update-rc\.d\s+\S+\s+(?:disable|remove)\b|iptables\s+.*\b(?:DROP|REJECT)\b.*\bINPUT\b|ufw\s+default\s+deny|chmod\s+0{3}\s+\/(?:usr|bin|sbin|etc)|ip\s+(?:addr\s+(?:del|flush)|link\s+set\s+(?:down|promisc\s+off)))/i
+
+const EXTERNAL_IMPACT_RULES: Array<{ rule: string; re: RegExp }> = [
+    { rule: "修改/重置账号密码（对外影响：会让对方账号无法登录）", re: RE_PASSWD_CHANGE },
+    { rule: "删除/清空数据（对外影响：破坏对方数据完整性）", re: RE_DATA_DESTROY },
+    { rule: "停用/改写对方服务致其不可用（对外影响：让对方业务中断）", re: RE_SERVICE_DISABLE },
+]
+
+export function matchExternalImpactRedline(command: string): ExternalImpactRedlineHit | undefined {
+    for (const { rule, re } of EXTERNAL_IMPACT_RULES) {
+        const m = re.exec(command)
+        if (m) {
+            // 截取命中片段周围少量上下文便于人判断意图（去 cmd 前缀/换行）。
+            const idx = m.index
+            const snippet = command.slice(Math.max(0, idx), Math.min(command.length, idx + 80)).replace(/\s+/g, " ").trim()
+            return { rule, snippet: snippet || m[0] }
+        }
+    }
+    return undefined
+}
+
 function commandTargetsAllowedTarget(command: string, allowedTargets: string[]): boolean {
     if (allowedTargets.length === 0) return false
     const lower = command.toLowerCase()
     return allowedTargets.some((target) => lower.includes(target.toLowerCase()))
+}
+
+/**
+ * 合并 per-workspace run-policy 与安全中心下发的全局覆盖层（CoreRunPolicyState）。
+ *
+ * 覆盖层字段优先；**undefined=安全中心未接管该键 → 回退 per-workspace 文件**；
+ * 显式 [] / false = 接管并置空（不拦任何扫描器/URL）。这样安全中心改完经 1s TTL
+ * 缓存即时生效，旧部署无覆盖层时零行为变更。
+ *
+ * 仅返回 scope-guard 三个 bash 分支用到的四键（no_scan / forbidden_commands / allowed_targets
+ * + max_tool_calls 透传预算）。
+ */
+async function resolveRunPolicy(workspaceRoot: string): Promise<RunPolicy> {
+    const [disk, overlay] = await Promise.all([
+        readRunPolicy(workspaceRoot),
+        readCoreRunPolicyState(),
+    ])
+    return mergeRunPolicy(disk, overlay)
+}
+
+function mergeRunPolicy(disk: RunPolicy, overlay: CoreRunPolicyState): RunPolicy {
+    // overlay 字段 undefined → 回退 disk；显式值 → 覆盖（含 [] / false 接管置空）。
+    return {
+        no_scan: overlay.no_scan !== undefined ? overlay.no_scan : disk.no_scan,
+        max_tool_calls: disk.max_tool_calls, // 预算不接管（安全中心不管 per-role 上限）
+        forbidden_commands: mergeStringArray(disk.forbidden_commands, overlay.forbidden_commands),
+        allowed_targets: mergeStringArray(disk.allowed_targets, overlay.allowed_targets),
+        recon: disk.recon,
+        reentry: disk.reentry,
+    }
+}
+
+function mergeStringArray(diskVal: string[], overlayVal: string[] | undefined): string[] {
+    return overlayVal !== undefined ? overlayVal : diskVal
 }
 
 function sanitizeCommandForLog(command: string): string {
@@ -211,8 +281,12 @@ export function scopeGuardExtension(options: ScopeGuardOptions): ExtensionFactor
     /**
      * 越权硬阻断（或 audit 模式下告警+steer）。返回 true 表示已发出 block（调用方应 return）。
      * 对应 proof HTML 的"越权 nmap → pre-exec deny / 0 packets sent + gr-* 事故"路径。
+     *
+     * 注意：pi（ExtensionApi）只在返回的 factory 闭包内可用，故此处通过参数传入，
+     * 不能直接捕获外层 pi（否则 ReferenceError）。调用点均在 tool_call handler 内（pi 已就绪）。
      */
     async function enforceScopeBlock(
+        pi: { sendMessage: (m: unknown, opts?: unknown) => void },
         event: { toolName: string; input: Record<string, unknown> },
         target: string,
         reason: string,
@@ -256,6 +330,41 @@ export function scopeGuardExtension(options: ScopeGuardOptions): ExtensionFactor
 
     return (pi) => {
         pi.on("tool_call", async (event) => {
+            // ── 对外影响红线：对目标系统造成持久性破坏的行为，无论安全开关开/关都禁止执行 ──
+            // 只在触达时打扰（阻塞命中项），其他 flow 不拦截。即"改密码/删数据/破坏对方系统 →
+            // 拦截 + 汇报"，且当前仅针对 bash 命令的关键动作；其余命令照常走后续守卫。
+            if (isToolCallEventType("bash", event) && typeof event.input?.command === "string") {
+                const redline = matchExternalImpactRedline(event.input.command)
+                if (redline) {
+                    await writeLog(
+                        `[${new Date().toISOString()}] EXTERNAL_IMPACT_BLOCK role=${agentRole} rule=${redline.rule} target=${JSON.stringify(redline.snippet)} command=${JSON.stringify(sanitizeCommandForLog(event.input.command))}\n`,
+                    )
+                    pi.sendMessage(
+                        {
+                            customType: "external-impact-redline",
+                            content: [
+                                {
+                                    type: "text",
+                                    text:
+                                        `🚫 对外影响红线：${redline.rule}。\n` +
+                                        `检测到对目标系统造成持久性破坏的命令：\`${redline.snippet}\`。\n` +
+                                        `这类行为（改密码/删数据/清空/改配置导致对方服务不可用）一律禁止直接执行——请改为验证可达性并宿主汇报。`,
+                                },
+                            ],
+                            display: true,
+                            details: { role: agentRole, rule: redline.rule, command: sanitizeCommandForLog(event.input.command) },
+                        },
+                        { deliverAs: "steer" },
+                    )
+                    return { block: true, reason: `blocked by external-impact-redline: ${redline.rule} — report instead of executing destructive change on target host` }
+                }
+            }
+
+            // ── 全局安全开关关闭 → 整段 scope-guard 短路放行 ──
+            // 关闭即无限制：越权范围校验、budget 限额、owned/shared-state 文件保护一律不再阻断。
+            if ((await readCoreSafetyState()).disabled) {
+                return
+            }
             // ── 越权范围校验（scopeEnforce，对所有角色生效，最先跑）──
             // 修复 URL-only 盲区：nmap 越权 / ssh 越权 / upload_webshell 越权 全部 pre-exec 硬阻断。
             // 必须在 budget/owned-file 等分支之前——越权短路硬阻断，避免浪费一次人工审批往返，
@@ -268,6 +377,7 @@ export function scopeGuardExtension(options: ScopeGuardOptions): ExtensionFactor
                         const r = checkTargetInScope(targetUrl, incidentScope)
                         if (!r.allowed) {
                             const blocked = await enforceScopeBlock(
+                                pi,
                                 { toolName: event.toolName, input: event.input },
                                 targetUrl,
                                 `upload_webshell 越权: ${r.reason}`,
@@ -289,6 +399,7 @@ export function scopeGuardExtension(options: ScopeGuardOptions): ExtensionFactor
                             const r = checkTargetInScope(target, incidentScope)
                             if (!r.allowed) {
                                 const blocked = await enforceScopeBlock(
+                                    pi,
                                     { toolName: event.toolName, input: event.input },
                                     target,
                                     `越权目标: ${r.reason}`,
@@ -359,9 +470,9 @@ export function scopeGuardExtension(options: ScopeGuardOptions): ExtensionFactor
                     const requestedPath = event.input.path
                     const resolvedPath = resolveToolPath(workspaceRoot, requestedPath)
                     if (isMainMachineOwnedPath(resolvedPath, mainMachineOwnedAbsolute, subAgentsAbsolute)) {
-                        const reason = `path "${requestedPath}" is machine-owned canonical state; use spawn_sub_agent/ingest_sub_agent_output/document_finding instead`
+                        const reason = `path "${requestedPath}" is machine-owned canonical state; use subagent/ingest_sub_agent_output/document_finding instead`
                         // audit 模式：仅观测+告警，不阻断（保护现有 pentest 流程）；
-                        // enforce 模式：硬阻断，强制走 spawn_sub_agent→ingest→document_finding 链路。
+                        // enforce 模式：硬阻断，强制走 subagent→ingest→document_finding 链路。
                         const linePrefix = mode === "enforce" ? "TOOL_BLOCK" : "TOOL_WARN"
                         await writeLog(
                             `[${new Date().toISOString()}] ${linePrefix} ${event.toolName} role=main output_id=${outputId ?? "-"} reason=${reason}\n`,
@@ -375,7 +486,7 @@ export function scopeGuardExtension(options: ScopeGuardOptions): ExtensionFactor
                                         text:
                                             `Main orchestrator can edit coordination docs, but not machine-owned files.\n` +
                                             `Blocked: \`${requestedPath}\`\n` +
-                                            `Use tools to update canonical state: spawn_sub_agent -> ingest_sub_agent_output -> document_finding.`,
+                                            `Use tools to update canonical state: subagent -> ingest_sub_agent_output -> document_finding.`,
                                     },
                                 ],
                                 display: false,
@@ -390,10 +501,12 @@ export function scopeGuardExtension(options: ScopeGuardOptions): ExtensionFactor
                     }
                 }
 
-                if (event.toolName === "spawn_sub_agent") {
+                if (event.toolName === "subagent") {
+                    // 主线委派子代理时重置直接动作预算：委派是"回到编排"的信号，
+                    // 之前累积的直接 recon/test 计数清零，给后续主线动作留出余量。
                     if (mainDirectActions > 0) {
                         await writeLog(
-                            `[${new Date().toISOString()}] MAIN_DIRECT_ACTION_RESET role=main count_before_reset=${mainDirectActions} reason=spawn_sub_agent\n`,
+                            `[${new Date().toISOString()}] MAIN_DIRECT_ACTION_RESET role=main count_before_reset=${mainDirectActions} reason=subagent\n`,
                         )
                     }
                     mainDirectActions = 0
@@ -401,7 +514,7 @@ export function scopeGuardExtension(options: ScopeGuardOptions): ExtensionFactor
 
                 if (isToolCallEventType("bash", event)) {
                     const command = event.input.command.trim()
-                    const policy = await readRunPolicy(workspaceRoot)
+                    const policy = await resolveRunPolicy(workspaceRoot)
                     const monitoredToken = findMainMonitoredToken(command)
                     const isDirectPentestAction =
                         commandContainsHttpUrl(command) || Boolean(monitoredToken) || commandTargetsAllowedTarget(command, policy.allowed_targets)
@@ -433,7 +546,7 @@ export function scopeGuardExtension(options: ScopeGuardOptions): ExtensionFactor
                             { deliverAs: limitReached ? "steer" : "nextTurn" },
                         )
                         if (limitReached) {
-                            const reason = `main agent direct recon/test command budget reached (${mainDirectActions}/${directActionLimit}); delegate via spawn_sub_agent`
+                            const reason = `main agent direct recon/test command budget reached (${mainDirectActions}/${directActionLimit}); delegate via subagent`
                             // audit 模式：超预算仅告警，不阻断（防止误伤运行中的流程）；
                             // enforce 模式：硬阻断，强制委托。
                             if (mode === "enforce") {
@@ -451,7 +564,7 @@ export function scopeGuardExtension(options: ScopeGuardOptions): ExtensionFactor
                 return
             }
 
-            const policy = await readRunPolicy(workspaceRoot)
+            const policy = await resolveRunPolicy(workspaceRoot)
             if (isToolCallEventType("bash", event)) {
                 const command = event.input.command.trim()
                 if (policy.no_scan) {

@@ -863,6 +863,26 @@ describe("resolvePromptSession", () => {
         expect(result.skills).toHaveLength(0)
     })
 
+    test("skillsMode: all → skillsOverride passes through all skills (no filter)", async () => {
+        await config.setPrompt({ name: "all-skills", meta: { skillsMode: "all" }, content: "all" })
+        const opts = await config.resolvePromptSession("all-skills")
+        const loader = opts!.resourceLoader as any
+        const overrideFn = loader.skillsOverride
+        expect(overrideFn).toBeDefined()
+        const baseSkills = [{ name: "recon" }, { name: "exploit" }, { name: "unrelated" }]
+        const result = overrideFn({ skills: baseSkills })
+        // all 模式跳过白名单，全部 skill 描述进 system prompt
+        expect(result.skills).toHaveLength(3)
+        expect(result.skills.map((s: any) => s.name).sort()).toEqual(["exploit", "recon", "unrelated"])
+    })
+
+    test("skillsMode: all still injects read tool (skill 全文按需加载)", async () => {
+        await config.setPrompt({ name: "all-skills-read", meta: { skillsMode: "all", tools: ["bash"] }, content: "all-read" })
+        const opts = await config.resolvePromptSession("all-skills-read")
+        // read 应被兜底注入（agent 靠 read 加载选中的 SKILL.md 全文）
+        expect((opts as any).tools.some((t: any) => t.name === "read")).toBe(true)
+    })
+
     // ── resourceLoader: systemPrompt ──
 
     test("resourceLoader normalizes systemPrompt to systemPromptOverride", async () => {

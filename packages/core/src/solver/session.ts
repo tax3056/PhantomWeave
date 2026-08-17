@@ -129,14 +129,17 @@ export async function createSolverSession(init: SolverInitPayload): Promise<Solv
     }
 
     const observerEnabled = prompt.meta.observerEnabled === true
+    // 用户可在启动容器时通过 TCH_MODEL_PREF_ID 指定要用的模型配置（覆盖 prompt 默认 model）。
+    const envModelPrefId = process.env.TCH_MODEL_PREF_ID?.trim()
     const promptModel = typeof prompt.meta.model === "string" && prompt.meta.model.trim() ? prompt.meta.model.trim() : undefined
-    const observerModel = typeof prompt.meta.observerModel === "string" && prompt.meta.observerModel.trim() ? prompt.meta.observerModel.trim() : promptModel
+    // 观察者模型优先跟随所选的主模型；若未显式设 observerModel 则与主模型一致。
+    const observerModel = typeof prompt.meta.observerModel === "string" && prompt.meta.observerModel.trim() ? prompt.meta.observerModel.trim() : (envModelPrefId || promptModel)
 
     const hostSettings = await config.getHostSettings()
-    // 安全默认 ON（对齐 ConfigManager.getSafetyMode）：settings 未显式写 tch.safety.enabled=false
-    // 时即挂载守卫。原 `=== true` 在 settings.json 未配 tch.safety 时返回 undefined → 守卫全不挂，
-    // 与 getSafetyMode 默认 enforce 不一致（proof HTML 的审批/阻断因此静默失效）。
-    const safetyMode = hostSettings.safety?.enabled !== false ? (hostSettings.safety?.mode ?? "enforce") : undefined
+    // 安全开关默认关闭：只有 settings.json 显式写 tch.safety.enabled=true 才挂载守卫（审批/红线/越权阻断）。
+    // 缺省不挂 → 用户给任务即直接执行，不再被"操作未审批/未授权 id"拦截。
+    // 想重新开闸：在「安全模式」页把 enabled 切到 true（即时生效，无需重启容器）。
+    const safetyMode = hostSettings.safety?.enabled === true ? (hostSettings.safety?.mode ?? "enforce") : undefined
 
     // 主求解器 scopeGuard 的 budget/owned-file 分支用 audit 模式（仅观测+告警，不阻断，保护现有流程）；
     // 但越权范围（scopeEnforce）独立于 mode——由 safetyMode==="enforce" 决定，enforce 时越权 nmap/ssh/
@@ -204,8 +207,8 @@ export async function createSubagentSession(promptName: string, task: string): P
     await mkdir(workspaceDir, { recursive: true })
 
     const hostSettings = await config.getHostSettings()
-    // 安全默认 ON（同主 solver，对齐 ConfigManager.getSafetyMode）。
-    const safetyMode = hostSettings.safety?.enabled !== false ? (hostSettings.safety?.mode ?? "enforce") : undefined
+    // 安全开关默认关闭（同主 solver）：只有显式 enabled=true 才挂守卫，否则直接执行。
+    const safetyMode = hostSettings.safety?.enabled === true ? (hostSettings.safety?.mode ?? "enforce") : undefined
 
     // 子 agent scopeGuard 的 budget/owned-file 分支用 enforce 模式 + 探索预算（按 run-policy.max_tool_calls[role]）。
     // promptName → 角色映射：subagent prompt 名通常为 recon/targeted-pentest/payload-research/custom。

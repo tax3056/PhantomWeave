@@ -1640,6 +1640,18 @@ export class RuntimeManager {
             // Non-critical — solver can still manage proxy via API calls
         }
 
+        // ── Inject crypto helper into workspace (AICryptoProxy 融合,明文通道 bash 端) ──
+        // 与 proxy-helper.sh 并列,提供 crypto-curl/crypto-status。容器发明文→宿主加密→
+        // curl+SOCKS5→宿主解密→明文。密钥宿主持有,容器零密钥。
+        try {
+            const cryptoHelperPath = resolve(import.meta.dir, "assets", "crypto-helper.sh")
+            const cryptoHelperDest = resolve(workspaceDir, "crypto-helper.sh")
+            const cryptoContent = await Bun.file(cryptoHelperPath).text()
+            await writeFile(cryptoHelperDest, cryptoContent, "utf-8")
+        } catch {
+            // Non-critical — solver can still use encrypted_request custom tool
+        }
+
         // ── 共享 payload 库只读挂载 ──
         // ~/.tch-agent/payloads → 容器 /payloads:ro。webshell/反序列化 gadget chain
         // 等攻击载荷统一存放，所有 solver 共享。mkdir 确保宿主目录在 bind 前已存在，

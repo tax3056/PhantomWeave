@@ -1,9 +1,10 @@
-import { afterEach, describe, expect, mock, test } from "bun:test"
+import { afterEach, describe, expect, mock, spyOn, test } from "bun:test"
 import { mkdir, mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { resolve } from "node:path"
 import type { AgentSessionEvent } from "@mariozechner/pi-coding-agent"
 import { getAgentEndError, hashDockerfileContent, RuntimeManager } from "./runtime"
+import * as helpers from "./helpers"
 import { CHALLENGE_ENV_CHALLENGE_ID } from "../challenge/env"
 import { ChallengeManager } from "../challenge/manager"
 import { createChallengeHostBridgeHandler } from "../challenge/host-bridge-handler"
@@ -317,5 +318,92 @@ describe("RuntimeManager host bridge", () => {
         expect(isChallengeCompleted).toHaveBeenCalledWith("web-001")
         expect(data.challenge_id).toBe("web-001")
         expect(data.is_completed).toBe(true)
+    })
+})
+
+describe("cleanupStoppedContainers (Docker-driven orphan sweep)", () => {
+    test("removes stopped containers, counts orphans, and clears state", async () => {
+        const { runtime } = await createRuntimeManager()
+
+        // pre-existing in-memory solvers tracked for two of the stopped containers.
+        // "012a3456" has a matching docker container; "both" gets cleared by the sweep.
+        ;(runtime as unknown as { solvers: Map<string, unknown> }).solvers.set("012a3456", { status: "stopped" })
+        ;(runtime as unknown as { solvers: Map<string, unknown> }).solvers.set("012a3457", { status: "stopped" })
+
+        const calls: string[][] = []
+        const dockerCli = mock(async (args: string[]) => {
+            calls.push(args)
+            if (args[0] === "system" && args[1] === "df") {
+                return {
+                    exitCode: 0,
+                    stdout: [
+                        '{"Type":"Containers","TotalCount":"210","Active":"3","Size":"55.6GB","Reclaimable":"54.2GB"}',
+                        '{"Type":"Build Cache","TotalCount":"0","Active":"0","Size":"0B","Reclaimable":"0B"}',
+                    ].join("\n"),
+                    stderr: "",
+                }
+            }
+            if (args[0] === "ps") {
+                const rows: Array<[string, string, string, string, string]> = [
+                    ["aabbccdd11111111", "tch-solver-012a3456", "Exited (0) 2 hours ago", "1.2kB (virtual 54kB)", "2 hours ago"], // disk-known → orphan=false once dir exists
+                    ["aabbccdd22222222", "tch-solver-abcdef12", "Exited (127) 14 hours ago", "0B", "14 hours ago"], // orphan (no dir)
+                    ["aabbccdd33333333", "tch-solver-broken", "Exited (255) 3 days ago", "0B", "3 days ago"], // malformed name → orphan
+                ]
+                return { exitCode: 0, stdout: rows.map((r) => r.join("\t")).join("\n"), stderr: "" }
+            }
+            if (args[0] === "rm" && args[1] === "-f") {
+                return { exitCode: 0, stdout: "", stderr: "" }
+            }
+            throw new Error(`unexpected dockerCli args: ${JSON.stringify(args)}`)
+        })
+        ;(runtime as unknown as { dockerCli: typeof dockerCli }).dockerCli = dockerCli
+
+        // Only tch-solver-012a3456 has a solver dir on disk; the others are orphans.
+        await mkdir(solverDir("012a3456"), { recursive: true })
+        const orphansSpy = spyOn(helpers, "pathExists").mockImplementation((p) =>
+            Promise.resolve(p === solverDir("012a3456") ? true : false),
+        )
+
+        try {
+            const result = await runtime.cleanupStoppedContainers()
+
+            // all three stopped containers attempted removal in ONE batch rm
+            expect(calls.filter((a) => a[0] === "rm")).toEqual([
+                ["rm", "-f", "aabbccdd11111111", "aabbccdd22222222", "aabbccdd33333333"],
+            ])
+            expect(result).toMatchObject({ deleted: 3 })
+            // orphanOnly = (valid-but-no-dir: abcdef12) + (malformed: broken) = 2
+            expect(result.orphanOnly).toBe(2)
+            expect(result.diskReclaimed).toBe("54.2GB")
+            expect(result.errors).toEqual([])
+            // the in-memory solver for the removed container was evicted
+            expect((runtime as unknown as { solvers: Map<string, unknown> }).solvers.has("012a3456")).toBe(false)
+            // untracked solver id untouched
+            expect((runtime as unknown as { solvers: Map<string, unknown> }).solvers.has("012a3457")).toBe(true)
+        } finally {
+            orphansSpy.mockRestore()
+        }
+    })
+
+    test("no stopped containers → no-op, no rm, no errors", async () => {
+        const { runtime } = await createRuntimeManager()
+        const calls: string[][] = []
+        const dockerCli = mock(async (args: string[]) => {
+            calls.push(args)
+            if (args[0] === "system" && args[1] === "df") {
+                return { exitCode: 0, stdout: '{"Type":"Containers","TotalCount":"0","Active":"0","Size":"0B","Reclaimable":"0B"}', stderr: "" }
+            }
+            if (args[0] === "ps") {
+                return { exitCode: 0, stdout: "", stderr: "" }
+            }
+            throw new Error(`unexpected dockerCli args: ${JSON.stringify(args)}`)
+        })
+        ;(runtime as unknown as { dockerCli: typeof dockerCli }).dockerCli = dockerCli
+
+        const result = await runtime.cleanupStoppedContainers()
+        expect(result).toMatchObject({ deleted: 0, orphanOnly: 0, skipped: 0, errors: [] })
+        // system df + a ps enumeration attempt (primary, then WSL-fallback) — no rm call
+        expect(dockerCli).toHaveBeenCalledTimes(3)
+        expect(calls.filter((a) => a[0] === "rm")).toEqual([])
     })
 })

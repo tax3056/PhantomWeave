@@ -40,6 +40,8 @@ const DANGER_PATTERNS: DangerPattern[] = [
     { id: "reverse-shell-bash", pattern: /bash\s+-[ic]\s+['"]?(?:bash|sh)\s+>&\s*\/dev\/tcp\//i, severity: "block", reason: "检测到反弹 shell 模式 (bash >& /dev/tcp)" },
     { id: "reverse-shell-nc", pattern: /(nc|ncat|netcat)\s+[^|]*-e\s+\/?(bin\/)?(bash|sh)/i, severity: "block", reason: "检测到 netcat 反弹 shell (-e /bin/bash)" },
     { id: "reverse-shell-mkfifo", pattern: /mkfifo\s+[^;]*;\s*cat\s+[^|]*\|\s*(sh|bash)/i, severity: "block", reason: "检测到 mkfifo 反弹 shell 管道" },
+    // 任意 /dev/tcp/host/port 反弹标记（含主机:端口）→ 视为实际后门，阻断
+    { id: "reverse-shell-dev-tcp", pattern: /\/dev\/tcp\/[^/\s"']+\/\d+/i, severity: "block", reason: "检测到 /dev/tcp 反弹 shell 目标地址" },
     // 外联：硬编码非目标 IP/域名（curl/wget 上传到外部）
     { id: "exfil-curl-upload", pattern: /curl\s+[^|]*-T\s+[^|]*--upload-file\s+[^|]*https?:\/\//i, severity: "block", reason: "检测到 curl 文件外传 (--upload-file 到外部 URL)" },
     { id: "exfil-wget-post", pattern: /wget\s+[^|]*--post-file\s+[^|]*https?:\/\//i, severity: "block", reason: "检测到 wget 文件外传 (--post-file)" },

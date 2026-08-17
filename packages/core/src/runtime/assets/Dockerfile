@@ -174,6 +174,29 @@ RUN wget -q "https://github.com/projectdiscovery/nuclei/releases/download/v3.7.1
     && rm -rf nuclei_3.7.1_linux_amd64.zip /tmp/nuclei \
     || (echo "nuclei skipped" && touch /opt/nuclei)
 
+# subfinder — 真实被动子域名枚举(证书透明日志+多源聚合)。网络失败可跳过。
+RUN wget -q "https://github.com/projectdiscovery/subfinder/releases/download/v2.6.7/subfinder_2.6.7_linux_amd64.zip" 2>/dev/null \
+    && unzip -q -o subfinder_2.6.7_linux_amd64.zip -d /tmp/subfinder \
+    && cp /tmp/subfinder/subfinder /opt/subfinder \
+    && rm -rf subfinder_2.6.7_linux_amd64.zip /tmp/subfinder \
+    || (echo "subfinder skipped" && touch /opt/subfinder)
+
+# katana — Web 爬虫/crawl。非失败可跳过。
+RUN wget -q "https://github.com/projectdiscovery/katana/releases/download/v1.1.2/katana_1.1.2_linux_amd64.zip" 2>/dev/null \
+    && unzip -q -o katana_1.1.2_linux_amd64.zip -d /tmp/katana \
+    && cp /tmp/katana/katana /opt/katana \
+    && chmod +x /opt/katana \
+    && rm -rf katana_1.1.2_linux_amd64.zip /tmp/katana \
+    || (echo "katana skipped" && touch /opt/katana)
+
+# dalfox — XSS 扫描/验证。
+RUN wget -q "https://github.com/hahwul/dalfox/releases/download/v2.9.3/dalfox_2.9.3_linux_amd64.tar.gz" 2>/dev/null \
+    && tar -zxf dalfox_2.9.3_linux_amd64.tar.gz \
+    && mv dalfox /opt/dalfox \
+    && chmod +x /opt/dalfox \
+    && rm -rf dalfox_2.9.3_linux_amd64.tar.gz \
+    || (echo "dalfox skipped" && touch /opt/dalfox)
+
 FROM base
 
 COPY --from=agent-browser-builder /opt/agent-browser /opt/agent-browser
@@ -181,12 +204,18 @@ COPY --from=agent-browser-builder /opt/ffuf /opt/ffuf
 COPY --from=agent-browser-builder /opt/kerbrute /opt/kerbrute
 COPY --from=agent-browser-builder /opt/fscan /opt/fscan
 COPY --from=agent-browser-builder /opt/nuclei /opt/nuclei
+COPY --from=agent-browser-builder /opt/subfinder /opt/subfinder
+COPY --from=agent-browser-builder /opt/katana /opt/katana
+COPY --from=agent-browser-builder /opt/dalfox /opt/dalfox
 
 RUN ln -sf /opt/agent-browser/bin/agent-browser /usr/local/bin/agent-browser 2>/dev/null || true
 RUN [ -f /opt/ffuf ] && chmod +x /opt/ffuf && ln -sf /opt/ffuf /usr/local/bin/ffuf || true
 RUN [ -f /opt/kerbrute ] && chmod +x /opt/kerbrute && ln -sf /opt/kerbrute /usr/local/bin/kerbrute || true
 RUN [ -f /opt/fscan ] && chmod +x /opt/fscan && ln -sf /opt/fscan /usr/local/bin/fscan || true
 RUN [ -f /opt/nuclei ] && chmod +x /opt/nuclei && ln -sf /opt/nuclei /usr/local/bin/nuclei || true
+RUN [ -f /opt/subfinder ] && chmod +x /opt/subfinder && ln -sf /opt/subfinder /usr/local/bin/subfinder || true
+RUN [ -f /opt/katana ] && chmod +x /opt/katana && ln -sf /opt/katana /usr/local/bin/katana || true
+RUN [ -f /opt/dalfox ] && chmod +x /opt/dalfox && ln -sf /opt/dalfox /usr/local/bin/dalfox || true
 
 # nuclei-templates (|| true = skip on network failure, non-essential)
 RUN git clone --depth 1 https://github.com/projectdiscovery/nuclei-templates.git /root/nuclei-templates || true

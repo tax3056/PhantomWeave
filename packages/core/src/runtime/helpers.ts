@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto"
-import { mkdir, readdir, stat, appendFile } from "node:fs/promises"
+import { mkdir, readdir, stat } from "node:fs/promises"
 import { basename, dirname, resolve } from "node:path"
 import type { Message } from "@mariozechner/pi-ai"
 import type { AgentSessionEvent } from "@mariozechner/pi-coding-agent"
 import { TCH_AGENT_HOME_DIR } from "../config/index"
 import { RUNTIME_ASSET_FILES } from "../config/builtin-assets.generated"
-import { solverDir } from "./types"
+import { solverDir, solverWorkspaceDir } from "./types"
+import { readToolCallLog } from "../solver/extension/tool-log"
 
 const DOCKERFILE_HASH_LABEL = "ai.tch-agent.dockerfile-sha256"
 const RUNTIME_IMAGE_ARCH = "amd64"
@@ -72,6 +73,28 @@ export function getAssistantError(messages: Message[]): string | undefined {
     return
 }
 
+/** JSON.stringify with a String fallback — for truncating tool inputs/outputs in logs. */
+function safeStringifyForLog(value: unknown): string {
+    if (typeof value === "string") return value
+    try {
+        return JSON.stringify(value) ?? ""
+    } catch {
+        return String(value)
+    }
+}
+
+/** Extract plain text from a Message content (string or content-block array). */
+function getTextContent(content: unknown): string {
+    if (typeof content === "string") return content
+    if (Array.isArray(content)) {
+        return (content as Array<{ type?: string; text?: string }>)
+            .filter((c) => c.type === "text")
+            .map((c) => c.text ?? "")
+            .join("\n")
+    }
+    return ""
+}
+
 async function listJsonlFiles(dir: string): Promise<string[]> {
     try {
         const files = await readdir(dir)
@@ -90,6 +113,11 @@ export async function pathExists(path: string): Promise<boolean> {
     }
 }
 
+// 尾读阈值：session.jsonl 超过该大小且带 limit 时，只从文件尾部读近似窗口，
+// 避免为取最后 limit 条 message 而全量读大文件（listAll 逐 solver 判定 error 时的高频场景）。
+const SESSION_TAIL_FULL_SIZE = 262_144  // >256KB 走尾读
+const SESSION_TAIL_BYTES = 65_536       // 尾读窗口 ~64KB
+
 export async function readMessagesFromSessionDir(
     dir: string,
     opts?: { limit?: number },
@@ -98,9 +126,29 @@ export async function readMessagesFromSessionDir(
     const messages: Message[] = []
     let sessionId: string | undefined
     let createdAt: number | undefined
+    let approximate = false  // 任一文件走了尾读则置 true（尾读下 totalCount 为近似下界）
 
     for (const file of files) {
-        const text = await Bun.file(file).text().catch(() => "")
+        const fileHandle = Bun.file(file)
+        let text = ""
+        // Bun.file().size 是同步 number 属性（非 Promise），不能 .catch；
+        // 文件不存在时 size===0，天然走非尾读分支的兜底。直接读取即可。
+        const size = fileHandle.size
+        if (opts?.limit && opts.limit > 0 && size > SESSION_TAIL_FULL_SIZE) {
+            // 尾读：只取文件尾部窗口。sessionId/createdAt 通常在文件头，尾读会漏掉，
+            // 调用方（getStableSolverCreatedAt）对 undefined 有 stat/startup.json 兜底。
+            try {
+                text = await fileHandle.slice(Math.max(0, size - SESSION_TAIL_BYTES)).text()
+                const nl = text.indexOf("\n")
+                if (nl > 0) text = text.slice(nl + 1)  // 丢掉尾部窗口首个可能被截断的残行
+                approximate = true
+            } catch {
+                text = ""
+            }
+        }
+        if (text === "" && size > 0) {
+            text = await fileHandle.text().catch(() => "")
+        }
         for (const rawLine of text.split("\n")) {
             const line = rawLine.trim()
             if (!line) continue
@@ -125,7 +173,10 @@ export async function readMessagesFromSessionDir(
         }
     }
 
-    const totalCount = messages.length
+    // 尾读时不知道真实总量，只标注「至少 limit 条」供 UI 判断是否还有更多。
+    const totalCount = approximate
+        ? Math.max(messages.length, opts?.limit ?? 0, 1)
+        : messages.length
     const limited = opts?.limit && opts.limit > 0 ? messages.slice(-opts.limit) : messages
 
     return { messages: limited, sessionId, createdAt, totalCount }
@@ -272,6 +323,18 @@ export interface RecentMessageEntry {
     timestamp: number
 }
 
+/** One chronological tool-call record, pairing a tool_use block with its toolResult by toolCallId. */
+export interface ToolCallLogEntry {
+    toolCallId: string
+    toolName: string
+    /** Truncated input (args) — capped to TOOL_LOG_INPUT_CAP chars. */
+    input: string
+    /** Truncated output — capped to TOOL_LOG_OUTPUT_CAP chars ("" until the result lands). */
+    output: string
+    isError: boolean
+    timestamp: number
+}
+
 export interface SolverSessionReportData {
     solverId: string
     promptName: string
@@ -287,6 +350,8 @@ export interface SolverSessionReportData {
     vulnEvidence: VulnerabilityEvidence[]
     /** Recent messages in chronological order — for terminal/lightweight UI display */
     recentMessages: RecentMessageEntry[]
+    /** Complete chronological tool-call log (paired by toolCallId, capped to last 500) */
+    toolCallLog: ToolCallLogEntry[]
     modelName?: string
     /** Label used for container naming and restart tracking */
     containerLabel?: string
@@ -491,8 +556,9 @@ export async function aggregateSolverSessionData(solverId: string): Promise<Solv
                 }
             }
             // If content is a plain string
-            if (typeof msg.content === "string" && msg.content.trim()) {
-                recentMessages.push({ icon: "ai", summary: msg.content.trim().slice(0, 400), timestamp: ts })
+            const plainAssistantText = typeof msg.content === "string" ? msg.content : ""
+            if (plainAssistantText.trim()) {
+                recentMessages.push({ icon: "ai", summary: plainAssistantText.trim().slice(0, 400), timestamp: ts })
             }
         } else if (msg.role === "toolResult") {
             const toolName = (msg as { toolName?: string }).toolName ?? "?"
@@ -527,6 +593,58 @@ export async function aggregateSolverSessionData(solverId: string): Promise<Solv
     // Trim to last 30 entries
     const trimmedRecent = recentMessages.slice(-30)
 
+    // ── Build chronological tool call log (complete record, capped to last 500) ──
+    // Pairs each assistant tool_use block with its toolResult by toolCallId (correct
+    // even when calls/results interleave), unlike the index-paired toolCallMap above.
+    const TOOL_LOG_INPUT_CAP = 300
+    const TOOL_LOG_OUTPUT_CAP = 600
+    const TOOL_LOG_MAX = 500
+    const toolLogOrder: string[] = []
+    const toolLogMap = new Map<string, ToolCallLogEntry>()
+    for (const msg of session.messages) {
+        if (msg.role === "assistant" && Array.isArray(msg.content)) {
+            for (const block of msg.content as Array<{ type?: string; id?: string; name?: string; input?: unknown; arguments?: unknown }>) {
+                // Accept both Anthropic on-disk ("tool_use"/input) and pi-ai in-memory ("toolCall"/arguments) shapes.
+                if ((block.type !== "tool_use" && block.type !== "toolCall") || !block.id || !block.name) continue
+                if (toolLogMap.has(block.id)) continue
+                toolLogMap.set(block.id, {
+                    toolCallId: block.id,
+                    toolName: block.name,
+                    input: safeStringifyForLog(block.input ?? block.arguments).slice(0, TOOL_LOG_INPUT_CAP),
+                    output: "",
+                    isError: false,
+                    timestamp: typeof (msg as { timestamp?: number }).timestamp === "number" ? (msg as { timestamp: number }).timestamp : 0,
+                })
+                toolLogOrder.push(block.id)
+            }
+        }
+        if (msg.role === "toolResult") {
+            const callId = (msg as { toolCallId?: string }).toolCallId
+            if (typeof callId !== "string") continue
+            const entry = toolLogMap.get(callId)
+            if (!entry) continue
+            entry.output = getTextContent(msg.content).slice(0, TOOL_LOG_OUTPUT_CAP)
+            entry.isError = (msg as { isError?: boolean }).isError === true
+            const resultTs = (msg as { timestamp?: number }).timestamp
+            if (!entry.timestamp && typeof resultTs === "number") entry.timestamp = resultTs
+        }
+    }
+    const toolCallLog: ToolCallLogEntry[] = toolLogOrder
+        .slice(-TOOL_LOG_MAX)
+        .map((id) => toolLogMap.get(id))
+        .filter((entry): entry is ToolCallLogEntry => entry !== undefined)
+
+    // ── Prefer the persistent disk tool-call log (tool-call-log.jsonl) ──
+    // The solver extension writes start/end + result for every tool call to the
+    // bind-mounted workspace, so it survives container teardown / archiving and is
+    // the most reliable "项目结束后仍可查询" record. When present, use it as the
+    // authoritative chronological log (merged with any session-JSONL-only calls).
+    // We read it via readToolCallLog which returns entries carrying durationMs/agentRole
+    // backported onto the log shape consumed by reports/UI.
+    const diskLog = await readToolCallLog(solverWorkspaceDir(solverId))
+    const mergedLog: ToolCallLogEntry[] =
+        diskLog.length > 0 ? readToolCallLogToReport(diskLog, toolCallLog) : toolCallLog
+
     return {
         solverId,
         promptName: init?.promptName ?? "unknown",
@@ -539,9 +657,58 @@ export async function aggregateSolverSessionData(solverId: string): Promise<Solv
         keyOutputs: keyOutputs.slice(0, 30),
         vulnEvidence,
         recentMessages: trimmedRecent,
+        toolCallLog: mergedLog,
         containerLabel: init?.containerLabel?.trim() || undefined,
         autonomousTaskId: init?.autonomousTaskId?.trim() || undefined,
     }
+}
+
+/**
+ * 把磁盘 tool-call-log.jsonl 的 start/end 配对成前端用的 ToolCallLogEntry 时序列。
+ * 磁盘日志优于 session JSONL（带 durationMs / 不丢被拒调用）；session-only 的调用
+ * （磁盘日志缺失或未覆盖）作为补充并入。
+ */
+function readToolCallLogToReport(
+    disk: Awaited<ReturnType<typeof readToolCallLog>>,
+    sessionLog: ToolCallLogEntry[],
+): ToolCallLogEntry[] {
+    const byId = new Map<string, ToolCallLogEntry>()
+    const order: string[] = []
+    const ensured = (id: string, name: string | undefined, ts: number): ToolCallLogEntry => {
+        let entry = byId.get(id)
+        if (!entry) {
+            entry = { toolCallId: id, toolName: name ?? "unknown", input: "", output: "", isError: false, timestamp: ts }
+            byId.set(id, entry)
+            order.push(id)
+        }
+        return entry
+    }
+    for (const e of disk) {
+        if (!e.toolCallId) continue
+        const entry = ensured(e.toolCallId, e.toolName, e.timestamp)
+        if (e.toolName) entry.toolName = e.toolName
+        if (e.t === "tool_call_start") {
+            entry.input = e.args ?? entry.input
+            if (!entry.timestamp) entry.timestamp = e.timestamp
+        } else if (e.t === "tool_call_end") {
+            entry.output = e.result ?? entry.output
+            entry.isError = e.isError === true
+            if (!entry.timestamp) entry.timestamp = e.timestamp
+        }
+    }
+    // 补充 session-only 调用（磁盘日志未覆盖的，比如本次跑前未挂新扩展的历史 solver）
+    for (const sEntry of sessionLog) {
+        if (byId.has(sEntry.toolCallId)) {
+            // 磁盘已有，但 session 可能带更全的 input/output → 取长者。
+            const existing = byId.get(sEntry.toolCallId)!
+            if (existing.input.length < sEntry.input.length) existing.input = sEntry.input
+            if (existing.output.length < sEntry.output.length) existing.output = sEntry.output
+            continue
+        }
+        byId.set(sEntry.toolCallId, { ...sEntry })
+        order.push(sEntry.toolCallId)
+    }
+    return order.map((id) => byId.get(id)!).filter(Boolean)
 }
 
 function buildVulnName(type: string, input: string, output: string): string {
@@ -608,15 +775,6 @@ export interface ProgressJournalEntry {
     timestamp: number
     type: "objective_set" | "direction_started" | "finding" | "evidence" | "direction_abandoned" | "abandoned" | "rce_achieved" | "shell_uploaded" | "source_obtained" | "sensitive_data" | "vuln_confirmed" | "round_summary"
     data: Record<string, unknown>
-}
-
-export async function writeProgressJournal(solverId: string, entry: ProgressJournalEntry): Promise<void> {
-    const journalPath = resolve(solverDir(solverId), "progress-journal.jsonl")
-    try {
-        await appendFile(journalPath, JSON.stringify(entry) + "\n")
-    } catch {
-        // journal write failures are non-fatal
-    }
 }
 
 export async function readProgressJournal(solverId: string): Promise<ProgressJournalEntry[]> {

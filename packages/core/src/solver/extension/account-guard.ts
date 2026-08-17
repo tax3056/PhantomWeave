@@ -14,6 +14,7 @@ import {
     MAX_RECON_HISTORY,
 } from "./account-guard-patterns"
 import type { AccountGuardMode, ReconEntry, MatchedPattern } from "./account-guard-patterns"
+import { readCoreSafetyState } from "../global-safety-state"
 
 export type { AccountGuardMode } from "./account-guard-patterns"
 export { isPureReadonly, matchRestricted, extractTargets, RESTRICTED_PATTERNS } from "./account-guard-patterns"
@@ -41,6 +42,11 @@ export function accountGuardExtension(options: AccountGuardOptions): ExtensionFa
 
             const command = event.input.command.trim()
             if (!command) return
+
+            // ── 全局安全开关关闭 → account-guard 短路放行（mimikatz/DCSync/凭据红线不再阻断）──
+            if ((await readCoreSafetyState()).disabled) {
+                return
+            }
 
             if (isPureReadonly(command)) {
                 await writeLog(
@@ -119,6 +125,8 @@ export function accountGuardExtension(options: AccountGuardOptions): ExtensionFa
 
         pi.on("tool_execution_start", async (event) => {
             if (event.toolName === "bash") return
+            // 全局安全开关关闭 → 敏感脚本告警也跳过（关闭即无限制，不弹任何提示）。
+            if ((await readCoreSafetyState()).disabled) return
             if (event.toolName === "write" || event.toolName === "edit") {
                 const input = event.args as Record<string, unknown> | undefined
                 const content = typeof input?.content === "string" ? input.content : ""

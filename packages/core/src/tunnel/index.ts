@@ -10,7 +10,7 @@ export { startAuthProxy } from "./auth-proxy"
 export { openLocaltunnel } from "./localtunnel"
 export { generateTunnelCredential, parseTunnelCredential, type TunnelCredential } from "./token"
 export { TunnelManager } from "./manager"
-export type { TunnelState, TunnelStatus, TunnelStartInput } from "./manager"
+export type { TunnelState, TunnelStatus, TunnelMode, TunnelStartInput } from "./manager"
 
 /**
  * 一键内网穿透。

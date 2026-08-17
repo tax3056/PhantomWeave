@@ -16,6 +16,8 @@ import { join } from "path"
 import type { ExtensionFactory } from "@mariozechner/pi-coding-agent"
 import { classifyToolCallForGate } from "./tool-classify"
 import { requestHostBridge } from "../../challenge/host-bridge-client"
+import { readCoreSafetyState } from "../global-safety-state"
+import { matchExternalImpactRedline } from "./scope-guard"
 
 export interface ApprovalGateOptions {
     workspaceRoot: string
@@ -45,8 +47,43 @@ export function approvalGateExtension(options: ApprovalGateOptions): ExtensionFa
         await appendFile(auditLogPath, line, "utf-8").catch(() => {})
     }
 
+    const solverIdOf = (): string => process.env.TCH_SOLVER_ID?.trim() || "unknown"
+
     return (pi) => {
         pi.on("tool_call", async (event) => {
+            // ── 对外影响红线：无论安全开关开/关都拦截"改密码/删数据/破坏对方系统"的直接执行 ──
+            // 触达才打扰（阻塞命中项），其他 flow 不受影响。命中即要求宿主汇报而非执行。
+            if (event.toolName === "bash" && typeof (event.input as Record<string, unknown> | undefined)?.command === "string") {
+                const redline = matchExternalImpactRedline((event.input as { command: string }).command)
+                if (redline) {
+                    await writeLog(
+                        `[${new Date().toISOString()}] EXTERNAL_IMPACT_BLOCK tool=${event.toolName} role=${agentRole} solver=${solverIdOf()} rule=${redline.rule} command=${JSON.stringify(redline.snippet)}\n`,
+                    )
+                    pi.sendMessage(
+                        {
+                            customType: "external-impact-redline",
+                            content: [
+                                {
+                                    type: "text",
+                                    text:
+                                        `🚫 对外影响红线：${redline.rule}\n` +
+                                        `检测到对目标系统造成持久性破坏的命令：\`${redline.snippet}\`\n` +
+                                        `这类行为（改密码/删数据/清空/停用服务致对方不可用）一律禁止直接执行——请验证可达性并宿主汇报。`,
+                                },
+                            ],
+                            display: true,
+                            details: { role: agentRole, rule: redline.rule, command: redline.snippet },
+                        },
+                        { deliverAs: "steer" },
+                    )
+                    return { block: true, reason: `blocked by external-impact-redline: ${redline.rule} — report instead of executing destructive change on target host` }
+                }
+            }
+
+            // ── 全局安全开关关闭 → 审批闸门短路：不发 IPC 往返、零弹窗、直接放行 ──
+            if ((await readCoreSafetyState()).disabled) {
+                return
+            }
             const toolName = event.toolName
             const input = (event.input ?? {}) as Record<string, unknown>
 

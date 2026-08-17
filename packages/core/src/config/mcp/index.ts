@@ -106,6 +106,76 @@ export interface ProbeResult {
     resources: McpServerCacheEntry["resources"]
 }
 
+/** 健康检查结果：探测单个 MCP server 当前是否可连 + 工具是否仍可发现。 */
+export interface McpHealthResult {
+    server: string
+    healthy: boolean
+    toolCount: number
+    /** 探测耗时 ms（不含 connect 超时） */
+    latencyMs: number
+    /** 失败时的异常信息 */
+    error?: string
+    /** 探测时刻缓存里的 configHash，用于判断定义是否变更 */
+    cachedConfigHash?: string
+    probedAt: number
+}
+
+/**
+ * 健康检查 MCP server：与 probeMcpServerDefinition 同样建临时连接，
+ * 但只判定"能不能连上 + 能否列出工具"，返回 healthy 标志 + toolCount + latency。
+ * 用于 UI 上展示 MCP alive/dead + 周期探活，区别于 mcp-probe 的一次性发现缓存。
+ */
+export async function healthCheckMcpServer(serverName: string, definition: ServerEntry): Promise<McpHealthResult> {
+    const manager = new McpServerManager()
+    const started = Date.now()
+    try {
+        const connection = await manager.connect(serverName, definition)
+        const toolCount = connection.tools.length
+        return {
+            server: serverName,
+            healthy: true,
+            toolCount,
+            latencyMs: Date.now() - started,
+            cachedConfigHash: computeServerHash(definition),
+            probedAt: Date.now(),
+        }
+    } catch (e) {
+        return {
+            server: serverName,
+            healthy: false,
+            toolCount: 0,
+            latencyMs: Date.now() - started,
+            error: e instanceof Error ? e.message : String(e),
+            cachedConfigHash: computeServerHash(definition),
+            probedAt: Date.now(),
+        }
+    } finally {
+        await manager.closeAll()
+    }
+}
+
+/** 批量健康检查所有已配置的 MCP server。 */
+export async function healthCheckAllMcpServers(dir: string): Promise<McpHealthResult[]> {
+    const config = getMcpConfig(dir)
+    const names = Object.keys(config.mcpServers)
+    const results: McpHealthResult[] = []
+    for (const name of names) {
+        try {
+            results.push(await healthCheckMcpServer(name, config.mcpServers[name]!))
+        } catch (e) {
+            results.push({
+                server: name,
+                healthy: false,
+                toolCount: 0,
+                latencyMs: 0,
+                error: e instanceof Error ? e.message : String(e),
+                probedAt: Date.now(),
+            })
+        }
+    }
+    return results
+}
+
 export async function probeMcpServerDefinition(serverName: string, definition: ServerEntry): Promise<ProbeResult> {
     const manager = new McpServerManager()
     try {

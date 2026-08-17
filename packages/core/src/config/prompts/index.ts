@@ -18,6 +18,13 @@ export interface PromptMeta {
     skills?: string[] // 启用的 skill 名列表
     subagents?: string[] // 允许调用的 subagent prompt 名列表
     isSubagent?: boolean // 是否为 subagent 专用 prompt
+    /** 技能可见模式：
+     *  - 省略/默认：仅 meta.skills 白名单内的技能进入 system prompt（SDK 原生渐进式披露 + scope 收敛）
+     *  - "all"：跳过白名单过滤，让全部已装技能的 name+description 都进 system prompt，
+     *           agent 遇到对应情况自行 read 加载某个 SKILL.md 全文。适用于需要广搜、
+     *           不宜预先穷举白名单的 prompt（如 autonomous-pentest/vuln-mining）。
+     *           attention: 与白名单互斥——设了 all 时 meta.skills 被忽略。 */
+    skillsMode?: "all"
     [key: string]: unknown
 }
 

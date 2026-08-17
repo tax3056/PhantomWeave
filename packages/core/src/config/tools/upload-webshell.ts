@@ -64,12 +64,21 @@ async function readPayloadBytes(payloadName: string): Promise<{ bytes: ArrayBuff
     const payloadDir = resolvePayloadDir()
     const payloadPath = resolve(payloadDir, safe)
     const file = Bun.file(payloadPath)
-    if (!(await file.exists())) {
-        throw new Error(
-            `payload "${safe}" 不存在于 payload 库 (${payloadDir})。请先在 Web UI Config → Payloads 上传，或在容器内设置 TCH_PAYLOADS_DIR。`,
-        )
+    if (await file.exists()) {
+        return { bytes: await file.arrayBuffer(), filename: safe }
     }
-    return { bytes: await file.arrayBuffer(), filename: safe }
+
+    // 回退：workspace 上传投递（用户从 Solver 面板直接传的文件，落在容器 /root/workspace）。
+    // 与 /payloads 共享库不同，这是 solver 专属的即时文件，无需重启容器即可见。
+    const workspaceDir = process.env.TCH_SOLVER_WORKSPACE?.trim() || "/root/workspace"
+    const wsFile = Bun.file(resolve(workspaceDir, safe))
+    if (await wsFile.exists()) {
+        return { bytes: await wsFile.arrayBuffer(), filename: safe }
+    }
+
+    throw new Error(
+        `payload "${safe}" 不存在于 payload 库 (${payloadDir}) 或 workspace (${workspaceDir})。先在 Web UI 上传，或用 Solver 面板的「上传文件」投递给此会话。`,
+    )
 }
 
 export const uploadWebshellTool = defineTool({

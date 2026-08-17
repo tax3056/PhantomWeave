@@ -221,7 +221,7 @@ export async function reinforceFromChallenge(opts: { dir?: string; configManager
 
 // ── 重新评分全体（用于 UI 看板 / 周期任务） ──
 
-export async function rescoreAll(opts: { dir?: string }): Promise<{ rescorded: number }> {
+export async function rescoreAll(opts: { dir?: string }): Promise<{ rescored: number }> {
     const root = resolveEvolveDir(opts.dir)
     const all = await listAssets(root)
     for (const asset of all) {
@@ -232,7 +232,7 @@ export async function rescoreAll(opts: { dir?: string }): Promise<{ rescorded: n
     for (const fact of facts) {
         await updateGlobalFactFitness(root, fact.id, (current) => scoreFitness(current))
     }
-    return { rescorded: all.length + facts.length }
+    return { rescored: all.length + facts.length }
 }
 
 export { archiveAsset, getAsset, readAsset }

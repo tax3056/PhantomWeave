@@ -14,6 +14,7 @@ import type { CandidateArtifact, EvolveAsset, ArtifactTarget } from "./types"
 import { getCandidate, listCandidatesByStatus, saveAsset, saveCandidate, resolveEvolveDir, listAssets, getAsset, archiveAsset, saveGlobalFact } from "./store"
 import { createInitialFitness } from "./fitness"
 import { slugify } from "./ingest-util"
+import { validateSkillFrontmatter } from "../config/skills/validate"
 
 export interface MountOptions {
     dir?: string
@@ -33,6 +34,13 @@ export interface MountResult {
 /** 写 SKILL.md 目录内容 */
 async function mountSkill(configManager: ConfigManager, candidate: CandidateArtifact, target: Extract<ArtifactTarget, { kind: "skill" }>): Promise<string> {
     // payload 应为完整 SKILL.md（含 frontmatter）。直接写到 skills 目录。
+    // 落盘前先校验：LLM 蒸馏出的 payload 可能缺 name/description 或超长，
+    // SDK 对畸形 frontmatter 只 warn 后静默 `skill: null` 丢弃——此处 hard-fail 把它变可见，
+    // 避免升级后的 skill 装进磁盘却永不出现。详见 skills/README.md + skills/validate.ts。
+    const v = validateSkillFrontmatter(candidate.payload)
+    if (!v.ok) {
+        throw new Error(`evolve skill 蒸馏产物不合规，拒绝落盘 [${target.skillName}]:\n  - ${v.errors.join("\n  - ")}`)
+    }
     const skillsDir = resolve(configManager.dir, "skills", target.skillName)
     await mkdir(skillsDir, { recursive: true })
     const { writeFile } = await import("fs/promises")

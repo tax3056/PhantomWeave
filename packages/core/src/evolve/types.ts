@@ -54,6 +54,17 @@ export interface Fitness {
     lastReferencedAt?: string
     /** 影子验证命中率（0~1），离线回放产出 */
     shadowHitRate?: number
+    /**
+     * 好奇心命中次数：被好奇心引擎选中探索的次数（host 侧 CuriosityEngine 埋点）。
+     * 与 contributions 区分——contributions 是"产出了成果"，noveltyHits 是"被认为值得探索"。
+     * 进入 scoreFitness 公式：每次 +0.05（上限 0.3），鼓励高 novelty 资产留存。
+     */
+    noveltyHits?: number
+    /**
+     * 内在奖励累加（0~∞）：好奇心引擎探索某端点时，若该资产 fingerprint 命中，
+     * 按 novelty 分加成。scoreFitness 里作 +0~0.2 加成。可跨任务累积。
+     */
+    intrinsicReward?: number
     /** 综合适应度评分（由 score() 计算） */
     score: number
     /** 最近一次评分时间 */

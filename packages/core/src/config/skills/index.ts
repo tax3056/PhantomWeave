@@ -4,8 +4,15 @@ import { existsSync, readdirSync, statSync } from "fs"
 import { loadSkillsFromDir } from "@mariozechner/pi-coding-agent"
 import type { Skill } from "@mariozechner/pi-coding-agent"
 import { BUILTIN_SKILL_FILES } from "../builtin-assets.generated"
+import { validateSkillFrontmatter } from "./validate"
 
-/** 将内置 skills 释放到用户 config 目录（仅首次 / 有更新时） */
+/**
+ * 将内置 skills 释放到用户 config 目录。
+ * **已存在则跳过**（与 initBuiltinPrompts 语义一致）——一旦释放进用户 config，不再覆盖：
+ * 用户对已装内置 skill 副本的任何编辑/删除都被尊重（删除后因 skip-if-exists 也不会被重新装回，
+ * 故 removeSkill 一次即永久 opt-out）。代价是 builtin skill 的单文件更新不自动传播——
+ * 要拿新版，用户须 removeSkill 后重启（或删目录）。这比「每次启动 clobber 本地编辑」安全得多。
+ */
 export async function initBuiltinSkills(dir: string) {
     const destBase = resolve(dir, "skills")
     await mkdir(destBase, { recursive: true })
@@ -13,6 +20,8 @@ export async function initBuiltinSkills(dir: string) {
 
     for (const [relativePath, sourcePath] of Object.entries(builtinSkillFiles)) {
         const destPath = resolve(destBase, relativePath)
+        const destFile = Bun.file(destPath)
+        if (await destFile.exists()) continue
         await mkdir(dirname(destPath), { recursive: true })
         await Bun.write(destPath, Bun.file(sourcePath))
     }
@@ -68,6 +77,22 @@ function findSkillRoot(baseDir: string): string | null {
     return null
 }
 
+/**
+ * 读取 skillRoot/SKILL.md 并校验 frontmatter，返回解析出的 name。
+ * 以 frontmatter `name:` 为权威取名（取代过去的「文件夹名」），规避「文件夹名 ≠ frontmatter name」
+ * 的漂移——后者会让 SDK validateName 报 warn，且 UI 列出的名与 SDK 认定名不一致。
+ * 校验失败抛中文清晰错，由 zip/git 安装入口 catch 后回显给用户。
+ */
+async function resolveValidatedSkillName(skillRoot: string): Promise<string> {
+    const file = Bun.file(resolve(skillRoot, "SKILL.md"))
+    const text = await file.text()
+    const r = validateSkillFrontmatter(text)
+    if (!r.ok) {
+        throw new Error(`SKILL.md 不合规：\n  - ${r.errors.join("\n  - ")}`)
+    }
+    return r.name
+}
+
 /** 从 zip 安装 skill */
 export async function addSkillFromZip(dir: string, zipData: ArrayBuffer): Promise<{ name: string }> {
     const { mkdtemp, rm } = await import("fs/promises")
@@ -87,7 +112,7 @@ export async function addSkillFromZip(dir: string, zipData: ArrayBuffer): Promis
         const skillRoot = findSkillRoot(tmpDir)
         if (!skillRoot) throw new Error("zip 中未找到 SKILL.md")
 
-        const skillName = skillRoot === tmpDir ? "unnamed-skill" : skillRoot.split("/").pop()!
+        const skillName = await resolveValidatedSkillName(skillRoot)
         const destDir = resolve(dir, "skills", skillName)
         await rm(destDir, { recursive: true, force: true })
         await mkdir(destDir, { recursive: true })
@@ -127,7 +152,7 @@ export async function addSkillFromGit(dir: string, url: string): Promise<{ name:
         const skillRoot = findSkillRoot(cloneDir)
         if (!skillRoot) throw new Error("仓库中未找到 SKILL.md")
 
-        const skillName = skillRoot === cloneDir ? repoName : skillRoot.split("/").pop()!
+        const skillName = await resolveValidatedSkillName(skillRoot)
         const destDir = resolve(dir, "skills", skillName)
         await rm(destDir, { recursive: true, force: true })
         await mkdir(destDir, { recursive: true })

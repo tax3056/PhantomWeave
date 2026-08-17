@@ -108,6 +108,22 @@ export {
 } from "./fitness"
 import { scoreFitness, shouldArchive } from "./fitness"
 
+// ── 接线层（把 evolve 接到 ConfigManager / ChallengeManager） ──
+export {
+    createDistillOptionsFromConfig,
+    injectGlobalFactsForChallenge,
+    reinforceChallengeOnFinish,
+    summarizeAttackChainForReinforce,
+    runEvolveCycleFromConfig,
+} from "./integration"
+export type {
+    DistillOptionsResolved,
+    ChallengeMemoryInserter,
+    FactInjectResult,
+    ChallengeFinishReinforceInput,
+    RunCycleFromConfigOptions,
+} from "./integration"
+
 // ── 完整进化周期 ──
 // 一次 runEvolveCycle = 采集 → 蒸馏 → 治理 → 挂载 → GC。
 // 验证层（在线埋点）由 Solver 运行时持续触发，不在此周期内。
@@ -223,6 +239,3 @@ export async function runEvolveCycle(opts: EvolveCycleOptions): Promise<EvolveCy
         durationMs: Date.now() - startedAt,
     }
 }
-
-// 惰性重新导出，避免未使用告警
-export const evolveInternal = { scoreFitness, shouldArchive }

@@ -27,6 +27,9 @@ const HOP_BY_HOP = new Set([
 
 const COOKIE_NAME = "_tch_tok"
 
+/** 上游 fetch 超时:留足后端聚合 solver 全量会话(几十秒)的时间,2 分钟后才放弃。 */
+const UPSTREAM_TIMEOUT_MS = 120_000
+
 export interface AuthProxyOptions {
     /** 真实 App 监听地址，例如 127.0.0.1:3000 */
     targetHost: string
@@ -65,6 +68,43 @@ function filterResponseHeaders(headers: Headers): Headers {
         out.set(k, v)
     }
     return out
+}
+
+/**
+ * 缓存头策略 —— 稳定性第一。
+ *
+ * 经海外 localtunnel 时,浏览器若用陈旧缓存(旧 hash 的 chunk 文件),会去
+ * import() 已被新 build 删除的 chunk → 500/Failed to fetch → 白屏。
+ * 按 path 分类下发 Cache-Control,从源头杜绝这套坑:
+ *   - /assets/<name>-<hash>.<ext>  永久缓存(public, max-age=1年, immutable)
+ *       hash 随内容变,文件名一换就得联网取新的,可放心长期缓存(单次隧道访问就省下大半往返)。
+ *   - /index.html / 文档          no-cache(每次带条件回源校验,新 entry hash 立刻被看到)
+ *   - /sw.js / service worker     no-cache(SW 自身必须每次校验,否则旧 SW 永驻)
+ *   - 其它(/api、动态接口等)      no-store(绝不缓存)
+ *
+ * 上游若已带 Cache-Control,会被此处覆盖以保持一致语义。
+ */
+function applyCacheHeaders(res: Response, reqUrl: URL): Response {
+    const path = reqUrl.pathname
+    const headers = new Headers(res.headers)
+
+    if (path.startsWith("/assets/")) {
+        // hashed bundle/font —— 内容已带 hash,长期可缓存
+        headers.set("cache-control", "public, max-age=31536000, immutable")
+    } else if (path === "/" || path === "/index.html" || path.endsWith(".html")) {
+        // 入口文档 —— 始终带条件回源,确保拿到最新 entry hash
+        headers.set("cache-control", "no-cache")
+    } else if (path === "/sw.js" || path.endsWith("sw.js") || path.endsWith(".webmanifest")) {
+        // service worker / PWA manifest —— 每次校验,防旧 SW 卡住
+        headers.set("cache-control", "no-cache")
+    } else if (path.startsWith("/api/")) {
+        // 接口 / 动态数据 —— 绝不缓存
+        headers.set("cache-control", "no-store")
+    } else {
+        // 兜底:其它静态或未知 —— 保守 no-store,避免任何陈旧
+        headers.set("cache-control", "no-store")
+    }
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers })
 }
 
 /** 校验请求是否携带合法凭证。 */
@@ -171,11 +211,18 @@ export async function startAuthProxy(opts: AuthProxyOptions): Promise<AuthProxyH
             // ── 普通 HTTP / SSE：流式转发 ──
             const url = new URL(req.url)
             const upstreamUrl = `${targetOrigin}${url.pathname}${url.search}`
+            // 海外 localtunnel 会在 ~10s 后掐断空闲转发;后端聚合 solver 全量会话
+            // (aggregateSolverSessionData 等)动辄几十秒返回,fetch 无超时就会一直
+            // 等到隧道端断开 → 客户端收到 localtunnel 的 502 Bad Gateway。
+            // 给上游 fetch 留足窗口(2 分钟),后端慢响应也能完整转出。
+            const controller = new AbortController()
+            const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS)
             const init: RequestInit & { duplex?: "half" } = {
                 method: req.method,
                 headers: filterRequestHeaders(req.headers),
                 redirect: "manual",
                 duplex: "half",
+                signal: controller.signal,
             }
             if (!["GET", "HEAD"].includes(req.method)) {
                 init.body = req.body
@@ -185,19 +232,24 @@ export async function startAuthProxy(opts: AuthProxyOptions): Promise<AuthProxyH
             try {
                 upstream = await fetch(upstreamUrl, init)
             } catch (err) {
-                return new Response(`Proxy upstream unreachable: ${(err as Error).message}\n`, {
-                    status: 502,
-                    headers: { "content-type": "text/plain; charset=utf-8" },
-                })
+                clearTimeout(timer)
+                const aborted = (err as Error).name === "AbortError"
+                return new Response(
+                    aborted
+                        ? `Proxy upstream timeout after ${UPSTREAM_TIMEOUT_MS / 1000}s\n`
+                        : `Proxy upstream unreachable: ${(err as Error).message}\n`,
+                    { status: 502, headers: { "content-type": "text/plain; charset=utf-8" } },
+                )
             }
+            clearTimeout(timer)
 
             const res = new Response(upstream.body, {
                 status: upstream.status,
                 statusText: upstream.statusText,
                 headers: filterResponseHeaders(upstream.headers),
             })
-            // 首次 Basic 通过 → 种 cookie，WS 升级可复用
-            return withAuthCookie(res, credential)
+            // 覆盖缓存语义、再种 cookie(WS 升级可复用)
+            return withAuthCookie(applyCacheHeaders(res, url), credential)
         },
     })
 

@@ -1,7 +1,12 @@
 import { beforeEach, describe, expect, mock, test } from "bun:test"
+import { __setCoreSafetyStateForTest } from "../global-safety-state"
 
 // Mock requestHostBridge —— 容器侧 approval-gate 通过它发起审批往返并冻结 tool_call。
 // 测试用例覆盖：approve→放行(原 input)、deny→{block}、超时/IPC 失败→deny、modify→改 input 后放行。
+//
+// 注意：approval-gate 顶部有「全局安全开关关闭 → 短路放行」分支（读 settings.json）。
+// 这些用例验证的是"开关开时"的 IPC 往返/放行/阻断语义，故 beforeEach 强制注入 enabled=true，
+// 隔离真实磁盘状态（工作树默认 enabled=false，否则全部短路 undefined、IPC 永不触发）。
 
 interface HostBridgeCall {
     action: string
@@ -57,6 +62,7 @@ describe("approvalGateExtension", () => {
     beforeEach(() => {
         calls.length = 0
         nextResponse = null
+        __setCoreSafetyStateForTest({ enabled: true, disabled: false, mode: "enforce" })
     })
 
     test("ungated tool_call passes through without IPC (no approve roundtrip)", async () => {

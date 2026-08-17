@@ -14,8 +14,8 @@ describe("classifyToolCallForGate — ungated tools", () => {
         expect(classifyToolCallForGate("ls", { path: "." }).gate).toBe(false)
     })
     test("orchestration tools never gate", () => {
-        expect(classifyToolCallForGate("spawn_sub_agent", { task: "x" }).gate).toBe(false)
         expect(classifyToolCallForGate("submit_sub_agent_output", {}).gate).toBe(false)
+        expect(classifyToolCallForGate("ingest_sub_agent_output", {}).gate).toBe(false)
         expect(classifyToolCallForGate("document_finding", {}).gate).toBe(false)
     })
 })

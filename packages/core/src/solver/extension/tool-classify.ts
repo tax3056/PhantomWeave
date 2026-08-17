@@ -110,7 +110,6 @@ const UNGATED_TOOLS = new Set([
     "find",
     "ls",
     "glob",
-    "spawn_sub_agent",
     "submit_sub_agent_output",
     "ingest_sub_agent_output",
     "document_finding",

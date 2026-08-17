@@ -5,473 +5,502 @@ import prompt_2 from "./prompts/builtin/code-audit.md" with { type: "file" }
 import prompt_3 from "./prompts/builtin/evasion.md" with { type: "file" }
 import prompt_4 from "./prompts/builtin/kimi-security.md" with { type: "file" }
 import prompt_5 from "./prompts/builtin/vuln-mining.md" with { type: "file" }
-import skill_0 from "./skills/builtin/ad-pentest/SKILL.md" with { type: "file" }
-import skill_1 from "./skills/builtin/ad-pentest/references/01-recon-enum.md" with { type: "file" }
-import skill_2 from "./skills/builtin/ad-pentest/references/02-credential-attacks.md" with { type: "file" }
-import skill_3 from "./skills/builtin/ad-pentest/references/03-relay-poison.md" with { type: "file" }
-import skill_4 from "./skills/builtin/ad-pentest/references/04-adcs.md" with { type: "file" }
-import skill_5 from "./skills/builtin/ad-pentest/references/05-mssql.md" with { type: "file" }
-import skill_6 from "./skills/builtin/ad-pentest/references/06-privesc.md" with { type: "file" }
-import skill_7 from "./skills/builtin/ad-pentest/references/07-lateral-movement.md" with { type: "file" }
-import skill_8 from "./skills/builtin/ad-pentest/references/08-acl-abuse.md" with { type: "file" }
-import skill_9 from "./skills/builtin/ad-pentest/references/09-delegation.md" with { type: "file" }
-import skill_10 from "./skills/builtin/ad-pentest/references/10-domain-trust.md" with { type: "file" }
-import skill_11 from "./skills/builtin/ad-pentest/references/11-coerce-social.md" with { type: "file" }
-import skill_12 from "./skills/builtin/agent-browser/SKILL.md" with { type: "file" }
-import skill_13 from "./skills/builtin/agent-browser/references/authentication.md" with { type: "file" }
-import skill_14 from "./skills/builtin/agent-browser/references/commands.md" with { type: "file" }
-import skill_15 from "./skills/builtin/agent-browser/references/profiling.md" with { type: "file" }
-import skill_16 from "./skills/builtin/agent-browser/references/proxy-support.md" with { type: "file" }
-import skill_17 from "./skills/builtin/agent-browser/references/session-management.md" with { type: "file" }
-import skill_18 from "./skills/builtin/agent-browser/references/snapshot-refs.md" with { type: "file" }
-import skill_19 from "./skills/builtin/agent-browser/references/video-recording.md" with { type: "file" }
-import skill_20 from "./skills/builtin/agent-browser/templates/authenticated-session.sh" with { type: "file" }
-import skill_21 from "./skills/builtin/agent-browser/templates/capture-workflow.sh" with { type: "file" }
-import skill_22 from "./skills/builtin/agent-browser/templates/form-automation.sh" with { type: "file" }
-import skill_23 from "./skills/builtin/code-audit-workflow/SKILL.md" with { type: "file" }
-import skill_24 from "./skills/builtin/evasion-workflow/SKILL.md" with { type: "file" }
-import skill_25 from "./skills/builtin/ffuf-skill/SKILL.md" with { type: "file" }
-import skill_26 from "./skills/builtin/ffuf-skill/references/ffuf-web-params.md" with { type: "file" }
-import skill_27 from "./skills/builtin/fuzz-dicts-navigator/README.md" with { type: "file" }
-import skill_28 from "./skills/builtin/fuzz-dicts-navigator/SKILL.md" with { type: "file" }
-import skill_29 from "./skills/builtin/fuzz-dicts-navigator/XXEDicts/README.MD" with { type: "file" }
-import skill_30 from "./skills/builtin/fuzz-dicts-navigator/apiDict/api.txt" with { type: "file" }
-import skill_31 from "./skills/builtin/fuzz-dicts-navigator/ctfDict/ctf-wscan/README.md" with { type: "file" }
-import skill_32 from "./skills/builtin/fuzz-dicts-navigator/ctfDict/ctf-wscan/dict/default.txt" with { type: "file" }
-import skill_33 from "./skills/builtin/fuzz-dicts-navigator/ctfDict/ctf-wscan/dict/ext.txt" with { type: "file" }
-import skill_34 from "./skills/builtin/fuzz-dicts-navigator/ctfDict/ctf.txt" with { type: "file" }
-import skill_35 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/Filenames_or_Directories_All.txt" with { type: "file" }
-import skill_36 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/admin变种.txt" with { type: "file" }
-import skill_37 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/asp/top30000.txt" with { type: "file" }
-import skill_38 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/dicc.txt" with { type: "file" }
-import skill_39 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/en_dirctories_all.txt" with { type: "file" }
-import skill_40 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/fileName10000.txt" with { type: "file" }
-import skill_41 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/jsp/top100.txt" with { type: "file" }
-import skill_42 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/php/phpFileName.txt" with { type: "file" }
-import skill_43 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/php/top3000.txt" with { type: "file" }
-import skill_44 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/top7000.txt" with { type: "file" }
-import skill_45 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vulns.txt" with { type: "file" }
-import skill_46 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/LDAP.txt" with { type: "file" }
-import skill_47 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/Traversal.txt" with { type: "file" }
-import skill_48 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/XML.txt" with { type: "file" }
-import skill_49 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/XXEExploit.txt" with { type: "file" }
-import skill_50 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/all.txt" with { type: "file" }
-import skill_51 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/apache.txt" with { type: "file" }
-import skill_52 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/cgis.txt" with { type: "file" }
-import skill_53 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/coldfusion.txt" with { type: "file" }
-import skill_54 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/domino.txt" with { type: "file" }
-import skill_55 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/fatwire.txt" with { type: "file" }
-import skill_56 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/fatwire_pagenames.txt" with { type: "file" }
-import skill_57 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/frontpage.txt" with { type: "file" }
-import skill_58 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/iis.txt" with { type: "file" }
-import skill_59 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/iplanet.txt" with { type: "file" }
-import skill_60 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/jrun.txt" with { type: "file" }
-import skill_61 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/netware.txt" with { type: "file" }
-import skill_62 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/oracle9i.txt" with { type: "file" }
-import skill_63 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/sharepoint.txt" with { type: "file" }
-import skill_64 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/sunas.txt" with { type: "file" }
-import skill_65 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/tests.txt" with { type: "file" }
-import skill_66 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/tomcat.txt" with { type: "file" }
-import skill_67 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/vignette.txt" with { type: "file" }
-import skill_68 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/weblogic.txt" with { type: "file" }
-import skill_69 from "./skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/websphere.txt" with { type: "file" }
-import skill_70 from "./skills/builtin/fuzz-dicts-navigator/easyXssPayload/README.md" with { type: "file" }
-import skill_71 from "./skills/builtin/fuzz-dicts-navigator/easyXssPayload/burpXssPayload.txt" with { type: "file" }
-import skill_72 from "./skills/builtin/fuzz-dicts-navigator/easyXssPayload/easyXssPayload.txt" with { type: "file" }
-import skill_73 from "./skills/builtin/fuzz-dicts-navigator/easyXssPayload/markdown-xss-payload.txt" with { type: "file" }
-import skill_74 from "./skills/builtin/fuzz-dicts-navigator/evals/evals.json" with { type: "file" }
-import skill_75 from "./skills/builtin/fuzz-dicts-navigator/images/README.MD" with { type: "file" }
-import skill_76 from "./skills/builtin/fuzz-dicts-navigator/js/jsFileDict.txt" with { type: "file" }
-import skill_77 from "./skills/builtin/fuzz-dicts-navigator/lotDict/acount.txt" with { type: "file" }
-import skill_78 from "./skills/builtin/fuzz-dicts-navigator/lotDict/password.txt" with { type: "file" }
-import skill_79 from "./skills/builtin/fuzz-dicts-navigator/paramDict/AllParam.txt" with { type: "file" }
-import skill_80 from "./skills/builtin/fuzz-dicts-navigator/paramDict/Arjun/CHANGELOG.md" with { type: "file" }
-import skill_81 from "./skills/builtin/fuzz-dicts-navigator/paramDict/Arjun/README.md" with { type: "file" }
-import skill_82 from "./skills/builtin/fuzz-dicts-navigator/paramDict/Arjun/db/params.txt" with { type: "file" }
-import skill_83 from "./skills/builtin/fuzz-dicts-navigator/paramDict/burp.txt" with { type: "file" }
-import skill_84 from "./skills/builtin/fuzz-dicts-navigator/paramDict/dir.txt" with { type: "file" }
-import skill_85 from "./skills/builtin/fuzz-dicts-navigator/paramDict/js.txt" with { type: "file" }
-import skill_86 from "./skills/builtin/fuzz-dicts-navigator/paramDict/parameter.txt" with { type: "file" }
-import skill_87 from "./skills/builtin/fuzz-dicts-navigator/paramDict/php.txt" with { type: "file" }
-import skill_88 from "./skills/builtin/fuzz-dicts-navigator/paramDict/vars.txt" with { type: "file" }
-import skill_89 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/Middleware/axis.txt" with { type: "file" }
-import skill_90 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/Middleware/tomcat-pass.txt" with { type: "file" }
-import skill_91 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/Middleware/tomcat-user.txt" with { type: "file" }
-import skill_92 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/Middleware/weblogic.txt" with { type: "file" }
-import skill_93 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/Middleware/zabbix.txt" with { type: "file" }
-import skill_94 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/README.MD" with { type: "file" }
-import skill_95 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/README.md" with { type: "file" }
-import skill_96 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/四个条件至少满足三个的6位数密码107965条.txt" with { type: "file" }
-import skill_97 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/四个条件至少满足三个的8位数密码91286条.txt" with { type: "file" }
-import skill_98 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/数字和字母同时存在的6位数密码76905条.txt" with { type: "file" }
-import skill_99 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/数字和字母同时存在的8位数密码60850条.txt" with { type: "file" }
-import skill_100 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/符合四个条件的6位数密码1633条.txt" with { type: "file" }
-import skill_101 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/符合四个条件的8位数密码1420条.txt" with { type: "file" }
-import skill_102 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字不能有三个相同的字符和特殊符号的6位数密码76905条.txt" with { type: "file" }
-import skill_103 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字不能有三个相同的字符和特殊符号的8位数密码60850条.txt" with { type: "file" }
-import skill_104 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字的6位数密码75945条.txt" with { type: "file" }
-import skill_105 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字的8位数密码59995条.txt" with { type: "file" }
-import skill_106 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个字母一个数字一个特殊符号的6位数密码27566条.txt" with { type: "file" }
-import skill_107 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个字母一个数字一个特殊符号的8位数密码26860条.txt" with { type: "file" }
-import skill_108 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ftp/init.txt" with { type: "file" }
-import skill_109 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ftp弱口令/ftp-pass.txt" with { type: "file" }
-import skill_110 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ftp弱口令/ftp-user.txt" with { type: "file" }
-import skill_111 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/mstsc远程弱口令/3389.txt" with { type: "file" }
-import skill_112 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/mysql弱口令/mysql-pass.txt" with { type: "file" }
-import skill_113 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/mysql弱口令/mysql-user.txt" with { type: "file" }
-import skill_114 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ssh弱口令/ssh-pass.txt" with { type: "file" }
-import skill_115 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ssh弱口令/ssh-user.txt" with { type: "file" }
-import skill_116 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/birth.txt" with { type: "file" }
-import skill_117 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/top1000.txt" with { type: "file" }
-import skill_118 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/top19576.txt" with { type: "file" }
-import skill_119 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/top3000.txt" with { type: "file" }
-import skill_120 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/top500.txt" with { type: "file" }
-import skill_121 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/top6000.txt" with { type: "file" }
-import skill_122 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/webshell-pass.txt" with { type: "file" }
-import skill_123 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/wifi_top2000_passwd.txt" with { type: "file" }
-import skill_124 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/某集团下发的弱口令字典.txt" with { type: "file" }
-import skill_125 from "./skills/builtin/fuzz-dicts-navigator/passwordDict/路由器默认密码.txt" with { type: "file" }
-import skill_126 from "./skills/builtin/fuzz-dicts-navigator/rcePayloads/GhostScript-Rce.txt" with { type: "file" }
-import skill_127 from "./skills/builtin/fuzz-dicts-navigator/rcePayloads/Imagemagick-rce.txt" with { type: "file" }
-import skill_128 from "./skills/builtin/fuzz-dicts-navigator/rcePayloads/RCE-filter-and-WAF-Bypass.txt" with { type: "file" }
-import skill_129 from "./skills/builtin/fuzz-dicts-navigator/rcePayloads/README.md" with { type: "file" }
-import skill_130 from "./skills/builtin/fuzz-dicts-navigator/rcePayloads/Top-46-RCE-Parameters.txt" with { type: "file" }
-import skill_131 from "./skills/builtin/fuzz-dicts-navigator/rcePayloads/Unix-Commond-Inject-Payload-List.txt" with { type: "file" }
-import skill_132 from "./skills/builtin/fuzz-dicts-navigator/rcePayloads/Windows-Commond-Inject-Payload-List.txt" with { type: "file" }
-import skill_133 from "./skills/builtin/fuzz-dicts-navigator/rcePayloads/rce-when-all-dangerous-characters-are-escaped.txt" with { type: "file" }
-import skill_134 from "./skills/builtin/fuzz-dicts-navigator/references/navigation.md" with { type: "file" }
-import skill_135 from "./skills/builtin/fuzz-dicts-navigator/references/tool-playbooks.md" with { type: "file" }
-import skill_136 from "./skills/builtin/fuzz-dicts-navigator/routerDicts/README.md" with { type: "file" }
-import skill_137 from "./skills/builtin/fuzz-dicts-navigator/routerDicts/pass.txt" with { type: "file" }
-import skill_138 from "./skills/builtin/fuzz-dicts-navigator/spring/spring-configuration-metadata.txt" with { type: "file" }
-import skill_139 from "./skills/builtin/fuzz-dicts-navigator/sqlDict/sql.txt" with { type: "file" }
-import skill_140 from "./skills/builtin/fuzz-dicts-navigator/ssrfDicts/aix_etc.txt" with { type: "file" }
-import skill_141 from "./skills/builtin/fuzz-dicts-navigator/ssrfDicts/centsOS_etc.txt" with { type: "file" }
-import skill_142 from "./skills/builtin/fuzz-dicts-navigator/ssrfDicts/config.txt" with { type: "file" }
-import skill_143 from "./skills/builtin/fuzz-dicts-navigator/ssrfDicts/lfi-scanner.txt" with { type: "file" }
-import skill_144 from "./skills/builtin/fuzz-dicts-navigator/ssrfDicts/linux常见路径.txt" with { type: "file" }
-import skill_145 from "./skills/builtin/fuzz-dicts-navigator/ssrfDicts/log.txt" with { type: "file" }
-import skill_146 from "./skills/builtin/fuzz-dicts-navigator/ssrfDicts/proc.txt" with { type: "file" }
-import skill_147 from "./skills/builtin/fuzz-dicts-navigator/ssrfDicts/ssrf.txt" with { type: "file" }
-import skill_148 from "./skills/builtin/fuzz-dicts-navigator/subdomainDicts/dic1.txt" with { type: "file" }
-import skill_149 from "./skills/builtin/fuzz-dicts-navigator/subdomainDicts/main.txt" with { type: "file" }
-import skill_150 from "./skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/all_upload_fuzz.txt" with { type: "file" }
-import skill_151 from "./skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/apache_upload_fuzz.txt" with { type: "file" }
-import skill_152 from "./skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/asp_upload_fuzz.txt" with { type: "file" }
-import skill_153 from "./skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/iis_upload_fuzz.txt" with { type: "file" }
-import skill_154 from "./skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/jsp_upload_fuzz.txt" with { type: "file" }
-import skill_155 from "./skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/linux_upload_fuzz.txt" with { type: "file" }
-import skill_156 from "./skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/php_upload_fuzz.txt" with { type: "file" }
-import skill_157 from "./skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/tomcat_upload_fuzz.txt" with { type: "file" }
-import skill_158 from "./skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/win_upload_fuzz.txt" with { type: "file" }
-import skill_159 from "./skills/builtin/fuzz-dicts-navigator/userNameDict/ChinaUserName.txt" with { type: "file" }
-import skill_160 from "./skills/builtin/fuzz-dicts-navigator/userNameDict/test-phone.txt" with { type: "file" }
-import skill_161 from "./skills/builtin/fuzz-dicts-navigator/userNameDict/top300_lastname.txt" with { type: "file" }
-import skill_162 from "./skills/builtin/fuzz-dicts-navigator/userNameDict/top500.txt" with { type: "file" }
-import skill_163 from "./skills/builtin/fuzz-dicts-navigator/userNameDict/user.txt" with { type: "file" }
-import skill_164 from "./skills/builtin/fuzz-dicts-navigator/userNameDict/中文姓名(简写、全拼).txt" with { type: "file" }
-import skill_165 from "./skills/builtin/fuzz-dicts-navigator/userNameDict/常用用户名.txt" with { type: "file" }
-import skill_166 from "./skills/builtin/intranet-pentest/SKILL.md" with { type: "file" }
-import skill_167 from "./skills/builtin/intranet-pentest/references/cloud-native.md" with { type: "file" }
-import skill_168 from "./skills/builtin/intranet-pentest/references/domain.md" with { type: "file" }
-import skill_169 from "./skills/builtin/intranet-pentest/references/linux.md" with { type: "file" }
-import skill_170 from "./skills/builtin/intranet-pentest/references/nps-api-template.md" with { type: "file" }
-import skill_171 from "./skills/builtin/intranet-pentest/references/privilege-and-cred-sop.md" with { type: "file" }
-import skill_172 from "./skills/builtin/intranet-pentest/references/redis-playbook.md" with { type: "file" }
-import skill_173 from "./skills/builtin/intranet-pentest/references/windows.md" with { type: "file" }
-import skill_174 from "./skills/builtin/jwt-oauth-token-attacks/SKILL.md" with { type: "file" }
-import skill_175 from "./skills/builtin/jwt-oauth-token-attacks/references/jwt-attacks.md" with { type: "file" }
-import skill_176 from "./skills/builtin/jwt-oauth-token-attacks/references/oauth-attacks.md" with { type: "file" }
-import skill_177 from "./skills/builtin/jwt-oauth-token-attacks/references/token-leakage.md" with { type: "file" }
-import skill_178 from "./skills/builtin/jwt-tool-skill/SKILL.md" with { type: "file" }
-import skill_179 from "./skills/builtin/jwt-tool-skill/evals/evals.json" with { type: "file" }
-import skill_180 from "./skills/builtin/jwt-tool-skill/references/command-recipes.md" with { type: "file" }
-import skill_181 from "./skills/builtin/known-product-exploit/SKILL.md" with { type: "file" }
-import skill_182 from "./skills/builtin/nuclei-skill/SKILL.md" with { type: "file" }
-import skill_183 from "./skills/builtin/nuclei-skill/evals/evals.json" with { type: "file" }
-import skill_184 from "./skills/builtin/nuclei-skill/references/custom-templates.md" with { type: "file" }
-import skill_185 from "./skills/builtin/nuclei-skill/references/scan-workflows.md" with { type: "file" }
-import skill_186 from "./skills/builtin/nuclei-skill/references/tuning-and-output.md" with { type: "file" }
-import skill_187 from "./skills/builtin/payload-research/SKILL.md" with { type: "file" }
-import skill_188 from "./skills/builtin/payloads-all-the-things/SKILL.md" with { type: "file" }
-import skill_189 from "./skills/builtin/payloads-all-the-things/references/API Key Leaks/Files/MachineKeys.txt" with { type: "file" }
-import skill_190 from "./skills/builtin/payloads-all-the-things/references/API Key Leaks/IIS-Machine-Keys.md" with { type: "file" }
-import skill_191 from "./skills/builtin/payloads-all-the-things/references/API Key Leaks/README.md" with { type: "file" }
-import skill_192 from "./skills/builtin/payloads-all-the-things/references/Account Takeover/README.md" with { type: "file" }
-import skill_193 from "./skills/builtin/payloads-all-the-things/references/Account Takeover/mfa-bypass.md" with { type: "file" }
-import skill_194 from "./skills/builtin/payloads-all-the-things/references/Brute Force Rate Limit/README.md" with { type: "file" }
-import skill_195 from "./skills/builtin/payloads-all-the-things/references/Business Logic Errors/README.md" with { type: "file" }
-import skill_196 from "./skills/builtin/payloads-all-the-things/references/CORS Misconfiguration/README.md" with { type: "file" }
-import skill_197 from "./skills/builtin/payloads-all-the-things/references/CRLF Injection/Files/crlfinjection.txt" with { type: "file" }
-import skill_198 from "./skills/builtin/payloads-all-the-things/references/CRLF Injection/README.md" with { type: "file" }
-import skill_199 from "./skills/builtin/payloads-all-the-things/references/CSS Injection/README.md" with { type: "file" }
-import skill_200 from "./skills/builtin/payloads-all-the-things/references/CSV Injection/README.md" with { type: "file" }
-import skill_201 from "./skills/builtin/payloads-all-the-things/references/CVE Exploits/Log4Shell.md" with { type: "file" }
-import skill_202 from "./skills/builtin/payloads-all-the-things/references/CVE Exploits/README.md" with { type: "file" }
-import skill_203 from "./skills/builtin/payloads-all-the-things/references/Clickjacking/README.md" with { type: "file" }
-import skill_204 from "./skills/builtin/payloads-all-the-things/references/Client Side Path Traversal/README.md" with { type: "file" }
-import skill_205 from "./skills/builtin/payloads-all-the-things/references/Command Injection/Intruder/command-execution-unix.txt" with { type: "file" }
-import skill_206 from "./skills/builtin/payloads-all-the-things/references/Command Injection/Intruder/command_exec.txt" with { type: "file" }
-import skill_207 from "./skills/builtin/payloads-all-the-things/references/Command Injection/README.md" with { type: "file" }
-import skill_208 from "./skills/builtin/payloads-all-the-things/references/Cross-Site Request Forgery/README.md" with { type: "file" }
-import skill_209 from "./skills/builtin/payloads-all-the-things/references/DNS Rebinding/README.md" with { type: "file" }
-import skill_210 from "./skills/builtin/payloads-all-the-things/references/DOM Clobbering/README.md" with { type: "file" }
-import skill_211 from "./skills/builtin/payloads-all-the-things/references/Denial of Service/README.md" with { type: "file" }
-import skill_212 from "./skills/builtin/payloads-all-the-things/references/Dependency Confusion/README.md" with { type: "file" }
-import skill_213 from "./skills/builtin/payloads-all-the-things/references/Directory Traversal/Intruder/deep_traversal.txt" with { type: "file" }
-import skill_214 from "./skills/builtin/payloads-all-the-things/references/Directory Traversal/Intruder/directory_traversal.txt" with { type: "file" }
-import skill_215 from "./skills/builtin/payloads-all-the-things/references/Directory Traversal/Intruder/dotdotpwn.txt" with { type: "file" }
-import skill_216 from "./skills/builtin/payloads-all-the-things/references/Directory Traversal/Intruder/traversals-8-deep-exotic-encoding.txt" with { type: "file" }
-import skill_217 from "./skills/builtin/payloads-all-the-things/references/Directory Traversal/README.md" with { type: "file" }
-import skill_218 from "./skills/builtin/payloads-all-the-things/references/Encoding Transformations/README.md" with { type: "file" }
-import skill_219 from "./skills/builtin/payloads-all-the-things/references/External Variable Modification/README.md" with { type: "file" }
-import skill_220 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/BSD-files.txt" with { type: "file" }
-import skill_221 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/JHADDIX_LFI.txt" with { type: "file" }
-import skill_222 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/LFI-FD-check.txt" with { type: "file" }
-import skill_223 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/LFI-WindowsFileCheck.txt" with { type: "file" }
-import skill_224 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/Linux-files.txt" with { type: "file" }
-import skill_225 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/List_Of_File_To_Include.txt" with { type: "file" }
-import skill_226 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/List_Of_File_To_Include_NullByteAdded.txt" with { type: "file" }
-import skill_227 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/Mac-files.txt" with { type: "file" }
-import skill_228 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/Traversal.txt" with { type: "file" }
-import skill_229 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/Web-files.txt" with { type: "file" }
-import skill_230 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/Windows-files.txt" with { type: "file" }
-import skill_231 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/dot-slash-PathTraversal_and_LFI_pairing.txt" with { type: "file" }
-import skill_232 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/php-filter-iconv.txt" with { type: "file" }
-import skill_233 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/simple-check.txt" with { type: "file" }
-import skill_234 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/LFI-to-RCE.md" with { type: "file" }
-import skill_235 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/README.md" with { type: "file" }
-import skill_236 from "./skills/builtin/payloads-all-the-things/references/File Inclusion/Wrappers.md" with { type: "file" }
-import skill_237 from "./skills/builtin/payloads-all-the-things/references/Google Web Toolkit/README.md" with { type: "file" }
-import skill_238 from "./skills/builtin/payloads-all-the-things/references/GraphQL Injection/README.md" with { type: "file" }
-import skill_239 from "./skills/builtin/payloads-all-the-things/references/HTTP Parameter Pollution/README.md" with { type: "file" }
-import skill_240 from "./skills/builtin/payloads-all-the-things/references/Hidden Parameters/README.md" with { type: "file" }
-import skill_241 from "./skills/builtin/payloads-all-the-things/references/Insecure Deserialization/DotNET.md" with { type: "file" }
-import skill_242 from "./skills/builtin/payloads-all-the-things/references/Insecure Deserialization/Files/ruby-serialize.yaml" with { type: "file" }
-import skill_243 from "./skills/builtin/payloads-all-the-things/references/Insecure Deserialization/Java.md" with { type: "file" }
-import skill_244 from "./skills/builtin/payloads-all-the-things/references/Insecure Deserialization/Node.md" with { type: "file" }
-import skill_245 from "./skills/builtin/payloads-all-the-things/references/Insecure Deserialization/PHP.md" with { type: "file" }
-import skill_246 from "./skills/builtin/payloads-all-the-things/references/Insecure Deserialization/Python.md" with { type: "file" }
-import skill_247 from "./skills/builtin/payloads-all-the-things/references/Insecure Deserialization/README.md" with { type: "file" }
-import skill_248 from "./skills/builtin/payloads-all-the-things/references/Insecure Deserialization/Ruby.md" with { type: "file" }
-import skill_249 from "./skills/builtin/payloads-all-the-things/references/Insecure Direct Object References/README.md" with { type: "file" }
-import skill_250 from "./skills/builtin/payloads-all-the-things/references/Insecure Management Interface/Intruder/springboot_actuator.txt" with { type: "file" }
-import skill_251 from "./skills/builtin/payloads-all-the-things/references/Insecure Management Interface/README.md" with { type: "file" }
-import skill_252 from "./skills/builtin/payloads-all-the-things/references/Insecure Randomness/README.md" with { type: "file" }
-import skill_253 from "./skills/builtin/payloads-all-the-things/references/JSON Web Token/README.md" with { type: "file" }
-import skill_254 from "./skills/builtin/payloads-all-the-things/references/Java RMI/README.md" with { type: "file" }
-import skill_255 from "./skills/builtin/payloads-all-the-things/references/LDAP Injection/Intruder/LDAP_FUZZ.txt" with { type: "file" }
-import skill_256 from "./skills/builtin/payloads-all-the-things/references/LDAP Injection/Intruder/LDAP_FUZZ_SMALL.txt" with { type: "file" }
-import skill_257 from "./skills/builtin/payloads-all-the-things/references/LDAP Injection/Intruder/LDAP_attributes.txt" with { type: "file" }
-import skill_258 from "./skills/builtin/payloads-all-the-things/references/LDAP Injection/README.md" with { type: "file" }
-import skill_259 from "./skills/builtin/payloads-all-the-things/references/LaTeX Injection/README.md" with { type: "file" }
-import skill_260 from "./skills/builtin/payloads-all-the-things/references/Mass Assignment/README.md" with { type: "file" }
-import skill_261 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Active Directory Attack.md" with { type: "file" }
-import skill_262 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Bind Shell Cheatsheet.md" with { type: "file" }
-import skill_263 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Cloud - AWS Pentest.md" with { type: "file" }
-import skill_264 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Cloud - Azure Pentest.md" with { type: "file" }
-import skill_265 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Cobalt Strike - Cheatsheet.md" with { type: "file" }
-import skill_266 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Container - Docker Pentest.md" with { type: "file" }
-import skill_267 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Container - Kubernetes Pentest.md" with { type: "file" }
-import skill_268 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Escape Breakout.md" with { type: "file" }
-import skill_269 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/HTML Smuggling.md" with { type: "file" }
-import skill_270 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Hash Cracking.md" with { type: "file" }
-import skill_271 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Initial Access.md" with { type: "file" }
-import skill_272 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Linux - Evasion.md" with { type: "file" }
-import skill_273 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Linux - Persistence.md" with { type: "file" }
-import skill_274 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Linux - Privilege Escalation.md" with { type: "file" }
-import skill_275 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/MSSQL Server - Cheatsheet.md" with { type: "file" }
-import skill_276 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Metasploit - Cheatsheet.md" with { type: "file" }
-import skill_277 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Methodology and enumeration.md" with { type: "file" }
-import skill_278 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Network Discovery.md" with { type: "file" }
-import skill_279 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Network Pivoting Techniques.md" with { type: "file" }
-import skill_280 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Office - Attacks.md" with { type: "file" }
-import skill_281 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Powershell - Cheatsheet.md" with { type: "file" }
-import skill_282 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Reverse Shell Cheatsheet.md" with { type: "file" }
-import skill_283 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Source Code Management.md" with { type: "file" }
-import skill_284 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Vulnerability Reports.md" with { type: "file" }
-import skill_285 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Web Attack Surface.md" with { type: "file" }
-import skill_286 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - AMSI Bypass.md" with { type: "file" }
-import skill_287 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - DPAPI.md" with { type: "file" }
-import skill_288 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - Defenses.md" with { type: "file" }
-import skill_289 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - Download and Execute.md" with { type: "file" }
-import skill_290 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - Mimikatz.md" with { type: "file" }
-import skill_291 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - Persistence.md" with { type: "file" }
-import skill_292 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - Privilege Escalation.md" with { type: "file" }
-import skill_293 from "./skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - Using credentials.md" with { type: "file" }
-import skill_294 from "./skills/builtin/payloads-all-the-things/references/NoSQL Injection/Intruder/MongoDB.txt" with { type: "file" }
-import skill_295 from "./skills/builtin/payloads-all-the-things/references/NoSQL Injection/Intruder/NoSQL.txt" with { type: "file" }
-import skill_296 from "./skills/builtin/payloads-all-the-things/references/NoSQL Injection/README.md" with { type: "file" }
-import skill_297 from "./skills/builtin/payloads-all-the-things/references/OAuth Misconfiguration/README.md" with { type: "file" }
-import skill_298 from "./skills/builtin/payloads-all-the-things/references/ORM Leak/README.md" with { type: "file" }
-import skill_299 from "./skills/builtin/payloads-all-the-things/references/Open Redirect/Intruder/Open-Redirect-payloads.txt" with { type: "file" }
-import skill_300 from "./skills/builtin/payloads-all-the-things/references/Open Redirect/Intruder/open_redirect_wordlist.txt" with { type: "file" }
-import skill_301 from "./skills/builtin/payloads-all-the-things/references/Open Redirect/Intruder/openredirects.txt" with { type: "file" }
-import skill_302 from "./skills/builtin/payloads-all-the-things/references/Open Redirect/README.md" with { type: "file" }
-import skill_303 from "./skills/builtin/payloads-all-the-things/references/Prototype Pollution/README.md" with { type: "file" }
-import skill_304 from "./skills/builtin/payloads-all-the-things/references/Race Condition/README.md" with { type: "file" }
-import skill_305 from "./skills/builtin/payloads-all-the-things/references/Regular Expression/README.md" with { type: "file" }
-import skill_306 from "./skills/builtin/payloads-all-the-things/references/Request Smuggling/README.md" with { type: "file" }
-import skill_307 from "./skills/builtin/payloads-all-the-things/references/Reverse Proxy Misconfigurations/README.md" with { type: "file" }
-import skill_308 from "./skills/builtin/payloads-all-the-things/references/SAML Injection/README.md" with { type: "file" }
-import skill_309 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/BigQuery Injection.md" with { type: "file" }
-import skill_310 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Cassandra Injection.md" with { type: "file" }
-import skill_311 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/DB2 Injection.md" with { type: "file" }
-import skill_312 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/Auth_Bypass.txt" with { type: "file" }
-import skill_313 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/Auth_Bypass2.txt" with { type: "file" }
-import skill_314 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MSSQL-WHERE_Time.txt" with { type: "file" }
-import skill_315 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MSSQL.txt" with { type: "file" }
-import skill_316 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MSSQL_Enumeration.txt" with { type: "file" }
-import skill_317 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MYSQL.txt" with { type: "file" }
-import skill_318 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MySQL-WHERE_Time.txt" with { type: "file" }
-import skill_319 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MySQL_ReadLocalFiles.txt" with { type: "file" }
-import skill_320 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_Oracle.txt" with { type: "file" }
-import skill_321 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_Postgres_Enumeration.txt" with { type: "file" }
-import skill_322 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/Generic_ErrorBased.txt" with { type: "file" }
-import skill_323 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/Generic_Fuzz.txt" with { type: "file" }
-import skill_324 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/Generic_TimeBased.txt" with { type: "file" }
-import skill_325 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/Generic_UnionSelect.txt" with { type: "file" }
-import skill_326 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/SQLi_Polyglots.txt" with { type: "file" }
-import skill_327 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/MSSQL Injection.md" with { type: "file" }
-import skill_328 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/MySQL Injection.md" with { type: "file" }
-import skill_329 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/OracleSQL Injection.md" with { type: "file" }
-import skill_330 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/PostgreSQL Injection.md" with { type: "file" }
-import skill_331 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/README.md" with { type: "file" }
-import skill_332 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/SQLite Injection.md" with { type: "file" }
-import skill_333 from "./skills/builtin/payloads-all-the-things/references/SQL Injection/SQLmap.md" with { type: "file" }
-import skill_334 from "./skills/builtin/payloads-all-the-things/references/Server Side Include Injection/Files/ssi_esi.txt" with { type: "file" }
-import skill_335 from "./skills/builtin/payloads-all-the-things/references/Server Side Include Injection/README.md" with { type: "file" }
-import skill_336 from "./skills/builtin/payloads-all-the-things/references/Server Side Request Forgery/README.md" with { type: "file" }
-import skill_337 from "./skills/builtin/payloads-all-the-things/references/Server Side Request Forgery/SSRF-Advanced-Exploitation.md" with { type: "file" }
-import skill_338 from "./skills/builtin/payloads-all-the-things/references/Server Side Request Forgery/SSRF-Cloud-Instances.md" with { type: "file" }
-import skill_339 from "./skills/builtin/payloads-all-the-things/references/Server Side Template Injection/ASP.md" with { type: "file" }
-import skill_340 from "./skills/builtin/payloads-all-the-things/references/Server Side Template Injection/Elixir.md" with { type: "file" }
-import skill_341 from "./skills/builtin/payloads-all-the-things/references/Server Side Template Injection/Java.md" with { type: "file" }
-import skill_342 from "./skills/builtin/payloads-all-the-things/references/Server Side Template Injection/JavaScript.md" with { type: "file" }
-import skill_343 from "./skills/builtin/payloads-all-the-things/references/Server Side Template Injection/PHP.md" with { type: "file" }
-import skill_344 from "./skills/builtin/payloads-all-the-things/references/Server Side Template Injection/Python.md" with { type: "file" }
-import skill_345 from "./skills/builtin/payloads-all-the-things/references/Server Side Template Injection/README.md" with { type: "file" }
-import skill_346 from "./skills/builtin/payloads-all-the-things/references/Server Side Template Injection/Ruby.md" with { type: "file" }
-import skill_347 from "./skills/builtin/payloads-all-the-things/references/Tabnabbing/README.md" with { type: "file" }
-import skill_348 from "./skills/builtin/payloads-all-the-things/references/Type Juggling/README.md" with { type: "file" }
-import skill_349 from "./skills/builtin/payloads-all-the-things/references/Upload Insecure Files/CVE ZIP Symbolic Link/generate.sh" with { type: "file" }
-import skill_350 from "./skills/builtin/payloads-all-the-things/references/Upload Insecure Files/Configuration Apache .htaccess/README.md" with { type: "file" }
-import skill_351 from "./skills/builtin/payloads-all-the-things/references/Upload Insecure Files/EICAR/eicar.txt" with { type: "file" }
-import skill_352 from "./skills/builtin/payloads-all-the-things/references/Upload Insecure Files/README.md" with { type: "file" }
-import skill_353 from "./skills/builtin/payloads-all-the-things/references/Virtual Hosts/README.md" with { type: "file" }
-import skill_354 from "./skills/builtin/payloads-all-the-things/references/Web Cache Deception/Intruders/param_miner_lowercase_headers.txt" with { type: "file" }
-import skill_355 from "./skills/builtin/payloads-all-the-things/references/Web Cache Deception/README.md" with { type: "file" }
-import skill_356 from "./skills/builtin/payloads-all-the-things/references/Web Sockets/README.md" with { type: "file" }
-import skill_357 from "./skills/builtin/payloads-all-the-things/references/XPATH Injection/README.md" with { type: "file" }
-import skill_358 from "./skills/builtin/payloads-all-the-things/references/XS-Leak/README.md" with { type: "file" }
-import skill_359 from "./skills/builtin/payloads-all-the-things/references/XSLT Injection/README.md" with { type: "file" }
-import skill_360 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/1 - XSS Filter Bypass.md" with { type: "file" }
-import skill_361 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/2 - XSS Polyglot.md" with { type: "file" }
-import skill_362 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/3 - XSS Common WAF Bypass.md" with { type: "file" }
-import skill_363 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/4 - CSP Bypass.md" with { type: "file" }
-import skill_364 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/5 - XSS in Angular.md" with { type: "file" }
-import skill_365 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/0xcela_event_handlers.txt" with { type: "file" }
-import skill_366 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/BRUTELOGIC-XSS-JS.txt" with { type: "file" }
-import skill_367 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/BRUTELOGIC-XSS-STRINGS.txt" with { type: "file" }
-import skill_368 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/IntrudersXSS.txt" with { type: "file" }
-import skill_369 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/JHADDIX_XSS.txt" with { type: "file" }
-import skill_370 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/MarioXSSVectors.txt" with { type: "file" }
-import skill_371 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/RSNAKE_XSS.txt" with { type: "file" }
-import skill_372 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/XSSDetection.txt" with { type: "file" }
-import skill_373 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/XSS_Polyglots.txt" with { type: "file" }
-import skill_374 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/jsonp_endpoint.txt" with { type: "file" }
-import skill_375 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/port_swigger_xss_cheatsheet_event_handlers.txt" with { type: "file" }
-import skill_376 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/xss_alert.txt" with { type: "file" }
-import skill_377 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/xss_alert_identifiable.txt" with { type: "file" }
-import skill_378 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/xss_payloads_quick.txt" with { type: "file" }
-import skill_379 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/xss_swf_fuzz.txt" with { type: "file" }
-import skill_380 from "./skills/builtin/payloads-all-the-things/references/XSS Injection/README.md" with { type: "file" }
-import skill_381 from "./skills/builtin/payloads-all-the-things/references/XXE Injection/Intruders/XXE_Fuzzing.txt" with { type: "file" }
-import skill_382 from "./skills/builtin/payloads-all-the-things/references/XXE Injection/Intruders/xml-attacks.txt" with { type: "file" }
-import skill_383 from "./skills/builtin/payloads-all-the-things/references/XXE Injection/README.md" with { type: "file" }
-import skill_384 from "./skills/builtin/payloads-all-the-things/references/Zip Slip/README.md" with { type: "file" }
-import skill_385 from "./skills/builtin/pentest-fuzz-skill/README.md" with { type: "file" }
-import skill_386 from "./skills/builtin/pentest-fuzz-skill/SKILL.md" with { type: "file" }
-import skill_387 from "./skills/builtin/pentest-fuzz-skill/deserialization/README.md" with { type: "file" }
-import skill_388 from "./skills/builtin/pentest-fuzz-skill/deserialization/fuzz.txt" with { type: "file" }
-import skill_389 from "./skills/builtin/pentest-fuzz-skill/deserialization/fuzzing.md" with { type: "file" }
-import skill_390 from "./skills/builtin/pentest-fuzz-skill/deserialization/overview.md" with { type: "file" }
-import skill_391 from "./skills/builtin/pentest-fuzz-skill/evals/evals.json" with { type: "file" }
-import skill_392 from "./skills/builtin/pentest-fuzz-skill/idor/README.md" with { type: "file" }
-import skill_393 from "./skills/builtin/pentest-fuzz-skill/idor/fuzz.txt" with { type: "file" }
-import skill_394 from "./skills/builtin/pentest-fuzz-skill/idor/fuzzing.md" with { type: "file" }
-import skill_395 from "./skills/builtin/pentest-fuzz-skill/idor/overview.md" with { type: "file" }
-import skill_396 from "./skills/builtin/pentest-fuzz-skill/jwt/README.md" with { type: "file" }
-import skill_397 from "./skills/builtin/pentest-fuzz-skill/jwt/fuzz.txt" with { type: "file" }
-import skill_398 from "./skills/builtin/pentest-fuzz-skill/jwt/fuzzing.md" with { type: "file" }
-import skill_399 from "./skills/builtin/pentest-fuzz-skill/jwt/overview.md" with { type: "file" }
-import skill_400 from "./skills/builtin/pentest-fuzz-skill/lfi-rfi/README.md" with { type: "file" }
-import skill_401 from "./skills/builtin/pentest-fuzz-skill/lfi-rfi/fuzz.txt" with { type: "file" }
-import skill_402 from "./skills/builtin/pentest-fuzz-skill/lfi-rfi/fuzzing.md" with { type: "file" }
-import skill_403 from "./skills/builtin/pentest-fuzz-skill/lfi-rfi/overview.md" with { type: "file" }
-import skill_404 from "./skills/builtin/pentest-fuzz-skill/rce/README.md" with { type: "file" }
-import skill_405 from "./skills/builtin/pentest-fuzz-skill/rce/fuzz.txt" with { type: "file" }
-import skill_406 from "./skills/builtin/pentest-fuzz-skill/rce/fuzzing.md" with { type: "file" }
-import skill_407 from "./skills/builtin/pentest-fuzz-skill/rce/overview.md" with { type: "file" }
-import skill_408 from "./skills/builtin/pentest-fuzz-skill/sqli/README.md" with { type: "file" }
-import skill_409 from "./skills/builtin/pentest-fuzz-skill/sqli/fuzz.txt" with { type: "file" }
-import skill_410 from "./skills/builtin/pentest-fuzz-skill/sqli/fuzzing.md" with { type: "file" }
-import skill_411 from "./skills/builtin/pentest-fuzz-skill/sqli/overview.md" with { type: "file" }
-import skill_412 from "./skills/builtin/pentest-fuzz-skill/ssrf/README.md" with { type: "file" }
-import skill_413 from "./skills/builtin/pentest-fuzz-skill/ssrf/fuzz.txt" with { type: "file" }
-import skill_414 from "./skills/builtin/pentest-fuzz-skill/ssrf/fuzzing.md" with { type: "file" }
-import skill_415 from "./skills/builtin/pentest-fuzz-skill/ssrf/overview.md" with { type: "file" }
-import skill_416 from "./skills/builtin/pentest-fuzz-skill/ssti/README.md" with { type: "file" }
-import skill_417 from "./skills/builtin/pentest-fuzz-skill/ssti/fuzz.txt" with { type: "file" }
-import skill_418 from "./skills/builtin/pentest-fuzz-skill/ssti/fuzzing.md" with { type: "file" }
-import skill_419 from "./skills/builtin/pentest-fuzz-skill/ssti/overview.md" with { type: "file" }
-import skill_420 from "./skills/builtin/pentest-fuzz-skill/xss/README.md" with { type: "file" }
-import skill_421 from "./skills/builtin/pentest-fuzz-skill/xss/fuzz.txt" with { type: "file" }
-import skill_422 from "./skills/builtin/pentest-fuzz-skill/xss/fuzzing.md" with { type: "file" }
-import skill_423 from "./skills/builtin/pentest-fuzz-skill/xss/overview.md" with { type: "file" }
-import skill_424 from "./skills/builtin/pentest-fuzz-skill/xxe/README.md" with { type: "file" }
-import skill_425 from "./skills/builtin/pentest-fuzz-skill/xxe/fuzz.txt" with { type: "file" }
-import skill_426 from "./skills/builtin/pentest-fuzz-skill/xxe/fuzzing.md" with { type: "file" }
-import skill_427 from "./skills/builtin/pentest-fuzz-skill/xxe/overview.md" with { type: "file" }
-import skill_428 from "./skills/builtin/pentest-playbook/SKILL.md" with { type: "file" }
-import skill_429 from "./skills/builtin/pentest-playbook/references/captcha-bypass.md" with { type: "file" }
-import skill_430 from "./skills/builtin/pentest-playbook/references/java-deserialization.md" with { type: "file" }
-import skill_431 from "./skills/builtin/pentest-playbook/references/method-catalog.md" with { type: "file" }
-import skill_432 from "./skills/builtin/pentest-playbook/references/proxy-pool.md" with { type: "file" }
-import skill_433 from "./skills/builtin/pentest-playbook/references/waf-bypass.md" with { type: "file" }
-import skill_434 from "./skills/builtin/php-payload-builder/SKILL.md" with { type: "file" }
-import skill_435 from "./skills/builtin/recon/SKILL.md" with { type: "file" }
-import skill_436 from "./skills/builtin/recon/references/vuln-class-matrix.md" with { type: "file" }
-import skill_437 from "./skills/builtin/redis-webroot-rce/SKILL.md" with { type: "file" }
-import skill_438 from "./skills/builtin/remote-cmd-execution/SKILL.md" with { type: "file" }
-import skill_439 from "./skills/builtin/ssrf-server-side-request-forgery/SCENARIOS.md" with { type: "file" }
-import skill_440 from "./skills/builtin/ssrf-server-side-request-forgery/SKILL.md" with { type: "file" }
-import skill_441 from "./skills/builtin/ssrf-server-side-request-forgery/references/cloud-metadata.md" with { type: "file" }
-import skill_442 from "./skills/builtin/ssrf-server-side-request-forgery/references/confirmation-methodology.md" with { type: "file" }
-import skill_443 from "./skills/builtin/ssrf-server-side-request-forgery/references/internal-service-exploitation.md" with { type: "file" }
-import skill_444 from "./skills/builtin/ssrf-server-side-request-forgery/references/ip-bypass.md" with { type: "file" }
-import skill_445 from "./skills/builtin/ssrf-server-side-request-forgery/references/url-scheme-attacks.md" with { type: "file" }
-import skill_446 from "./skills/builtin/targeted-pentest/SKILL.md" with { type: "file" }
-import skill_447 from "./skills/builtin/targeted-pentest/references/auth-and-access.md" with { type: "file" }
-import skill_448 from "./skills/builtin/targeted-pentest/references/auth-infra.md" with { type: "file" }
-import skill_449 from "./skills/builtin/targeted-pentest/references/auth-jwt.md" with { type: "file" }
-import skill_450 from "./skills/builtin/targeted-pentest/references/client-side-advanced.md" with { type: "file" }
-import skill_451 from "./skills/builtin/targeted-pentest/references/client-side.md" with { type: "file" }
-import skill_452 from "./skills/builtin/targeted-pentest/references/cves.md" with { type: "file" }
-import skill_453 from "./skills/builtin/targeted-pentest/references/field-notes.md" with { type: "file" }
-import skill_454 from "./skills/builtin/targeted-pentest/references/node-and-prototype.md" with { type: "file" }
-import skill_455 from "./skills/builtin/targeted-pentest/references/server-side-advanced-2.md" with { type: "file" }
-import skill_456 from "./skills/builtin/targeted-pentest/references/server-side-advanced.md" with { type: "file" }
-import skill_457 from "./skills/builtin/targeted-pentest/references/server-side-deser.md" with { type: "file" }
-import skill_458 from "./skills/builtin/targeted-pentest/references/server-side-exec-2.md" with { type: "file" }
-import skill_459 from "./skills/builtin/targeted-pentest/references/server-side-exec.md" with { type: "file" }
-import skill_460 from "./skills/builtin/targeted-pentest/references/server-side.md" with { type: "file" }
-import skill_461 from "./skills/builtin/targeted-pentest/references/sql-injection.md" with { type: "file" }
-import skill_462 from "./skills/builtin/tch-headless-skill/SKILL.md" with { type: "file" }
-import skill_463 from "./skills/builtin/tch-headless-skill/evals/evals.json" with { type: "file" }
-import skill_464 from "./skills/builtin/vuln-mining-workflow/SKILL.md" with { type: "file" }
+import skill_0 from "./../../assets/skills/builtin/ad-pentest/SKILL.md" with { type: "file" }
+import skill_1 from "./../../assets/skills/builtin/ad-pentest/references/01-recon-enum.md" with { type: "file" }
+import skill_2 from "./../../assets/skills/builtin/ad-pentest/references/02-credential-attacks.md" with { type: "file" }
+import skill_3 from "./../../assets/skills/builtin/ad-pentest/references/03-relay-poison.md" with { type: "file" }
+import skill_4 from "./../../assets/skills/builtin/ad-pentest/references/04-adcs.md" with { type: "file" }
+import skill_5 from "./../../assets/skills/builtin/ad-pentest/references/05-mssql.md" with { type: "file" }
+import skill_6 from "./../../assets/skills/builtin/ad-pentest/references/06-privesc.md" with { type: "file" }
+import skill_7 from "./../../assets/skills/builtin/ad-pentest/references/07-lateral-movement.md" with { type: "file" }
+import skill_8 from "./../../assets/skills/builtin/ad-pentest/references/08-acl-abuse.md" with { type: "file" }
+import skill_9 from "./../../assets/skills/builtin/ad-pentest/references/09-delegation.md" with { type: "file" }
+import skill_10 from "./../../assets/skills/builtin/ad-pentest/references/10-domain-trust.md" with { type: "file" }
+import skill_11 from "./../../assets/skills/builtin/ad-pentest/references/11-coerce-social.md" with { type: "file" }
+import skill_12 from "./../../assets/skills/builtin/agent-browser/SKILL.md" with { type: "file" }
+import skill_13 from "./../../assets/skills/builtin/agent-browser/references/authentication.md" with { type: "file" }
+import skill_14 from "./../../assets/skills/builtin/agent-browser/references/commands.md" with { type: "file" }
+import skill_15 from "./../../assets/skills/builtin/agent-browser/references/profiling.md" with { type: "file" }
+import skill_16 from "./../../assets/skills/builtin/agent-browser/references/proxy-support.md" with { type: "file" }
+import skill_17 from "./../../assets/skills/builtin/agent-browser/references/session-management.md" with { type: "file" }
+import skill_18 from "./../../assets/skills/builtin/agent-browser/references/snapshot-refs.md" with { type: "file" }
+import skill_19 from "./../../assets/skills/builtin/agent-browser/references/video-recording.md" with { type: "file" }
+import skill_20 from "./../../assets/skills/builtin/agent-browser/templates/authenticated-session.sh" with { type: "file" }
+import skill_21 from "./../../assets/skills/builtin/agent-browser/templates/capture-workflow.sh" with { type: "file" }
+import skill_22 from "./../../assets/skills/builtin/agent-browser/templates/form-automation.sh" with { type: "file" }
+import skill_23 from "./../../assets/skills/builtin/code-audit-workflow/SKILL.md" with { type: "file" }
+import skill_24 from "./../../assets/skills/builtin/cors-cross-origin-misconfiguration/SKILL.md" with { type: "file" }
+import skill_25 from "./../../assets/skills/builtin/cors-cross-origin-misconfiguration/references/bypass-cases.md" with { type: "file" }
+import skill_26 from "./../../assets/skills/builtin/deserialization-exploit/SKILL.md" with { type: "file" }
+import skill_27 from "./../../assets/skills/builtin/evasion-workflow/SKILL.md" with { type: "file" }
+import skill_28 from "./../../assets/skills/builtin/ffuf-skill/SKILL.md" with { type: "file" }
+import skill_29 from "./../../assets/skills/builtin/ffuf-skill/references/ffuf-web-params.md" with { type: "file" }
+import skill_30 from "./../../assets/skills/builtin/file-upload-to-rce/SKILL.md" with { type: "file" }
+import skill_31 from "./../../assets/skills/builtin/file-upload-to-rce/references/bypass-techniques.md" with { type: "file" }
+import skill_32 from "./../../assets/skills/builtin/file-upload-to-rce/references/war-deploy.md" with { type: "file" }
+import skill_33 from "./../../assets/skills/builtin/fuzz-dicts-navigator/README.md" with { type: "file" }
+import skill_34 from "./../../assets/skills/builtin/fuzz-dicts-navigator/SKILL.md" with { type: "file" }
+import skill_35 from "./../../assets/skills/builtin/fuzz-dicts-navigator/XXEDicts/README.MD" with { type: "file" }
+import skill_36 from "./../../assets/skills/builtin/fuzz-dicts-navigator/apiDict/api.txt" with { type: "file" }
+import skill_37 from "./../../assets/skills/builtin/fuzz-dicts-navigator/ctfDict/ctf-wscan/README.md" with { type: "file" }
+import skill_38 from "./../../assets/skills/builtin/fuzz-dicts-navigator/ctfDict/ctf-wscan/dict/default.txt" with { type: "file" }
+import skill_39 from "./../../assets/skills/builtin/fuzz-dicts-navigator/ctfDict/ctf-wscan/dict/ext.txt" with { type: "file" }
+import skill_40 from "./../../assets/skills/builtin/fuzz-dicts-navigator/ctfDict/ctf.txt" with { type: "file" }
+import skill_41 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/Filenames_or_Directories_All.txt" with { type: "file" }
+import skill_42 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/admin变种.txt" with { type: "file" }
+import skill_43 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/asp/top30000.txt" with { type: "file" }
+import skill_44 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/dicc.txt" with { type: "file" }
+import skill_45 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/en_dirctories_all.txt" with { type: "file" }
+import skill_46 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/fileName10000.txt" with { type: "file" }
+import skill_47 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/jsp/top100.txt" with { type: "file" }
+import skill_48 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/php/phpFileName.txt" with { type: "file" }
+import skill_49 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/php/top3000.txt" with { type: "file" }
+import skill_50 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/top7000.txt" with { type: "file" }
+import skill_51 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vulns.txt" with { type: "file" }
+import skill_52 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/LDAP.txt" with { type: "file" }
+import skill_53 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/Traversal.txt" with { type: "file" }
+import skill_54 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/XML.txt" with { type: "file" }
+import skill_55 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/XXEExploit.txt" with { type: "file" }
+import skill_56 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/all.txt" with { type: "file" }
+import skill_57 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/apache.txt" with { type: "file" }
+import skill_58 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/cgis.txt" with { type: "file" }
+import skill_59 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/coldfusion.txt" with { type: "file" }
+import skill_60 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/domino.txt" with { type: "file" }
+import skill_61 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/fatwire.txt" with { type: "file" }
+import skill_62 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/fatwire_pagenames.txt" with { type: "file" }
+import skill_63 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/frontpage.txt" with { type: "file" }
+import skill_64 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/iis.txt" with { type: "file" }
+import skill_65 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/iplanet.txt" with { type: "file" }
+import skill_66 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/jrun.txt" with { type: "file" }
+import skill_67 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/netware.txt" with { type: "file" }
+import skill_68 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/oracle9i.txt" with { type: "file" }
+import skill_69 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/sharepoint.txt" with { type: "file" }
+import skill_70 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/sunas.txt" with { type: "file" }
+import skill_71 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/tests.txt" with { type: "file" }
+import skill_72 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/tomcat.txt" with { type: "file" }
+import skill_73 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/vignette.txt" with { type: "file" }
+import skill_74 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/weblogic.txt" with { type: "file" }
+import skill_75 from "./../../assets/skills/builtin/fuzz-dicts-navigator/directoryDicts/vuls/websphere.txt" with { type: "file" }
+import skill_76 from "./../../assets/skills/builtin/fuzz-dicts-navigator/easyXssPayload/README.md" with { type: "file" }
+import skill_77 from "./../../assets/skills/builtin/fuzz-dicts-navigator/easyXssPayload/burpXssPayload.txt" with { type: "file" }
+import skill_78 from "./../../assets/skills/builtin/fuzz-dicts-navigator/easyXssPayload/easyXssPayload.txt" with { type: "file" }
+import skill_79 from "./../../assets/skills/builtin/fuzz-dicts-navigator/easyXssPayload/markdown-xss-payload.txt" with { type: "file" }
+import skill_80 from "./../../assets/skills/builtin/fuzz-dicts-navigator/evals/evals.json" with { type: "file" }
+import skill_81 from "./../../assets/skills/builtin/fuzz-dicts-navigator/images/README.MD" with { type: "file" }
+import skill_82 from "./../../assets/skills/builtin/fuzz-dicts-navigator/js/jsFileDict.txt" with { type: "file" }
+import skill_83 from "./../../assets/skills/builtin/fuzz-dicts-navigator/lotDict/acount.txt" with { type: "file" }
+import skill_84 from "./../../assets/skills/builtin/fuzz-dicts-navigator/lotDict/password.txt" with { type: "file" }
+import skill_85 from "./../../assets/skills/builtin/fuzz-dicts-navigator/paramDict/AllParam.txt" with { type: "file" }
+import skill_86 from "./../../assets/skills/builtin/fuzz-dicts-navigator/paramDict/Arjun/CHANGELOG.md" with { type: "file" }
+import skill_87 from "./../../assets/skills/builtin/fuzz-dicts-navigator/paramDict/Arjun/README.md" with { type: "file" }
+import skill_88 from "./../../assets/skills/builtin/fuzz-dicts-navigator/paramDict/Arjun/db/params.txt" with { type: "file" }
+import skill_89 from "./../../assets/skills/builtin/fuzz-dicts-navigator/paramDict/burp.txt" with { type: "file" }
+import skill_90 from "./../../assets/skills/builtin/fuzz-dicts-navigator/paramDict/dir.txt" with { type: "file" }
+import skill_91 from "./../../assets/skills/builtin/fuzz-dicts-navigator/paramDict/js.txt" with { type: "file" }
+import skill_92 from "./../../assets/skills/builtin/fuzz-dicts-navigator/paramDict/parameter.txt" with { type: "file" }
+import skill_93 from "./../../assets/skills/builtin/fuzz-dicts-navigator/paramDict/php.txt" with { type: "file" }
+import skill_94 from "./../../assets/skills/builtin/fuzz-dicts-navigator/paramDict/vars.txt" with { type: "file" }
+import skill_95 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/Middleware/axis.txt" with { type: "file" }
+import skill_96 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/Middleware/tomcat-pass.txt" with { type: "file" }
+import skill_97 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/Middleware/tomcat-user.txt" with { type: "file" }
+import skill_98 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/Middleware/weblogic.txt" with { type: "file" }
+import skill_99 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/Middleware/zabbix.txt" with { type: "file" }
+import skill_100 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/README.MD" with { type: "file" }
+import skill_101 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/README.md" with { type: "file" }
+import skill_102 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/四个条件至少满足三个的6位数密码107965条.txt" with { type: "file" }
+import skill_103 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/四个条件至少满足三个的8位数密码91286条.txt" with { type: "file" }
+import skill_104 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/数字和字母同时存在的6位数密码76905条.txt" with { type: "file" }
+import skill_105 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/数字和字母同时存在的8位数密码60850条.txt" with { type: "file" }
+import skill_106 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/符合四个条件的6位数密码1633条.txt" with { type: "file" }
+import skill_107 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/符合四个条件的8位数密码1420条.txt" with { type: "file" }
+import skill_108 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字不能有三个相同的字符和特殊符号的6位数密码76905条.txt" with { type: "file" }
+import skill_109 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字不能有三个相同的字符和特殊符号的8位数密码60850条.txt" with { type: "file" }
+import skill_110 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字的6位数密码75945条.txt" with { type: "file" }
+import skill_111 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字的8位数密码59995条.txt" with { type: "file" }
+import skill_112 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个字母一个数字一个特殊符号的6位数密码27566条.txt" with { type: "file" }
+import skill_113 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个字母一个数字一个特殊符号的8位数密码26860条.txt" with { type: "file" }
+import skill_114 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ftp/init.txt" with { type: "file" }
+import skill_115 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ftp弱口令/ftp-pass.txt" with { type: "file" }
+import skill_116 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ftp弱口令/ftp-user.txt" with { type: "file" }
+import skill_117 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/mstsc远程弱口令/3389.txt" with { type: "file" }
+import skill_118 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/mysql弱口令/mysql-pass.txt" with { type: "file" }
+import skill_119 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/mysql弱口令/mysql-user.txt" with { type: "file" }
+import skill_120 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ssh弱口令/ssh-pass.txt" with { type: "file" }
+import skill_121 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ssh弱口令/ssh-user.txt" with { type: "file" }
+import skill_122 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/birth.txt" with { type: "file" }
+import skill_123 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/top1000.txt" with { type: "file" }
+import skill_124 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/top19576.txt" with { type: "file" }
+import skill_125 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/top3000.txt" with { type: "file" }
+import skill_126 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/top500.txt" with { type: "file" }
+import skill_127 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/top6000.txt" with { type: "file" }
+import skill_128 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/webshell-pass.txt" with { type: "file" }
+import skill_129 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/wifi_top2000_passwd.txt" with { type: "file" }
+import skill_130 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/某集团下发的弱口令字典.txt" with { type: "file" }
+import skill_131 from "./../../assets/skills/builtin/fuzz-dicts-navigator/passwordDict/路由器默认密码.txt" with { type: "file" }
+import skill_132 from "./../../assets/skills/builtin/fuzz-dicts-navigator/rcePayloads/GhostScript-Rce.txt" with { type: "file" }
+import skill_133 from "./../../assets/skills/builtin/fuzz-dicts-navigator/rcePayloads/Imagemagick-rce.txt" with { type: "file" }
+import skill_134 from "./../../assets/skills/builtin/fuzz-dicts-navigator/rcePayloads/RCE-filter-and-WAF-Bypass.txt" with { type: "file" }
+import skill_135 from "./../../assets/skills/builtin/fuzz-dicts-navigator/rcePayloads/README.md" with { type: "file" }
+import skill_136 from "./../../assets/skills/builtin/fuzz-dicts-navigator/rcePayloads/Top-46-RCE-Parameters.txt" with { type: "file" }
+import skill_137 from "./../../assets/skills/builtin/fuzz-dicts-navigator/rcePayloads/Unix-Commond-Inject-Payload-List.txt" with { type: "file" }
+import skill_138 from "./../../assets/skills/builtin/fuzz-dicts-navigator/rcePayloads/Windows-Commond-Inject-Payload-List.txt" with { type: "file" }
+import skill_139 from "./../../assets/skills/builtin/fuzz-dicts-navigator/rcePayloads/rce-when-all-dangerous-characters-are-escaped.txt" with { type: "file" }
+import skill_140 from "./../../assets/skills/builtin/fuzz-dicts-navigator/references/navigation.md" with { type: "file" }
+import skill_141 from "./../../assets/skills/builtin/fuzz-dicts-navigator/references/tool-playbooks.md" with { type: "file" }
+import skill_142 from "./../../assets/skills/builtin/fuzz-dicts-navigator/routerDicts/README.md" with { type: "file" }
+import skill_143 from "./../../assets/skills/builtin/fuzz-dicts-navigator/routerDicts/pass.txt" with { type: "file" }
+import skill_144 from "./../../assets/skills/builtin/fuzz-dicts-navigator/spring/spring-configuration-metadata.txt" with { type: "file" }
+import skill_145 from "./../../assets/skills/builtin/fuzz-dicts-navigator/sqlDict/sql.txt" with { type: "file" }
+import skill_146 from "./../../assets/skills/builtin/fuzz-dicts-navigator/ssrfDicts/aix_etc.txt" with { type: "file" }
+import skill_147 from "./../../assets/skills/builtin/fuzz-dicts-navigator/ssrfDicts/centsOS_etc.txt" with { type: "file" }
+import skill_148 from "./../../assets/skills/builtin/fuzz-dicts-navigator/ssrfDicts/config.txt" with { type: "file" }
+import skill_149 from "./../../assets/skills/builtin/fuzz-dicts-navigator/ssrfDicts/lfi-scanner.txt" with { type: "file" }
+import skill_150 from "./../../assets/skills/builtin/fuzz-dicts-navigator/ssrfDicts/linux常见路径.txt" with { type: "file" }
+import skill_151 from "./../../assets/skills/builtin/fuzz-dicts-navigator/ssrfDicts/log.txt" with { type: "file" }
+import skill_152 from "./../../assets/skills/builtin/fuzz-dicts-navigator/ssrfDicts/proc.txt" with { type: "file" }
+import skill_153 from "./../../assets/skills/builtin/fuzz-dicts-navigator/ssrfDicts/ssrf.txt" with { type: "file" }
+import skill_154 from "./../../assets/skills/builtin/fuzz-dicts-navigator/subdomainDicts/dic1.txt" with { type: "file" }
+import skill_155 from "./../../assets/skills/builtin/fuzz-dicts-navigator/subdomainDicts/main.txt" with { type: "file" }
+import skill_156 from "./../../assets/skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/all_upload_fuzz.txt" with { type: "file" }
+import skill_157 from "./../../assets/skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/apache_upload_fuzz.txt" with { type: "file" }
+import skill_158 from "./../../assets/skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/asp_upload_fuzz.txt" with { type: "file" }
+import skill_159 from "./../../assets/skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/iis_upload_fuzz.txt" with { type: "file" }
+import skill_160 from "./../../assets/skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/jsp_upload_fuzz.txt" with { type: "file" }
+import skill_161 from "./../../assets/skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/linux_upload_fuzz.txt" with { type: "file" }
+import skill_162 from "./../../assets/skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/php_upload_fuzz.txt" with { type: "file" }
+import skill_163 from "./../../assets/skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/tomcat_upload_fuzz.txt" with { type: "file" }
+import skill_164 from "./../../assets/skills/builtin/fuzz-dicts-navigator/uploadFileExtDicts/win_upload_fuzz.txt" with { type: "file" }
+import skill_165 from "./../../assets/skills/builtin/fuzz-dicts-navigator/userNameDict/ChinaUserName.txt" with { type: "file" }
+import skill_166 from "./../../assets/skills/builtin/fuzz-dicts-navigator/userNameDict/test-phone.txt" with { type: "file" }
+import skill_167 from "./../../assets/skills/builtin/fuzz-dicts-navigator/userNameDict/top300_lastname.txt" with { type: "file" }
+import skill_168 from "./../../assets/skills/builtin/fuzz-dicts-navigator/userNameDict/top500.txt" with { type: "file" }
+import skill_169 from "./../../assets/skills/builtin/fuzz-dicts-navigator/userNameDict/user.txt" with { type: "file" }
+import skill_170 from "./../../assets/skills/builtin/fuzz-dicts-navigator/userNameDict/中文姓名(简写、全拼).txt" with { type: "file" }
+import skill_171 from "./../../assets/skills/builtin/fuzz-dicts-navigator/userNameDict/常用用户名.txt" with { type: "file" }
+import skill_172 from "./../../assets/skills/builtin/http-request-smuggling/SKILL.md" with { type: "file" }
+import skill_173 from "./../../assets/skills/builtin/http-request-smuggling/references/exploitation.md" with { type: "file" }
+import skill_174 from "./../../assets/skills/builtin/http-request-smuggling/references/variant-detection.md" with { type: "file" }
+import skill_175 from "./../../assets/skills/builtin/intranet-pentest/SKILL.md" with { type: "file" }
+import skill_176 from "./../../assets/skills/builtin/intranet-pentest/references/cloud-native.md" with { type: "file" }
+import skill_177 from "./../../assets/skills/builtin/intranet-pentest/references/domain.md" with { type: "file" }
+import skill_178 from "./../../assets/skills/builtin/intranet-pentest/references/linux.md" with { type: "file" }
+import skill_179 from "./../../assets/skills/builtin/intranet-pentest/references/nps-api-template.md" with { type: "file" }
+import skill_180 from "./../../assets/skills/builtin/intranet-pentest/references/privilege-and-cred-sop.md" with { type: "file" }
+import skill_181 from "./../../assets/skills/builtin/intranet-pentest/references/redis-playbook.md" with { type: "file" }
+import skill_182 from "./../../assets/skills/builtin/intranet-pentest/references/windows.md" with { type: "file" }
+import skill_183 from "./../../assets/skills/builtin/jwt-oauth-token-attacks/SKILL.md" with { type: "file" }
+import skill_184 from "./../../assets/skills/builtin/jwt-oauth-token-attacks/references/jwt-attacks.md" with { type: "file" }
+import skill_185 from "./../../assets/skills/builtin/jwt-oauth-token-attacks/references/oauth-attacks.md" with { type: "file" }
+import skill_186 from "./../../assets/skills/builtin/jwt-oauth-token-attacks/references/token-leakage.md" with { type: "file" }
+import skill_187 from "./../../assets/skills/builtin/jwt-tool-skill/SKILL.md" with { type: "file" }
+import skill_188 from "./../../assets/skills/builtin/jwt-tool-skill/evals/evals.json" with { type: "file" }
+import skill_189 from "./../../assets/skills/builtin/jwt-tool-skill/references/command-recipes.md" with { type: "file" }
+import skill_190 from "./../../assets/skills/builtin/known-product-exploit/SKILL.md" with { type: "file" }
+import skill_191 from "./../../assets/skills/builtin/nps-operator/SKILL.md" with { type: "file" }
+import skill_192 from "./../../assets/skills/builtin/nps-operator/references/nps-tunnel-api.md" with { type: "file" }
+import skill_193 from "./../../assets/skills/builtin/nuclei-skill/SKILL.md" with { type: "file" }
+import skill_194 from "./../../assets/skills/builtin/nuclei-skill/evals/evals.json" with { type: "file" }
+import skill_195 from "./../../assets/skills/builtin/nuclei-skill/references/custom-templates.md" with { type: "file" }
+import skill_196 from "./../../assets/skills/builtin/nuclei-skill/references/scan-workflows.md" with { type: "file" }
+import skill_197 from "./../../assets/skills/builtin/nuclei-skill/references/tuning-and-output.md" with { type: "file" }
+import skill_198 from "./../../assets/skills/builtin/oauth-oidc-misconfiguration/SKILL.md" with { type: "file" }
+import skill_199 from "./../../assets/skills/builtin/oauth-oidc-misconfiguration/references/redirect-bypass.md" with { type: "file" }
+import skill_200 from "./../../assets/skills/builtin/oauth-oidc-misconfiguration/references/token-abuse.md" with { type: "file" }
+import skill_201 from "./../../assets/skills/builtin/payload-research/SKILL.md" with { type: "file" }
+import skill_202 from "./../../assets/skills/builtin/payloads-all-the-things/SKILL.md" with { type: "file" }
+import skill_203 from "./../../assets/skills/builtin/payloads-all-the-things/references/API Key Leaks/Files/MachineKeys.txt" with { type: "file" }
+import skill_204 from "./../../assets/skills/builtin/payloads-all-the-things/references/API Key Leaks/IIS-Machine-Keys.md" with { type: "file" }
+import skill_205 from "./../../assets/skills/builtin/payloads-all-the-things/references/API Key Leaks/README.md" with { type: "file" }
+import skill_206 from "./../../assets/skills/builtin/payloads-all-the-things/references/Account Takeover/README.md" with { type: "file" }
+import skill_207 from "./../../assets/skills/builtin/payloads-all-the-things/references/Account Takeover/mfa-bypass.md" with { type: "file" }
+import skill_208 from "./../../assets/skills/builtin/payloads-all-the-things/references/Brute Force Rate Limit/README.md" with { type: "file" }
+import skill_209 from "./../../assets/skills/builtin/payloads-all-the-things/references/Business Logic Errors/README.md" with { type: "file" }
+import skill_210 from "./../../assets/skills/builtin/payloads-all-the-things/references/CORS Misconfiguration/README.md" with { type: "file" }
+import skill_211 from "./../../assets/skills/builtin/payloads-all-the-things/references/CRLF Injection/Files/crlfinjection.txt" with { type: "file" }
+import skill_212 from "./../../assets/skills/builtin/payloads-all-the-things/references/CRLF Injection/README.md" with { type: "file" }
+import skill_213 from "./../../assets/skills/builtin/payloads-all-the-things/references/CSS Injection/README.md" with { type: "file" }
+import skill_214 from "./../../assets/skills/builtin/payloads-all-the-things/references/CSV Injection/README.md" with { type: "file" }
+import skill_215 from "./../../assets/skills/builtin/payloads-all-the-things/references/CVE Exploits/Log4Shell.md" with { type: "file" }
+import skill_216 from "./../../assets/skills/builtin/payloads-all-the-things/references/CVE Exploits/README.md" with { type: "file" }
+import skill_217 from "./../../assets/skills/builtin/payloads-all-the-things/references/Clickjacking/README.md" with { type: "file" }
+import skill_218 from "./../../assets/skills/builtin/payloads-all-the-things/references/Client Side Path Traversal/README.md" with { type: "file" }
+import skill_219 from "./../../assets/skills/builtin/payloads-all-the-things/references/Command Injection/Intruder/command-execution-unix.txt" with { type: "file" }
+import skill_220 from "./../../assets/skills/builtin/payloads-all-the-things/references/Command Injection/Intruder/command_exec.txt" with { type: "file" }
+import skill_221 from "./../../assets/skills/builtin/payloads-all-the-things/references/Command Injection/README.md" with { type: "file" }
+import skill_222 from "./../../assets/skills/builtin/payloads-all-the-things/references/Cross-Site Request Forgery/README.md" with { type: "file" }
+import skill_223 from "./../../assets/skills/builtin/payloads-all-the-things/references/DNS Rebinding/README.md" with { type: "file" }
+import skill_224 from "./../../assets/skills/builtin/payloads-all-the-things/references/DOM Clobbering/README.md" with { type: "file" }
+import skill_225 from "./../../assets/skills/builtin/payloads-all-the-things/references/Denial of Service/README.md" with { type: "file" }
+import skill_226 from "./../../assets/skills/builtin/payloads-all-the-things/references/Dependency Confusion/README.md" with { type: "file" }
+import skill_227 from "./../../assets/skills/builtin/payloads-all-the-things/references/Directory Traversal/Intruder/deep_traversal.txt" with { type: "file" }
+import skill_228 from "./../../assets/skills/builtin/payloads-all-the-things/references/Directory Traversal/Intruder/directory_traversal.txt" with { type: "file" }
+import skill_229 from "./../../assets/skills/builtin/payloads-all-the-things/references/Directory Traversal/Intruder/dotdotpwn.txt" with { type: "file" }
+import skill_230 from "./../../assets/skills/builtin/payloads-all-the-things/references/Directory Traversal/Intruder/traversals-8-deep-exotic-encoding.txt" with { type: "file" }
+import skill_231 from "./../../assets/skills/builtin/payloads-all-the-things/references/Directory Traversal/README.md" with { type: "file" }
+import skill_232 from "./../../assets/skills/builtin/payloads-all-the-things/references/Encoding Transformations/README.md" with { type: "file" }
+import skill_233 from "./../../assets/skills/builtin/payloads-all-the-things/references/External Variable Modification/README.md" with { type: "file" }
+import skill_234 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/BSD-files.txt" with { type: "file" }
+import skill_235 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/JHADDIX_LFI.txt" with { type: "file" }
+import skill_236 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/LFI-FD-check.txt" with { type: "file" }
+import skill_237 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/LFI-WindowsFileCheck.txt" with { type: "file" }
+import skill_238 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/Linux-files.txt" with { type: "file" }
+import skill_239 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/List_Of_File_To_Include.txt" with { type: "file" }
+import skill_240 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/List_Of_File_To_Include_NullByteAdded.txt" with { type: "file" }
+import skill_241 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/Mac-files.txt" with { type: "file" }
+import skill_242 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/Traversal.txt" with { type: "file" }
+import skill_243 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/Web-files.txt" with { type: "file" }
+import skill_244 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/Windows-files.txt" with { type: "file" }
+import skill_245 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/dot-slash-PathTraversal_and_LFI_pairing.txt" with { type: "file" }
+import skill_246 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/php-filter-iconv.txt" with { type: "file" }
+import skill_247 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Intruders/simple-check.txt" with { type: "file" }
+import skill_248 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/LFI-to-RCE.md" with { type: "file" }
+import skill_249 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/README.md" with { type: "file" }
+import skill_250 from "./../../assets/skills/builtin/payloads-all-the-things/references/File Inclusion/Wrappers.md" with { type: "file" }
+import skill_251 from "./../../assets/skills/builtin/payloads-all-the-things/references/Google Web Toolkit/README.md" with { type: "file" }
+import skill_252 from "./../../assets/skills/builtin/payloads-all-the-things/references/GraphQL Injection/README.md" with { type: "file" }
+import skill_253 from "./../../assets/skills/builtin/payloads-all-the-things/references/HTTP Parameter Pollution/README.md" with { type: "file" }
+import skill_254 from "./../../assets/skills/builtin/payloads-all-the-things/references/Hidden Parameters/README.md" with { type: "file" }
+import skill_255 from "./../../assets/skills/builtin/payloads-all-the-things/references/Insecure Deserialization/DotNET.md" with { type: "file" }
+import skill_256 from "./../../assets/skills/builtin/payloads-all-the-things/references/Insecure Deserialization/Files/ruby-serialize.yaml" with { type: "file" }
+import skill_257 from "./../../assets/skills/builtin/payloads-all-the-things/references/Insecure Deserialization/Java.md" with { type: "file" }
+import skill_258 from "./../../assets/skills/builtin/payloads-all-the-things/references/Insecure Deserialization/Node.md" with { type: "file" }
+import skill_259 from "./../../assets/skills/builtin/payloads-all-the-things/references/Insecure Deserialization/PHP.md" with { type: "file" }
+import skill_260 from "./../../assets/skills/builtin/payloads-all-the-things/references/Insecure Deserialization/Python.md" with { type: "file" }
+import skill_261 from "./../../assets/skills/builtin/payloads-all-the-things/references/Insecure Deserialization/README.md" with { type: "file" }
+import skill_262 from "./../../assets/skills/builtin/payloads-all-the-things/references/Insecure Deserialization/Ruby.md" with { type: "file" }
+import skill_263 from "./../../assets/skills/builtin/payloads-all-the-things/references/Insecure Direct Object References/README.md" with { type: "file" }
+import skill_264 from "./../../assets/skills/builtin/payloads-all-the-things/references/Insecure Management Interface/Intruder/springboot_actuator.txt" with { type: "file" }
+import skill_265 from "./../../assets/skills/builtin/payloads-all-the-things/references/Insecure Management Interface/README.md" with { type: "file" }
+import skill_266 from "./../../assets/skills/builtin/payloads-all-the-things/references/Insecure Randomness/README.md" with { type: "file" }
+import skill_267 from "./../../assets/skills/builtin/payloads-all-the-things/references/JSON Web Token/README.md" with { type: "file" }
+import skill_268 from "./../../assets/skills/builtin/payloads-all-the-things/references/Java RMI/README.md" with { type: "file" }
+import skill_269 from "./../../assets/skills/builtin/payloads-all-the-things/references/LDAP Injection/Intruder/LDAP_FUZZ.txt" with { type: "file" }
+import skill_270 from "./../../assets/skills/builtin/payloads-all-the-things/references/LDAP Injection/Intruder/LDAP_FUZZ_SMALL.txt" with { type: "file" }
+import skill_271 from "./../../assets/skills/builtin/payloads-all-the-things/references/LDAP Injection/Intruder/LDAP_attributes.txt" with { type: "file" }
+import skill_272 from "./../../assets/skills/builtin/payloads-all-the-things/references/LDAP Injection/README.md" with { type: "file" }
+import skill_273 from "./../../assets/skills/builtin/payloads-all-the-things/references/LaTeX Injection/README.md" with { type: "file" }
+import skill_274 from "./../../assets/skills/builtin/payloads-all-the-things/references/Mass Assignment/README.md" with { type: "file" }
+import skill_275 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Active Directory Attack.md" with { type: "file" }
+import skill_276 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Bind Shell Cheatsheet.md" with { type: "file" }
+import skill_277 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Cloud - AWS Pentest.md" with { type: "file" }
+import skill_278 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Cloud - Azure Pentest.md" with { type: "file" }
+import skill_279 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Cobalt Strike - Cheatsheet.md" with { type: "file" }
+import skill_280 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Container - Docker Pentest.md" with { type: "file" }
+import skill_281 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Container - Kubernetes Pentest.md" with { type: "file" }
+import skill_282 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Escape Breakout.md" with { type: "file" }
+import skill_283 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/HTML Smuggling.md" with { type: "file" }
+import skill_284 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Hash Cracking.md" with { type: "file" }
+import skill_285 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Initial Access.md" with { type: "file" }
+import skill_286 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Linux - Evasion.md" with { type: "file" }
+import skill_287 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Linux - Persistence.md" with { type: "file" }
+import skill_288 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Linux - Privilege Escalation.md" with { type: "file" }
+import skill_289 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/MSSQL Server - Cheatsheet.md" with { type: "file" }
+import skill_290 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Metasploit - Cheatsheet.md" with { type: "file" }
+import skill_291 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Methodology and enumeration.md" with { type: "file" }
+import skill_292 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Network Discovery.md" with { type: "file" }
+import skill_293 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Network Pivoting Techniques.md" with { type: "file" }
+import skill_294 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Office - Attacks.md" with { type: "file" }
+import skill_295 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Powershell - Cheatsheet.md" with { type: "file" }
+import skill_296 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Reverse Shell Cheatsheet.md" with { type: "file" }
+import skill_297 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Source Code Management.md" with { type: "file" }
+import skill_298 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Vulnerability Reports.md" with { type: "file" }
+import skill_299 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Web Attack Surface.md" with { type: "file" }
+import skill_300 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - AMSI Bypass.md" with { type: "file" }
+import skill_301 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - DPAPI.md" with { type: "file" }
+import skill_302 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - Defenses.md" with { type: "file" }
+import skill_303 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - Download and Execute.md" with { type: "file" }
+import skill_304 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - Mimikatz.md" with { type: "file" }
+import skill_305 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - Persistence.md" with { type: "file" }
+import skill_306 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - Privilege Escalation.md" with { type: "file" }
+import skill_307 from "./../../assets/skills/builtin/payloads-all-the-things/references/Methodology and Resources/Windows - Using credentials.md" with { type: "file" }
+import skill_308 from "./../../assets/skills/builtin/payloads-all-the-things/references/NoSQL Injection/Intruder/MongoDB.txt" with { type: "file" }
+import skill_309 from "./../../assets/skills/builtin/payloads-all-the-things/references/NoSQL Injection/Intruder/NoSQL.txt" with { type: "file" }
+import skill_310 from "./../../assets/skills/builtin/payloads-all-the-things/references/NoSQL Injection/README.md" with { type: "file" }
+import skill_311 from "./../../assets/skills/builtin/payloads-all-the-things/references/OAuth Misconfiguration/README.md" with { type: "file" }
+import skill_312 from "./../../assets/skills/builtin/payloads-all-the-things/references/ORM Leak/README.md" with { type: "file" }
+import skill_313 from "./../../assets/skills/builtin/payloads-all-the-things/references/Open Redirect/Intruder/Open-Redirect-payloads.txt" with { type: "file" }
+import skill_314 from "./../../assets/skills/builtin/payloads-all-the-things/references/Open Redirect/Intruder/open_redirect_wordlist.txt" with { type: "file" }
+import skill_315 from "./../../assets/skills/builtin/payloads-all-the-things/references/Open Redirect/Intruder/openredirects.txt" with { type: "file" }
+import skill_316 from "./../../assets/skills/builtin/payloads-all-the-things/references/Open Redirect/README.md" with { type: "file" }
+import skill_317 from "./../../assets/skills/builtin/payloads-all-the-things/references/Prototype Pollution/README.md" with { type: "file" }
+import skill_318 from "./../../assets/skills/builtin/payloads-all-the-things/references/Race Condition/README.md" with { type: "file" }
+import skill_319 from "./../../assets/skills/builtin/payloads-all-the-things/references/Regular Expression/README.md" with { type: "file" }
+import skill_320 from "./../../assets/skills/builtin/payloads-all-the-things/references/Request Smuggling/README.md" with { type: "file" }
+import skill_321 from "./../../assets/skills/builtin/payloads-all-the-things/references/Reverse Proxy Misconfigurations/README.md" with { type: "file" }
+import skill_322 from "./../../assets/skills/builtin/payloads-all-the-things/references/SAML Injection/README.md" with { type: "file" }
+import skill_323 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/BigQuery Injection.md" with { type: "file" }
+import skill_324 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Cassandra Injection.md" with { type: "file" }
+import skill_325 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/DB2 Injection.md" with { type: "file" }
+import skill_326 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/Auth_Bypass.txt" with { type: "file" }
+import skill_327 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/Auth_Bypass2.txt" with { type: "file" }
+import skill_328 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MSSQL-WHERE_Time.txt" with { type: "file" }
+import skill_329 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MSSQL.txt" with { type: "file" }
+import skill_330 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MSSQL_Enumeration.txt" with { type: "file" }
+import skill_331 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MYSQL.txt" with { type: "file" }
+import skill_332 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MySQL-WHERE_Time.txt" with { type: "file" }
+import skill_333 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MySQL_ReadLocalFiles.txt" with { type: "file" }
+import skill_334 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_Oracle.txt" with { type: "file" }
+import skill_335 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_Postgres_Enumeration.txt" with { type: "file" }
+import skill_336 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/Generic_ErrorBased.txt" with { type: "file" }
+import skill_337 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/Generic_Fuzz.txt" with { type: "file" }
+import skill_338 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/Generic_TimeBased.txt" with { type: "file" }
+import skill_339 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/Generic_UnionSelect.txt" with { type: "file" }
+import skill_340 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/Intruder/SQLi_Polyglots.txt" with { type: "file" }
+import skill_341 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/MSSQL Injection.md" with { type: "file" }
+import skill_342 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/MySQL Injection.md" with { type: "file" }
+import skill_343 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/OracleSQL Injection.md" with { type: "file" }
+import skill_344 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/PostgreSQL Injection.md" with { type: "file" }
+import skill_345 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/README.md" with { type: "file" }
+import skill_346 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/SQLite Injection.md" with { type: "file" }
+import skill_347 from "./../../assets/skills/builtin/payloads-all-the-things/references/SQL Injection/SQLmap.md" with { type: "file" }
+import skill_348 from "./../../assets/skills/builtin/payloads-all-the-things/references/Server Side Include Injection/Files/ssi_esi.txt" with { type: "file" }
+import skill_349 from "./../../assets/skills/builtin/payloads-all-the-things/references/Server Side Include Injection/README.md" with { type: "file" }
+import skill_350 from "./../../assets/skills/builtin/payloads-all-the-things/references/Server Side Request Forgery/README.md" with { type: "file" }
+import skill_351 from "./../../assets/skills/builtin/payloads-all-the-things/references/Server Side Request Forgery/SSRF-Advanced-Exploitation.md" with { type: "file" }
+import skill_352 from "./../../assets/skills/builtin/payloads-all-the-things/references/Server Side Request Forgery/SSRF-Cloud-Instances.md" with { type: "file" }
+import skill_353 from "./../../assets/skills/builtin/payloads-all-the-things/references/Server Side Template Injection/ASP.md" with { type: "file" }
+import skill_354 from "./../../assets/skills/builtin/payloads-all-the-things/references/Server Side Template Injection/Elixir.md" with { type: "file" }
+import skill_355 from "./../../assets/skills/builtin/payloads-all-the-things/references/Server Side Template Injection/Java.md" with { type: "file" }
+import skill_356 from "./../../assets/skills/builtin/payloads-all-the-things/references/Server Side Template Injection/JavaScript.md" with { type: "file" }
+import skill_357 from "./../../assets/skills/builtin/payloads-all-the-things/references/Server Side Template Injection/PHP.md" with { type: "file" }
+import skill_358 from "./../../assets/skills/builtin/payloads-all-the-things/references/Server Side Template Injection/Python.md" with { type: "file" }
+import skill_359 from "./../../assets/skills/builtin/payloads-all-the-things/references/Server Side Template Injection/README.md" with { type: "file" }
+import skill_360 from "./../../assets/skills/builtin/payloads-all-the-things/references/Server Side Template Injection/Ruby.md" with { type: "file" }
+import skill_361 from "./../../assets/skills/builtin/payloads-all-the-things/references/Tabnabbing/README.md" with { type: "file" }
+import skill_362 from "./../../assets/skills/builtin/payloads-all-the-things/references/Type Juggling/README.md" with { type: "file" }
+import skill_363 from "./../../assets/skills/builtin/payloads-all-the-things/references/Upload Insecure Files/CVE ZIP Symbolic Link/generate.sh" with { type: "file" }
+import skill_364 from "./../../assets/skills/builtin/payloads-all-the-things/references/Upload Insecure Files/Configuration Apache .htaccess/README.md" with { type: "file" }
+import skill_365 from "./../../assets/skills/builtin/payloads-all-the-things/references/Upload Insecure Files/EICAR/eicar.txt" with { type: "file" }
+import skill_366 from "./../../assets/skills/builtin/payloads-all-the-things/references/Upload Insecure Files/README.md" with { type: "file" }
+import skill_367 from "./../../assets/skills/builtin/payloads-all-the-things/references/Virtual Hosts/README.md" with { type: "file" }
+import skill_368 from "./../../assets/skills/builtin/payloads-all-the-things/references/Web Cache Deception/Intruders/param_miner_lowercase_headers.txt" with { type: "file" }
+import skill_369 from "./../../assets/skills/builtin/payloads-all-the-things/references/Web Cache Deception/README.md" with { type: "file" }
+import skill_370 from "./../../assets/skills/builtin/payloads-all-the-things/references/Web Sockets/README.md" with { type: "file" }
+import skill_371 from "./../../assets/skills/builtin/payloads-all-the-things/references/XPATH Injection/README.md" with { type: "file" }
+import skill_372 from "./../../assets/skills/builtin/payloads-all-the-things/references/XS-Leak/README.md" with { type: "file" }
+import skill_373 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSLT Injection/README.md" with { type: "file" }
+import skill_374 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/1 - XSS Filter Bypass.md" with { type: "file" }
+import skill_375 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/2 - XSS Polyglot.md" with { type: "file" }
+import skill_376 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/3 - XSS Common WAF Bypass.md" with { type: "file" }
+import skill_377 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/4 - CSP Bypass.md" with { type: "file" }
+import skill_378 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/5 - XSS in Angular.md" with { type: "file" }
+import skill_379 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/0xcela_event_handlers.txt" with { type: "file" }
+import skill_380 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/BRUTELOGIC-XSS-JS.txt" with { type: "file" }
+import skill_381 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/BRUTELOGIC-XSS-STRINGS.txt" with { type: "file" }
+import skill_382 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/IntrudersXSS.txt" with { type: "file" }
+import skill_383 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/JHADDIX_XSS.txt" with { type: "file" }
+import skill_384 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/MarioXSSVectors.txt" with { type: "file" }
+import skill_385 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/RSNAKE_XSS.txt" with { type: "file" }
+import skill_386 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/XSSDetection.txt" with { type: "file" }
+import skill_387 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/XSS_Polyglots.txt" with { type: "file" }
+import skill_388 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/jsonp_endpoint.txt" with { type: "file" }
+import skill_389 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/port_swigger_xss_cheatsheet_event_handlers.txt" with { type: "file" }
+import skill_390 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/xss_alert.txt" with { type: "file" }
+import skill_391 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/xss_alert_identifiable.txt" with { type: "file" }
+import skill_392 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/xss_payloads_quick.txt" with { type: "file" }
+import skill_393 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/Intruders/xss_swf_fuzz.txt" with { type: "file" }
+import skill_394 from "./../../assets/skills/builtin/payloads-all-the-things/references/XSS Injection/README.md" with { type: "file" }
+import skill_395 from "./../../assets/skills/builtin/payloads-all-the-things/references/XXE Injection/Intruders/XXE_Fuzzing.txt" with { type: "file" }
+import skill_396 from "./../../assets/skills/builtin/payloads-all-the-things/references/XXE Injection/Intruders/xml-attacks.txt" with { type: "file" }
+import skill_397 from "./../../assets/skills/builtin/payloads-all-the-things/references/XXE Injection/README.md" with { type: "file" }
+import skill_398 from "./../../assets/skills/builtin/payloads-all-the-things/references/Zip Slip/README.md" with { type: "file" }
+import skill_399 from "./../../assets/skills/builtin/pentest-fuzz-skill/README.md" with { type: "file" }
+import skill_400 from "./../../assets/skills/builtin/pentest-fuzz-skill/SKILL.md" with { type: "file" }
+import skill_401 from "./../../assets/skills/builtin/pentest-fuzz-skill/deserialization/README.md" with { type: "file" }
+import skill_402 from "./../../assets/skills/builtin/pentest-fuzz-skill/deserialization/fuzz.txt" with { type: "file" }
+import skill_403 from "./../../assets/skills/builtin/pentest-fuzz-skill/deserialization/fuzzing.md" with { type: "file" }
+import skill_404 from "./../../assets/skills/builtin/pentest-fuzz-skill/deserialization/overview.md" with { type: "file" }
+import skill_405 from "./../../assets/skills/builtin/pentest-fuzz-skill/evals/evals.json" with { type: "file" }
+import skill_406 from "./../../assets/skills/builtin/pentest-fuzz-skill/idor/README.md" with { type: "file" }
+import skill_407 from "./../../assets/skills/builtin/pentest-fuzz-skill/idor/fuzz.txt" with { type: "file" }
+import skill_408 from "./../../assets/skills/builtin/pentest-fuzz-skill/idor/fuzzing.md" with { type: "file" }
+import skill_409 from "./../../assets/skills/builtin/pentest-fuzz-skill/idor/overview.md" with { type: "file" }
+import skill_410 from "./../../assets/skills/builtin/pentest-fuzz-skill/jwt/README.md" with { type: "file" }
+import skill_411 from "./../../assets/skills/builtin/pentest-fuzz-skill/jwt/fuzz.txt" with { type: "file" }
+import skill_412 from "./../../assets/skills/builtin/pentest-fuzz-skill/jwt/fuzzing.md" with { type: "file" }
+import skill_413 from "./../../assets/skills/builtin/pentest-fuzz-skill/jwt/overview.md" with { type: "file" }
+import skill_414 from "./../../assets/skills/builtin/pentest-fuzz-skill/lfi-rfi/README.md" with { type: "file" }
+import skill_415 from "./../../assets/skills/builtin/pentest-fuzz-skill/lfi-rfi/fuzz.txt" with { type: "file" }
+import skill_416 from "./../../assets/skills/builtin/pentest-fuzz-skill/lfi-rfi/fuzzing.md" with { type: "file" }
+import skill_417 from "./../../assets/skills/builtin/pentest-fuzz-skill/lfi-rfi/overview.md" with { type: "file" }
+import skill_418 from "./../../assets/skills/builtin/pentest-fuzz-skill/rce/README.md" with { type: "file" }
+import skill_419 from "./../../assets/skills/builtin/pentest-fuzz-skill/rce/fuzz.txt" with { type: "file" }
+import skill_420 from "./../../assets/skills/builtin/pentest-fuzz-skill/rce/fuzzing.md" with { type: "file" }
+import skill_421 from "./../../assets/skills/builtin/pentest-fuzz-skill/rce/overview.md" with { type: "file" }
+import skill_422 from "./../../assets/skills/builtin/pentest-fuzz-skill/sqli/README.md" with { type: "file" }
+import skill_423 from "./../../assets/skills/builtin/pentest-fuzz-skill/sqli/fuzz.txt" with { type: "file" }
+import skill_424 from "./../../assets/skills/builtin/pentest-fuzz-skill/sqli/fuzzing.md" with { type: "file" }
+import skill_425 from "./../../assets/skills/builtin/pentest-fuzz-skill/sqli/overview.md" with { type: "file" }
+import skill_426 from "./../../assets/skills/builtin/pentest-fuzz-skill/ssrf/README.md" with { type: "file" }
+import skill_427 from "./../../assets/skills/builtin/pentest-fuzz-skill/ssrf/fuzz.txt" with { type: "file" }
+import skill_428 from "./../../assets/skills/builtin/pentest-fuzz-skill/ssrf/fuzzing.md" with { type: "file" }
+import skill_429 from "./../../assets/skills/builtin/pentest-fuzz-skill/ssrf/overview.md" with { type: "file" }
+import skill_430 from "./../../assets/skills/builtin/pentest-fuzz-skill/ssti/README.md" with { type: "file" }
+import skill_431 from "./../../assets/skills/builtin/pentest-fuzz-skill/ssti/fuzz.txt" with { type: "file" }
+import skill_432 from "./../../assets/skills/builtin/pentest-fuzz-skill/ssti/fuzzing.md" with { type: "file" }
+import skill_433 from "./../../assets/skills/builtin/pentest-fuzz-skill/ssti/overview.md" with { type: "file" }
+import skill_434 from "./../../assets/skills/builtin/pentest-fuzz-skill/xss/README.md" with { type: "file" }
+import skill_435 from "./../../assets/skills/builtin/pentest-fuzz-skill/xss/fuzz.txt" with { type: "file" }
+import skill_436 from "./../../assets/skills/builtin/pentest-fuzz-skill/xss/fuzzing.md" with { type: "file" }
+import skill_437 from "./../../assets/skills/builtin/pentest-fuzz-skill/xss/overview.md" with { type: "file" }
+import skill_438 from "./../../assets/skills/builtin/pentest-fuzz-skill/xxe/README.md" with { type: "file" }
+import skill_439 from "./../../assets/skills/builtin/pentest-fuzz-skill/xxe/fuzz.txt" with { type: "file" }
+import skill_440 from "./../../assets/skills/builtin/pentest-fuzz-skill/xxe/fuzzing.md" with { type: "file" }
+import skill_441 from "./../../assets/skills/builtin/pentest-fuzz-skill/xxe/overview.md" with { type: "file" }
+import skill_442 from "./../../assets/skills/builtin/pentest-playbook/SKILL.md" with { type: "file" }
+import skill_443 from "./../../assets/skills/builtin/pentest-playbook/references/captcha-bypass.md" with { type: "file" }
+import skill_444 from "./../../assets/skills/builtin/pentest-playbook/references/java-deserialization.md" with { type: "file" }
+import skill_445 from "./../../assets/skills/builtin/pentest-playbook/references/method-catalog.md" with { type: "file" }
+import skill_446 from "./../../assets/skills/builtin/pentest-playbook/references/proxy-pool.md" with { type: "file" }
+import skill_447 from "./../../assets/skills/builtin/pentest-playbook/references/waf-bypass.md" with { type: "file" }
+import skill_448 from "./../../assets/skills/builtin/php-payload-builder/SKILL.md" with { type: "file" }
+import skill_449 from "./../../assets/skills/builtin/prototype-pollution/SKILL.md" with { type: "file" }
+import skill_450 from "./../../assets/skills/builtin/prototype-pollution/references/client-gadgets.md" with { type: "file" }
+import skill_451 from "./../../assets/skills/builtin/prototype-pollution/references/server-rce.md" with { type: "file" }
+import skill_452 from "./../../assets/skills/builtin/recon/SKILL.md" with { type: "file" }
+import skill_453 from "./../../assets/skills/builtin/recon/references/vuln-class-matrix.md" with { type: "file" }
+import skill_454 from "./../../assets/skills/builtin/redis-webroot-rce/SKILL.md" with { type: "file" }
+import skill_455 from "./../../assets/skills/builtin/remote-cmd-execution/SKILL.md" with { type: "file" }
+import skill_456 from "./../../assets/skills/builtin/saml-sso-assertion-attacks/SKILL.md" with { type: "file" }
+import skill_457 from "./../../assets/skills/builtin/saml-sso-assertion-attacks/references/replay-and-relay.md" with { type: "file" }
+import skill_458 from "./../../assets/skills/builtin/saml-sso-assertion-attacks/references/xsw-variants.md" with { type: "file" }
+import skill_459 from "./../../assets/skills/builtin/sql-injection/SKILL.md" with { type: "file" }
+import skill_460 from "./../../assets/skills/builtin/sql-injection/references/injection-detection.md" with { type: "file" }
+import skill_461 from "./../../assets/skills/builtin/sql-injection/references/sqlmap-workflow.md" with { type: "file" }
+import skill_462 from "./../../assets/skills/builtin/ssrf-server-side-request-forgery/SCENARIOS.md" with { type: "file" }
+import skill_463 from "./../../assets/skills/builtin/ssrf-server-side-request-forgery/SKILL.md" with { type: "file" }
+import skill_464 from "./../../assets/skills/builtin/ssrf-server-side-request-forgery/references/cloud-metadata.md" with { type: "file" }
+import skill_465 from "./../../assets/skills/builtin/ssrf-server-side-request-forgery/references/confirmation-methodology.md" with { type: "file" }
+import skill_466 from "./../../assets/skills/builtin/ssrf-server-side-request-forgery/references/internal-service-exploitation.md" with { type: "file" }
+import skill_467 from "./../../assets/skills/builtin/ssrf-server-side-request-forgery/references/ip-bypass.md" with { type: "file" }
+import skill_468 from "./../../assets/skills/builtin/ssrf-server-side-request-forgery/references/url-scheme-attacks.md" with { type: "file" }
+import skill_469 from "./../../assets/skills/builtin/ssti-server-side-template-injection/SKILL.md" with { type: "file" }
+import skill_470 from "./../../assets/skills/builtin/ssti-server-side-template-injection/references/engine-fingerprint.md" with { type: "file" }
+import skill_471 from "./../../assets/skills/builtin/ssti-server-side-template-injection/references/sandbox-escape.md" with { type: "file" }
+import skill_472 from "./../../assets/skills/builtin/targeted-pentest/SKILL.md" with { type: "file" }
+import skill_473 from "./../../assets/skills/builtin/targeted-pentest/references/auth-and-access.md" with { type: "file" }
+import skill_474 from "./../../assets/skills/builtin/targeted-pentest/references/auth-infra.md" with { type: "file" }
+import skill_475 from "./../../assets/skills/builtin/targeted-pentest/references/auth-jwt.md" with { type: "file" }
+import skill_476 from "./../../assets/skills/builtin/targeted-pentest/references/client-side-advanced.md" with { type: "file" }
+import skill_477 from "./../../assets/skills/builtin/targeted-pentest/references/client-side.md" with { type: "file" }
+import skill_478 from "./../../assets/skills/builtin/targeted-pentest/references/cves.md" with { type: "file" }
+import skill_479 from "./../../assets/skills/builtin/targeted-pentest/references/field-notes.md" with { type: "file" }
+import skill_480 from "./../../assets/skills/builtin/targeted-pentest/references/node-and-prototype.md" with { type: "file" }
+import skill_481 from "./../../assets/skills/builtin/targeted-pentest/references/server-side-advanced-2.md" with { type: "file" }
+import skill_482 from "./../../assets/skills/builtin/targeted-pentest/references/server-side-advanced.md" with { type: "file" }
+import skill_483 from "./../../assets/skills/builtin/targeted-pentest/references/server-side-deser.md" with { type: "file" }
+import skill_484 from "./../../assets/skills/builtin/targeted-pentest/references/server-side-exec-2.md" with { type: "file" }
+import skill_485 from "./../../assets/skills/builtin/targeted-pentest/references/server-side-exec.md" with { type: "file" }
+import skill_486 from "./../../assets/skills/builtin/targeted-pentest/references/server-side.md" with { type: "file" }
+import skill_487 from "./../../assets/skills/builtin/targeted-pentest/references/sql-injection.md" with { type: "file" }
+import skill_488 from "./../../assets/skills/builtin/tch-headless-skill/SKILL.md" with { type: "file" }
+import skill_489 from "./../../assets/skills/builtin/tch-headless-skill/evals/evals.json" with { type: "file" }
+import skill_490 from "./../../assets/skills/builtin/vuln-mining-workflow/SKILL.md" with { type: "file" }
+import skill_491 from "./../../assets/skills/builtin/xxe-xml-external-entity/SKILL.md" with { type: "file" }
+import skill_492 from "./../../assets/skills/builtin/xxe-xml-external-entity/references/chain-to-ssrf-rce.md" with { type: "file" }
+import skill_493 from "./../../assets/skills/builtin/xxe-xml-external-entity/references/payload-recipes.md" with { type: "file" }
 import runtime_0 from "../runtime/assets/Dockerfile" with { type: "file" }
-import runtime_1 from "../runtime/assets/packages/core/src/runtime/assets/tch-agent-linux-x64" with { type: "file" }
+import runtime_1 from "../runtime/assets/crypto-helper.sh" with { type: "file" }
 import runtime_2 from "../runtime/assets/proxy-helper.sh" with { type: "file" }
 
 export const BUILTIN_PROMPTS = {
@@ -508,451 +537,480 @@ export const BUILTIN_SKILL_FILES = {
     "agent-browser/templates/capture-workflow.sh": skill_21,
     "agent-browser/templates/form-automation.sh": skill_22,
     "code-audit-workflow/SKILL.md": skill_23,
-    "evasion-workflow/SKILL.md": skill_24,
-    "ffuf-skill/SKILL.md": skill_25,
-    "ffuf-skill/references/ffuf-web-params.md": skill_26,
-    "fuzz-dicts-navigator/README.md": skill_27,
-    "fuzz-dicts-navigator/SKILL.md": skill_28,
-    "fuzz-dicts-navigator/XXEDicts/README.MD": skill_29,
-    "fuzz-dicts-navigator/apiDict/api.txt": skill_30,
-    "fuzz-dicts-navigator/ctfDict/ctf-wscan/README.md": skill_31,
-    "fuzz-dicts-navigator/ctfDict/ctf-wscan/dict/default.txt": skill_32,
-    "fuzz-dicts-navigator/ctfDict/ctf-wscan/dict/ext.txt": skill_33,
-    "fuzz-dicts-navigator/ctfDict/ctf.txt": skill_34,
-    "fuzz-dicts-navigator/directoryDicts/Filenames_or_Directories_All.txt": skill_35,
-    "fuzz-dicts-navigator/directoryDicts/admin变种.txt": skill_36,
-    "fuzz-dicts-navigator/directoryDicts/asp/top30000.txt": skill_37,
-    "fuzz-dicts-navigator/directoryDicts/dicc.txt": skill_38,
-    "fuzz-dicts-navigator/directoryDicts/en_dirctories_all.txt": skill_39,
-    "fuzz-dicts-navigator/directoryDicts/fileName10000.txt": skill_40,
-    "fuzz-dicts-navigator/directoryDicts/jsp/top100.txt": skill_41,
-    "fuzz-dicts-navigator/directoryDicts/php/phpFileName.txt": skill_42,
-    "fuzz-dicts-navigator/directoryDicts/php/top3000.txt": skill_43,
-    "fuzz-dicts-navigator/directoryDicts/top7000.txt": skill_44,
-    "fuzz-dicts-navigator/directoryDicts/vulns.txt": skill_45,
-    "fuzz-dicts-navigator/directoryDicts/vuls/LDAP.txt": skill_46,
-    "fuzz-dicts-navigator/directoryDicts/vuls/Traversal.txt": skill_47,
-    "fuzz-dicts-navigator/directoryDicts/vuls/XML.txt": skill_48,
-    "fuzz-dicts-navigator/directoryDicts/vuls/XXEExploit.txt": skill_49,
-    "fuzz-dicts-navigator/directoryDicts/vuls/all.txt": skill_50,
-    "fuzz-dicts-navigator/directoryDicts/vuls/apache.txt": skill_51,
-    "fuzz-dicts-navigator/directoryDicts/vuls/cgis.txt": skill_52,
-    "fuzz-dicts-navigator/directoryDicts/vuls/coldfusion.txt": skill_53,
-    "fuzz-dicts-navigator/directoryDicts/vuls/domino.txt": skill_54,
-    "fuzz-dicts-navigator/directoryDicts/vuls/fatwire.txt": skill_55,
-    "fuzz-dicts-navigator/directoryDicts/vuls/fatwire_pagenames.txt": skill_56,
-    "fuzz-dicts-navigator/directoryDicts/vuls/frontpage.txt": skill_57,
-    "fuzz-dicts-navigator/directoryDicts/vuls/iis.txt": skill_58,
-    "fuzz-dicts-navigator/directoryDicts/vuls/iplanet.txt": skill_59,
-    "fuzz-dicts-navigator/directoryDicts/vuls/jrun.txt": skill_60,
-    "fuzz-dicts-navigator/directoryDicts/vuls/netware.txt": skill_61,
-    "fuzz-dicts-navigator/directoryDicts/vuls/oracle9i.txt": skill_62,
-    "fuzz-dicts-navigator/directoryDicts/vuls/sharepoint.txt": skill_63,
-    "fuzz-dicts-navigator/directoryDicts/vuls/sunas.txt": skill_64,
-    "fuzz-dicts-navigator/directoryDicts/vuls/tests.txt": skill_65,
-    "fuzz-dicts-navigator/directoryDicts/vuls/tomcat.txt": skill_66,
-    "fuzz-dicts-navigator/directoryDicts/vuls/vignette.txt": skill_67,
-    "fuzz-dicts-navigator/directoryDicts/vuls/weblogic.txt": skill_68,
-    "fuzz-dicts-navigator/directoryDicts/vuls/websphere.txt": skill_69,
-    "fuzz-dicts-navigator/easyXssPayload/README.md": skill_70,
-    "fuzz-dicts-navigator/easyXssPayload/burpXssPayload.txt": skill_71,
-    "fuzz-dicts-navigator/easyXssPayload/easyXssPayload.txt": skill_72,
-    "fuzz-dicts-navigator/easyXssPayload/markdown-xss-payload.txt": skill_73,
-    "fuzz-dicts-navigator/evals/evals.json": skill_74,
-    "fuzz-dicts-navigator/images/README.MD": skill_75,
-    "fuzz-dicts-navigator/js/jsFileDict.txt": skill_76,
-    "fuzz-dicts-navigator/lotDict/acount.txt": skill_77,
-    "fuzz-dicts-navigator/lotDict/password.txt": skill_78,
-    "fuzz-dicts-navigator/paramDict/AllParam.txt": skill_79,
-    "fuzz-dicts-navigator/paramDict/Arjun/CHANGELOG.md": skill_80,
-    "fuzz-dicts-navigator/paramDict/Arjun/README.md": skill_81,
-    "fuzz-dicts-navigator/paramDict/Arjun/db/params.txt": skill_82,
-    "fuzz-dicts-navigator/paramDict/burp.txt": skill_83,
-    "fuzz-dicts-navigator/paramDict/dir.txt": skill_84,
-    "fuzz-dicts-navigator/paramDict/js.txt": skill_85,
-    "fuzz-dicts-navigator/paramDict/parameter.txt": skill_86,
-    "fuzz-dicts-navigator/paramDict/php.txt": skill_87,
-    "fuzz-dicts-navigator/paramDict/vars.txt": skill_88,
-    "fuzz-dicts-navigator/passwordDict/Middleware/axis.txt": skill_89,
-    "fuzz-dicts-navigator/passwordDict/Middleware/tomcat-pass.txt": skill_90,
-    "fuzz-dicts-navigator/passwordDict/Middleware/tomcat-user.txt": skill_91,
-    "fuzz-dicts-navigator/passwordDict/Middleware/weblogic.txt": skill_92,
-    "fuzz-dicts-navigator/passwordDict/Middleware/zabbix.txt": skill_93,
-    "fuzz-dicts-navigator/passwordDict/README.MD": skill_94,
-    "fuzz-dicts-navigator/passwordDict/RW_Password/README.md": skill_95,
-    "fuzz-dicts-navigator/passwordDict/RW_Password/四个条件至少满足三个的6位数密码107965条.txt": skill_96,
-    "fuzz-dicts-navigator/passwordDict/RW_Password/四个条件至少满足三个的8位数密码91286条.txt": skill_97,
-    "fuzz-dicts-navigator/passwordDict/RW_Password/数字和字母同时存在的6位数密码76905条.txt": skill_98,
-    "fuzz-dicts-navigator/passwordDict/RW_Password/数字和字母同时存在的8位数密码60850条.txt": skill_99,
-    "fuzz-dicts-navigator/passwordDict/RW_Password/符合四个条件的6位数密码1633条.txt": skill_100,
-    "fuzz-dicts-navigator/passwordDict/RW_Password/符合四个条件的8位数密码1420条.txt": skill_101,
-    "fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字不能有三个相同的字符和特殊符号的6位数密码76905条.txt": skill_102,
-    "fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字不能有三个相同的字符和特殊符号的8位数密码60850条.txt": skill_103,
-    "fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字的6位数密码75945条.txt": skill_104,
-    "fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字的8位数密码59995条.txt": skill_105,
-    "fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个字母一个数字一个特殊符号的6位数密码27566条.txt": skill_106,
-    "fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个字母一个数字一个特殊符号的8位数密码26860条.txt": skill_107,
-    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ftp/init.txt": skill_108,
-    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ftp弱口令/ftp-pass.txt": skill_109,
-    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ftp弱口令/ftp-user.txt": skill_110,
-    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/mstsc远程弱口令/3389.txt": skill_111,
-    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/mysql弱口令/mysql-pass.txt": skill_112,
-    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/mysql弱口令/mysql-user.txt": skill_113,
-    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ssh弱口令/ssh-pass.txt": skill_114,
-    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ssh弱口令/ssh-user.txt": skill_115,
-    "fuzz-dicts-navigator/passwordDict/birth.txt": skill_116,
-    "fuzz-dicts-navigator/passwordDict/top1000.txt": skill_117,
-    "fuzz-dicts-navigator/passwordDict/top19576.txt": skill_118,
-    "fuzz-dicts-navigator/passwordDict/top3000.txt": skill_119,
-    "fuzz-dicts-navigator/passwordDict/top500.txt": skill_120,
-    "fuzz-dicts-navigator/passwordDict/top6000.txt": skill_121,
-    "fuzz-dicts-navigator/passwordDict/webshell-pass.txt": skill_122,
-    "fuzz-dicts-navigator/passwordDict/wifi_top2000_passwd.txt": skill_123,
-    "fuzz-dicts-navigator/passwordDict/某集团下发的弱口令字典.txt": skill_124,
-    "fuzz-dicts-navigator/passwordDict/路由器默认密码.txt": skill_125,
-    "fuzz-dicts-navigator/rcePayloads/GhostScript-Rce.txt": skill_126,
-    "fuzz-dicts-navigator/rcePayloads/Imagemagick-rce.txt": skill_127,
-    "fuzz-dicts-navigator/rcePayloads/RCE-filter-and-WAF-Bypass.txt": skill_128,
-    "fuzz-dicts-navigator/rcePayloads/README.md": skill_129,
-    "fuzz-dicts-navigator/rcePayloads/Top-46-RCE-Parameters.txt": skill_130,
-    "fuzz-dicts-navigator/rcePayloads/Unix-Commond-Inject-Payload-List.txt": skill_131,
-    "fuzz-dicts-navigator/rcePayloads/Windows-Commond-Inject-Payload-List.txt": skill_132,
-    "fuzz-dicts-navigator/rcePayloads/rce-when-all-dangerous-characters-are-escaped.txt": skill_133,
-    "fuzz-dicts-navigator/references/navigation.md": skill_134,
-    "fuzz-dicts-navigator/references/tool-playbooks.md": skill_135,
-    "fuzz-dicts-navigator/routerDicts/README.md": skill_136,
-    "fuzz-dicts-navigator/routerDicts/pass.txt": skill_137,
-    "fuzz-dicts-navigator/spring/spring-configuration-metadata.txt": skill_138,
-    "fuzz-dicts-navigator/sqlDict/sql.txt": skill_139,
-    "fuzz-dicts-navigator/ssrfDicts/aix_etc.txt": skill_140,
-    "fuzz-dicts-navigator/ssrfDicts/centsOS_etc.txt": skill_141,
-    "fuzz-dicts-navigator/ssrfDicts/config.txt": skill_142,
-    "fuzz-dicts-navigator/ssrfDicts/lfi-scanner.txt": skill_143,
-    "fuzz-dicts-navigator/ssrfDicts/linux常见路径.txt": skill_144,
-    "fuzz-dicts-navigator/ssrfDicts/log.txt": skill_145,
-    "fuzz-dicts-navigator/ssrfDicts/proc.txt": skill_146,
-    "fuzz-dicts-navigator/ssrfDicts/ssrf.txt": skill_147,
-    "fuzz-dicts-navigator/subdomainDicts/dic1.txt": skill_148,
-    "fuzz-dicts-navigator/subdomainDicts/main.txt": skill_149,
-    "fuzz-dicts-navigator/uploadFileExtDicts/all_upload_fuzz.txt": skill_150,
-    "fuzz-dicts-navigator/uploadFileExtDicts/apache_upload_fuzz.txt": skill_151,
-    "fuzz-dicts-navigator/uploadFileExtDicts/asp_upload_fuzz.txt": skill_152,
-    "fuzz-dicts-navigator/uploadFileExtDicts/iis_upload_fuzz.txt": skill_153,
-    "fuzz-dicts-navigator/uploadFileExtDicts/jsp_upload_fuzz.txt": skill_154,
-    "fuzz-dicts-navigator/uploadFileExtDicts/linux_upload_fuzz.txt": skill_155,
-    "fuzz-dicts-navigator/uploadFileExtDicts/php_upload_fuzz.txt": skill_156,
-    "fuzz-dicts-navigator/uploadFileExtDicts/tomcat_upload_fuzz.txt": skill_157,
-    "fuzz-dicts-navigator/uploadFileExtDicts/win_upload_fuzz.txt": skill_158,
-    "fuzz-dicts-navigator/userNameDict/ChinaUserName.txt": skill_159,
-    "fuzz-dicts-navigator/userNameDict/test-phone.txt": skill_160,
-    "fuzz-dicts-navigator/userNameDict/top300_lastname.txt": skill_161,
-    "fuzz-dicts-navigator/userNameDict/top500.txt": skill_162,
-    "fuzz-dicts-navigator/userNameDict/user.txt": skill_163,
-    "fuzz-dicts-navigator/userNameDict/中文姓名(简写、全拼).txt": skill_164,
-    "fuzz-dicts-navigator/userNameDict/常用用户名.txt": skill_165,
-    "intranet-pentest/SKILL.md": skill_166,
-    "intranet-pentest/references/cloud-native.md": skill_167,
-    "intranet-pentest/references/domain.md": skill_168,
-    "intranet-pentest/references/linux.md": skill_169,
-    "intranet-pentest/references/nps-api-template.md": skill_170,
-    "intranet-pentest/references/privilege-and-cred-sop.md": skill_171,
-    "intranet-pentest/references/redis-playbook.md": skill_172,
-    "intranet-pentest/references/windows.md": skill_173,
-    "jwt-oauth-token-attacks/SKILL.md": skill_174,
-    "jwt-oauth-token-attacks/references/jwt-attacks.md": skill_175,
-    "jwt-oauth-token-attacks/references/oauth-attacks.md": skill_176,
-    "jwt-oauth-token-attacks/references/token-leakage.md": skill_177,
-    "jwt-tool-skill/SKILL.md": skill_178,
-    "jwt-tool-skill/evals/evals.json": skill_179,
-    "jwt-tool-skill/references/command-recipes.md": skill_180,
-    "known-product-exploit/SKILL.md": skill_181,
-    "nuclei-skill/SKILL.md": skill_182,
-    "nuclei-skill/evals/evals.json": skill_183,
-    "nuclei-skill/references/custom-templates.md": skill_184,
-    "nuclei-skill/references/scan-workflows.md": skill_185,
-    "nuclei-skill/references/tuning-and-output.md": skill_186,
-    "payload-research/SKILL.md": skill_187,
-    "payloads-all-the-things/SKILL.md": skill_188,
-    "payloads-all-the-things/references/API Key Leaks/Files/MachineKeys.txt": skill_189,
-    "payloads-all-the-things/references/API Key Leaks/IIS-Machine-Keys.md": skill_190,
-    "payloads-all-the-things/references/API Key Leaks/README.md": skill_191,
-    "payloads-all-the-things/references/Account Takeover/README.md": skill_192,
-    "payloads-all-the-things/references/Account Takeover/mfa-bypass.md": skill_193,
-    "payloads-all-the-things/references/Brute Force Rate Limit/README.md": skill_194,
-    "payloads-all-the-things/references/Business Logic Errors/README.md": skill_195,
-    "payloads-all-the-things/references/CORS Misconfiguration/README.md": skill_196,
-    "payloads-all-the-things/references/CRLF Injection/Files/crlfinjection.txt": skill_197,
-    "payloads-all-the-things/references/CRLF Injection/README.md": skill_198,
-    "payloads-all-the-things/references/CSS Injection/README.md": skill_199,
-    "payloads-all-the-things/references/CSV Injection/README.md": skill_200,
-    "payloads-all-the-things/references/CVE Exploits/Log4Shell.md": skill_201,
-    "payloads-all-the-things/references/CVE Exploits/README.md": skill_202,
-    "payloads-all-the-things/references/Clickjacking/README.md": skill_203,
-    "payloads-all-the-things/references/Client Side Path Traversal/README.md": skill_204,
-    "payloads-all-the-things/references/Command Injection/Intruder/command-execution-unix.txt": skill_205,
-    "payloads-all-the-things/references/Command Injection/Intruder/command_exec.txt": skill_206,
-    "payloads-all-the-things/references/Command Injection/README.md": skill_207,
-    "payloads-all-the-things/references/Cross-Site Request Forgery/README.md": skill_208,
-    "payloads-all-the-things/references/DNS Rebinding/README.md": skill_209,
-    "payloads-all-the-things/references/DOM Clobbering/README.md": skill_210,
-    "payloads-all-the-things/references/Denial of Service/README.md": skill_211,
-    "payloads-all-the-things/references/Dependency Confusion/README.md": skill_212,
-    "payloads-all-the-things/references/Directory Traversal/Intruder/deep_traversal.txt": skill_213,
-    "payloads-all-the-things/references/Directory Traversal/Intruder/directory_traversal.txt": skill_214,
-    "payloads-all-the-things/references/Directory Traversal/Intruder/dotdotpwn.txt": skill_215,
-    "payloads-all-the-things/references/Directory Traversal/Intruder/traversals-8-deep-exotic-encoding.txt": skill_216,
-    "payloads-all-the-things/references/Directory Traversal/README.md": skill_217,
-    "payloads-all-the-things/references/Encoding Transformations/README.md": skill_218,
-    "payloads-all-the-things/references/External Variable Modification/README.md": skill_219,
-    "payloads-all-the-things/references/File Inclusion/Intruders/BSD-files.txt": skill_220,
-    "payloads-all-the-things/references/File Inclusion/Intruders/JHADDIX_LFI.txt": skill_221,
-    "payloads-all-the-things/references/File Inclusion/Intruders/LFI-FD-check.txt": skill_222,
-    "payloads-all-the-things/references/File Inclusion/Intruders/LFI-WindowsFileCheck.txt": skill_223,
-    "payloads-all-the-things/references/File Inclusion/Intruders/Linux-files.txt": skill_224,
-    "payloads-all-the-things/references/File Inclusion/Intruders/List_Of_File_To_Include.txt": skill_225,
-    "payloads-all-the-things/references/File Inclusion/Intruders/List_Of_File_To_Include_NullByteAdded.txt": skill_226,
-    "payloads-all-the-things/references/File Inclusion/Intruders/Mac-files.txt": skill_227,
-    "payloads-all-the-things/references/File Inclusion/Intruders/Traversal.txt": skill_228,
-    "payloads-all-the-things/references/File Inclusion/Intruders/Web-files.txt": skill_229,
-    "payloads-all-the-things/references/File Inclusion/Intruders/Windows-files.txt": skill_230,
-    "payloads-all-the-things/references/File Inclusion/Intruders/dot-slash-PathTraversal_and_LFI_pairing.txt": skill_231,
-    "payloads-all-the-things/references/File Inclusion/Intruders/php-filter-iconv.txt": skill_232,
-    "payloads-all-the-things/references/File Inclusion/Intruders/simple-check.txt": skill_233,
-    "payloads-all-the-things/references/File Inclusion/LFI-to-RCE.md": skill_234,
-    "payloads-all-the-things/references/File Inclusion/README.md": skill_235,
-    "payloads-all-the-things/references/File Inclusion/Wrappers.md": skill_236,
-    "payloads-all-the-things/references/Google Web Toolkit/README.md": skill_237,
-    "payloads-all-the-things/references/GraphQL Injection/README.md": skill_238,
-    "payloads-all-the-things/references/HTTP Parameter Pollution/README.md": skill_239,
-    "payloads-all-the-things/references/Hidden Parameters/README.md": skill_240,
-    "payloads-all-the-things/references/Insecure Deserialization/DotNET.md": skill_241,
-    "payloads-all-the-things/references/Insecure Deserialization/Files/ruby-serialize.yaml": skill_242,
-    "payloads-all-the-things/references/Insecure Deserialization/Java.md": skill_243,
-    "payloads-all-the-things/references/Insecure Deserialization/Node.md": skill_244,
-    "payloads-all-the-things/references/Insecure Deserialization/PHP.md": skill_245,
-    "payloads-all-the-things/references/Insecure Deserialization/Python.md": skill_246,
-    "payloads-all-the-things/references/Insecure Deserialization/README.md": skill_247,
-    "payloads-all-the-things/references/Insecure Deserialization/Ruby.md": skill_248,
-    "payloads-all-the-things/references/Insecure Direct Object References/README.md": skill_249,
-    "payloads-all-the-things/references/Insecure Management Interface/Intruder/springboot_actuator.txt": skill_250,
-    "payloads-all-the-things/references/Insecure Management Interface/README.md": skill_251,
-    "payloads-all-the-things/references/Insecure Randomness/README.md": skill_252,
-    "payloads-all-the-things/references/JSON Web Token/README.md": skill_253,
-    "payloads-all-the-things/references/Java RMI/README.md": skill_254,
-    "payloads-all-the-things/references/LDAP Injection/Intruder/LDAP_FUZZ.txt": skill_255,
-    "payloads-all-the-things/references/LDAP Injection/Intruder/LDAP_FUZZ_SMALL.txt": skill_256,
-    "payloads-all-the-things/references/LDAP Injection/Intruder/LDAP_attributes.txt": skill_257,
-    "payloads-all-the-things/references/LDAP Injection/README.md": skill_258,
-    "payloads-all-the-things/references/LaTeX Injection/README.md": skill_259,
-    "payloads-all-the-things/references/Mass Assignment/README.md": skill_260,
-    "payloads-all-the-things/references/Methodology and Resources/Active Directory Attack.md": skill_261,
-    "payloads-all-the-things/references/Methodology and Resources/Bind Shell Cheatsheet.md": skill_262,
-    "payloads-all-the-things/references/Methodology and Resources/Cloud - AWS Pentest.md": skill_263,
-    "payloads-all-the-things/references/Methodology and Resources/Cloud - Azure Pentest.md": skill_264,
-    "payloads-all-the-things/references/Methodology and Resources/Cobalt Strike - Cheatsheet.md": skill_265,
-    "payloads-all-the-things/references/Methodology and Resources/Container - Docker Pentest.md": skill_266,
-    "payloads-all-the-things/references/Methodology and Resources/Container - Kubernetes Pentest.md": skill_267,
-    "payloads-all-the-things/references/Methodology and Resources/Escape Breakout.md": skill_268,
-    "payloads-all-the-things/references/Methodology and Resources/HTML Smuggling.md": skill_269,
-    "payloads-all-the-things/references/Methodology and Resources/Hash Cracking.md": skill_270,
-    "payloads-all-the-things/references/Methodology and Resources/Initial Access.md": skill_271,
-    "payloads-all-the-things/references/Methodology and Resources/Linux - Evasion.md": skill_272,
-    "payloads-all-the-things/references/Methodology and Resources/Linux - Persistence.md": skill_273,
-    "payloads-all-the-things/references/Methodology and Resources/Linux - Privilege Escalation.md": skill_274,
-    "payloads-all-the-things/references/Methodology and Resources/MSSQL Server - Cheatsheet.md": skill_275,
-    "payloads-all-the-things/references/Methodology and Resources/Metasploit - Cheatsheet.md": skill_276,
-    "payloads-all-the-things/references/Methodology and Resources/Methodology and enumeration.md": skill_277,
-    "payloads-all-the-things/references/Methodology and Resources/Network Discovery.md": skill_278,
-    "payloads-all-the-things/references/Methodology and Resources/Network Pivoting Techniques.md": skill_279,
-    "payloads-all-the-things/references/Methodology and Resources/Office - Attacks.md": skill_280,
-    "payloads-all-the-things/references/Methodology and Resources/Powershell - Cheatsheet.md": skill_281,
-    "payloads-all-the-things/references/Methodology and Resources/Reverse Shell Cheatsheet.md": skill_282,
-    "payloads-all-the-things/references/Methodology and Resources/Source Code Management.md": skill_283,
-    "payloads-all-the-things/references/Methodology and Resources/Vulnerability Reports.md": skill_284,
-    "payloads-all-the-things/references/Methodology and Resources/Web Attack Surface.md": skill_285,
-    "payloads-all-the-things/references/Methodology and Resources/Windows - AMSI Bypass.md": skill_286,
-    "payloads-all-the-things/references/Methodology and Resources/Windows - DPAPI.md": skill_287,
-    "payloads-all-the-things/references/Methodology and Resources/Windows - Defenses.md": skill_288,
-    "payloads-all-the-things/references/Methodology and Resources/Windows - Download and Execute.md": skill_289,
-    "payloads-all-the-things/references/Methodology and Resources/Windows - Mimikatz.md": skill_290,
-    "payloads-all-the-things/references/Methodology and Resources/Windows - Persistence.md": skill_291,
-    "payloads-all-the-things/references/Methodology and Resources/Windows - Privilege Escalation.md": skill_292,
-    "payloads-all-the-things/references/Methodology and Resources/Windows - Using credentials.md": skill_293,
-    "payloads-all-the-things/references/NoSQL Injection/Intruder/MongoDB.txt": skill_294,
-    "payloads-all-the-things/references/NoSQL Injection/Intruder/NoSQL.txt": skill_295,
-    "payloads-all-the-things/references/NoSQL Injection/README.md": skill_296,
-    "payloads-all-the-things/references/OAuth Misconfiguration/README.md": skill_297,
-    "payloads-all-the-things/references/ORM Leak/README.md": skill_298,
-    "payloads-all-the-things/references/Open Redirect/Intruder/Open-Redirect-payloads.txt": skill_299,
-    "payloads-all-the-things/references/Open Redirect/Intruder/open_redirect_wordlist.txt": skill_300,
-    "payloads-all-the-things/references/Open Redirect/Intruder/openredirects.txt": skill_301,
-    "payloads-all-the-things/references/Open Redirect/README.md": skill_302,
-    "payloads-all-the-things/references/Prototype Pollution/README.md": skill_303,
-    "payloads-all-the-things/references/Race Condition/README.md": skill_304,
-    "payloads-all-the-things/references/Regular Expression/README.md": skill_305,
-    "payloads-all-the-things/references/Request Smuggling/README.md": skill_306,
-    "payloads-all-the-things/references/Reverse Proxy Misconfigurations/README.md": skill_307,
-    "payloads-all-the-things/references/SAML Injection/README.md": skill_308,
-    "payloads-all-the-things/references/SQL Injection/BigQuery Injection.md": skill_309,
-    "payloads-all-the-things/references/SQL Injection/Cassandra Injection.md": skill_310,
-    "payloads-all-the-things/references/SQL Injection/DB2 Injection.md": skill_311,
-    "payloads-all-the-things/references/SQL Injection/Intruder/Auth_Bypass.txt": skill_312,
-    "payloads-all-the-things/references/SQL Injection/Intruder/Auth_Bypass2.txt": skill_313,
-    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MSSQL-WHERE_Time.txt": skill_314,
-    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MSSQL.txt": skill_315,
-    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MSSQL_Enumeration.txt": skill_316,
-    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MYSQL.txt": skill_317,
-    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MySQL-WHERE_Time.txt": skill_318,
-    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MySQL_ReadLocalFiles.txt": skill_319,
-    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_Oracle.txt": skill_320,
-    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_Postgres_Enumeration.txt": skill_321,
-    "payloads-all-the-things/references/SQL Injection/Intruder/Generic_ErrorBased.txt": skill_322,
-    "payloads-all-the-things/references/SQL Injection/Intruder/Generic_Fuzz.txt": skill_323,
-    "payloads-all-the-things/references/SQL Injection/Intruder/Generic_TimeBased.txt": skill_324,
-    "payloads-all-the-things/references/SQL Injection/Intruder/Generic_UnionSelect.txt": skill_325,
-    "payloads-all-the-things/references/SQL Injection/Intruder/SQLi_Polyglots.txt": skill_326,
-    "payloads-all-the-things/references/SQL Injection/MSSQL Injection.md": skill_327,
-    "payloads-all-the-things/references/SQL Injection/MySQL Injection.md": skill_328,
-    "payloads-all-the-things/references/SQL Injection/OracleSQL Injection.md": skill_329,
-    "payloads-all-the-things/references/SQL Injection/PostgreSQL Injection.md": skill_330,
-    "payloads-all-the-things/references/SQL Injection/README.md": skill_331,
-    "payloads-all-the-things/references/SQL Injection/SQLite Injection.md": skill_332,
-    "payloads-all-the-things/references/SQL Injection/SQLmap.md": skill_333,
-    "payloads-all-the-things/references/Server Side Include Injection/Files/ssi_esi.txt": skill_334,
-    "payloads-all-the-things/references/Server Side Include Injection/README.md": skill_335,
-    "payloads-all-the-things/references/Server Side Request Forgery/README.md": skill_336,
-    "payloads-all-the-things/references/Server Side Request Forgery/SSRF-Advanced-Exploitation.md": skill_337,
-    "payloads-all-the-things/references/Server Side Request Forgery/SSRF-Cloud-Instances.md": skill_338,
-    "payloads-all-the-things/references/Server Side Template Injection/ASP.md": skill_339,
-    "payloads-all-the-things/references/Server Side Template Injection/Elixir.md": skill_340,
-    "payloads-all-the-things/references/Server Side Template Injection/Java.md": skill_341,
-    "payloads-all-the-things/references/Server Side Template Injection/JavaScript.md": skill_342,
-    "payloads-all-the-things/references/Server Side Template Injection/PHP.md": skill_343,
-    "payloads-all-the-things/references/Server Side Template Injection/Python.md": skill_344,
-    "payloads-all-the-things/references/Server Side Template Injection/README.md": skill_345,
-    "payloads-all-the-things/references/Server Side Template Injection/Ruby.md": skill_346,
-    "payloads-all-the-things/references/Tabnabbing/README.md": skill_347,
-    "payloads-all-the-things/references/Type Juggling/README.md": skill_348,
-    "payloads-all-the-things/references/Upload Insecure Files/CVE ZIP Symbolic Link/generate.sh": skill_349,
-    "payloads-all-the-things/references/Upload Insecure Files/Configuration Apache .htaccess/README.md": skill_350,
-    "payloads-all-the-things/references/Upload Insecure Files/EICAR/eicar.txt": skill_351,
-    "payloads-all-the-things/references/Upload Insecure Files/README.md": skill_352,
-    "payloads-all-the-things/references/Virtual Hosts/README.md": skill_353,
-    "payloads-all-the-things/references/Web Cache Deception/Intruders/param_miner_lowercase_headers.txt": skill_354,
-    "payloads-all-the-things/references/Web Cache Deception/README.md": skill_355,
-    "payloads-all-the-things/references/Web Sockets/README.md": skill_356,
-    "payloads-all-the-things/references/XPATH Injection/README.md": skill_357,
-    "payloads-all-the-things/references/XS-Leak/README.md": skill_358,
-    "payloads-all-the-things/references/XSLT Injection/README.md": skill_359,
-    "payloads-all-the-things/references/XSS Injection/1 - XSS Filter Bypass.md": skill_360,
-    "payloads-all-the-things/references/XSS Injection/2 - XSS Polyglot.md": skill_361,
-    "payloads-all-the-things/references/XSS Injection/3 - XSS Common WAF Bypass.md": skill_362,
-    "payloads-all-the-things/references/XSS Injection/4 - CSP Bypass.md": skill_363,
-    "payloads-all-the-things/references/XSS Injection/5 - XSS in Angular.md": skill_364,
-    "payloads-all-the-things/references/XSS Injection/Intruders/0xcela_event_handlers.txt": skill_365,
-    "payloads-all-the-things/references/XSS Injection/Intruders/BRUTELOGIC-XSS-JS.txt": skill_366,
-    "payloads-all-the-things/references/XSS Injection/Intruders/BRUTELOGIC-XSS-STRINGS.txt": skill_367,
-    "payloads-all-the-things/references/XSS Injection/Intruders/IntrudersXSS.txt": skill_368,
-    "payloads-all-the-things/references/XSS Injection/Intruders/JHADDIX_XSS.txt": skill_369,
-    "payloads-all-the-things/references/XSS Injection/Intruders/MarioXSSVectors.txt": skill_370,
-    "payloads-all-the-things/references/XSS Injection/Intruders/RSNAKE_XSS.txt": skill_371,
-    "payloads-all-the-things/references/XSS Injection/Intruders/XSSDetection.txt": skill_372,
-    "payloads-all-the-things/references/XSS Injection/Intruders/XSS_Polyglots.txt": skill_373,
-    "payloads-all-the-things/references/XSS Injection/Intruders/jsonp_endpoint.txt": skill_374,
-    "payloads-all-the-things/references/XSS Injection/Intruders/port_swigger_xss_cheatsheet_event_handlers.txt": skill_375,
-    "payloads-all-the-things/references/XSS Injection/Intruders/xss_alert.txt": skill_376,
-    "payloads-all-the-things/references/XSS Injection/Intruders/xss_alert_identifiable.txt": skill_377,
-    "payloads-all-the-things/references/XSS Injection/Intruders/xss_payloads_quick.txt": skill_378,
-    "payloads-all-the-things/references/XSS Injection/Intruders/xss_swf_fuzz.txt": skill_379,
-    "payloads-all-the-things/references/XSS Injection/README.md": skill_380,
-    "payloads-all-the-things/references/XXE Injection/Intruders/XXE_Fuzzing.txt": skill_381,
-    "payloads-all-the-things/references/XXE Injection/Intruders/xml-attacks.txt": skill_382,
-    "payloads-all-the-things/references/XXE Injection/README.md": skill_383,
-    "payloads-all-the-things/references/Zip Slip/README.md": skill_384,
-    "pentest-fuzz-skill/README.md": skill_385,
-    "pentest-fuzz-skill/SKILL.md": skill_386,
-    "pentest-fuzz-skill/deserialization/README.md": skill_387,
-    "pentest-fuzz-skill/deserialization/fuzz.txt": skill_388,
-    "pentest-fuzz-skill/deserialization/fuzzing.md": skill_389,
-    "pentest-fuzz-skill/deserialization/overview.md": skill_390,
-    "pentest-fuzz-skill/evals/evals.json": skill_391,
-    "pentest-fuzz-skill/idor/README.md": skill_392,
-    "pentest-fuzz-skill/idor/fuzz.txt": skill_393,
-    "pentest-fuzz-skill/idor/fuzzing.md": skill_394,
-    "pentest-fuzz-skill/idor/overview.md": skill_395,
-    "pentest-fuzz-skill/jwt/README.md": skill_396,
-    "pentest-fuzz-skill/jwt/fuzz.txt": skill_397,
-    "pentest-fuzz-skill/jwt/fuzzing.md": skill_398,
-    "pentest-fuzz-skill/jwt/overview.md": skill_399,
-    "pentest-fuzz-skill/lfi-rfi/README.md": skill_400,
-    "pentest-fuzz-skill/lfi-rfi/fuzz.txt": skill_401,
-    "pentest-fuzz-skill/lfi-rfi/fuzzing.md": skill_402,
-    "pentest-fuzz-skill/lfi-rfi/overview.md": skill_403,
-    "pentest-fuzz-skill/rce/README.md": skill_404,
-    "pentest-fuzz-skill/rce/fuzz.txt": skill_405,
-    "pentest-fuzz-skill/rce/fuzzing.md": skill_406,
-    "pentest-fuzz-skill/rce/overview.md": skill_407,
-    "pentest-fuzz-skill/sqli/README.md": skill_408,
-    "pentest-fuzz-skill/sqli/fuzz.txt": skill_409,
-    "pentest-fuzz-skill/sqli/fuzzing.md": skill_410,
-    "pentest-fuzz-skill/sqli/overview.md": skill_411,
-    "pentest-fuzz-skill/ssrf/README.md": skill_412,
-    "pentest-fuzz-skill/ssrf/fuzz.txt": skill_413,
-    "pentest-fuzz-skill/ssrf/fuzzing.md": skill_414,
-    "pentest-fuzz-skill/ssrf/overview.md": skill_415,
-    "pentest-fuzz-skill/ssti/README.md": skill_416,
-    "pentest-fuzz-skill/ssti/fuzz.txt": skill_417,
-    "pentest-fuzz-skill/ssti/fuzzing.md": skill_418,
-    "pentest-fuzz-skill/ssti/overview.md": skill_419,
-    "pentest-fuzz-skill/xss/README.md": skill_420,
-    "pentest-fuzz-skill/xss/fuzz.txt": skill_421,
-    "pentest-fuzz-skill/xss/fuzzing.md": skill_422,
-    "pentest-fuzz-skill/xss/overview.md": skill_423,
-    "pentest-fuzz-skill/xxe/README.md": skill_424,
-    "pentest-fuzz-skill/xxe/fuzz.txt": skill_425,
-    "pentest-fuzz-skill/xxe/fuzzing.md": skill_426,
-    "pentest-fuzz-skill/xxe/overview.md": skill_427,
-    "pentest-playbook/SKILL.md": skill_428,
-    "pentest-playbook/references/captcha-bypass.md": skill_429,
-    "pentest-playbook/references/java-deserialization.md": skill_430,
-    "pentest-playbook/references/method-catalog.md": skill_431,
-    "pentest-playbook/references/proxy-pool.md": skill_432,
-    "pentest-playbook/references/waf-bypass.md": skill_433,
-    "php-payload-builder/SKILL.md": skill_434,
-    "recon/SKILL.md": skill_435,
-    "recon/references/vuln-class-matrix.md": skill_436,
-    "redis-webroot-rce/SKILL.md": skill_437,
-    "remote-cmd-execution/SKILL.md": skill_438,
-    "ssrf-server-side-request-forgery/SCENARIOS.md": skill_439,
-    "ssrf-server-side-request-forgery/SKILL.md": skill_440,
-    "ssrf-server-side-request-forgery/references/cloud-metadata.md": skill_441,
-    "ssrf-server-side-request-forgery/references/confirmation-methodology.md": skill_442,
-    "ssrf-server-side-request-forgery/references/internal-service-exploitation.md": skill_443,
-    "ssrf-server-side-request-forgery/references/ip-bypass.md": skill_444,
-    "ssrf-server-side-request-forgery/references/url-scheme-attacks.md": skill_445,
-    "targeted-pentest/SKILL.md": skill_446,
-    "targeted-pentest/references/auth-and-access.md": skill_447,
-    "targeted-pentest/references/auth-infra.md": skill_448,
-    "targeted-pentest/references/auth-jwt.md": skill_449,
-    "targeted-pentest/references/client-side-advanced.md": skill_450,
-    "targeted-pentest/references/client-side.md": skill_451,
-    "targeted-pentest/references/cves.md": skill_452,
-    "targeted-pentest/references/field-notes.md": skill_453,
-    "targeted-pentest/references/node-and-prototype.md": skill_454,
-    "targeted-pentest/references/server-side-advanced-2.md": skill_455,
-    "targeted-pentest/references/server-side-advanced.md": skill_456,
-    "targeted-pentest/references/server-side-deser.md": skill_457,
-    "targeted-pentest/references/server-side-exec-2.md": skill_458,
-    "targeted-pentest/references/server-side-exec.md": skill_459,
-    "targeted-pentest/references/server-side.md": skill_460,
-    "targeted-pentest/references/sql-injection.md": skill_461,
-    "tch-headless-skill/SKILL.md": skill_462,
-    "tch-headless-skill/evals/evals.json": skill_463,
-    "vuln-mining-workflow/SKILL.md": skill_464,
+    "cors-cross-origin-misconfiguration/SKILL.md": skill_24,
+    "cors-cross-origin-misconfiguration/references/bypass-cases.md": skill_25,
+    "deserialization-exploit/SKILL.md": skill_26,
+    "evasion-workflow/SKILL.md": skill_27,
+    "ffuf-skill/SKILL.md": skill_28,
+    "ffuf-skill/references/ffuf-web-params.md": skill_29,
+    "file-upload-to-rce/SKILL.md": skill_30,
+    "file-upload-to-rce/references/bypass-techniques.md": skill_31,
+    "file-upload-to-rce/references/war-deploy.md": skill_32,
+    "fuzz-dicts-navigator/README.md": skill_33,
+    "fuzz-dicts-navigator/SKILL.md": skill_34,
+    "fuzz-dicts-navigator/XXEDicts/README.MD": skill_35,
+    "fuzz-dicts-navigator/apiDict/api.txt": skill_36,
+    "fuzz-dicts-navigator/ctfDict/ctf-wscan/README.md": skill_37,
+    "fuzz-dicts-navigator/ctfDict/ctf-wscan/dict/default.txt": skill_38,
+    "fuzz-dicts-navigator/ctfDict/ctf-wscan/dict/ext.txt": skill_39,
+    "fuzz-dicts-navigator/ctfDict/ctf.txt": skill_40,
+    "fuzz-dicts-navigator/directoryDicts/Filenames_or_Directories_All.txt": skill_41,
+    "fuzz-dicts-navigator/directoryDicts/admin变种.txt": skill_42,
+    "fuzz-dicts-navigator/directoryDicts/asp/top30000.txt": skill_43,
+    "fuzz-dicts-navigator/directoryDicts/dicc.txt": skill_44,
+    "fuzz-dicts-navigator/directoryDicts/en_dirctories_all.txt": skill_45,
+    "fuzz-dicts-navigator/directoryDicts/fileName10000.txt": skill_46,
+    "fuzz-dicts-navigator/directoryDicts/jsp/top100.txt": skill_47,
+    "fuzz-dicts-navigator/directoryDicts/php/phpFileName.txt": skill_48,
+    "fuzz-dicts-navigator/directoryDicts/php/top3000.txt": skill_49,
+    "fuzz-dicts-navigator/directoryDicts/top7000.txt": skill_50,
+    "fuzz-dicts-navigator/directoryDicts/vulns.txt": skill_51,
+    "fuzz-dicts-navigator/directoryDicts/vuls/LDAP.txt": skill_52,
+    "fuzz-dicts-navigator/directoryDicts/vuls/Traversal.txt": skill_53,
+    "fuzz-dicts-navigator/directoryDicts/vuls/XML.txt": skill_54,
+    "fuzz-dicts-navigator/directoryDicts/vuls/XXEExploit.txt": skill_55,
+    "fuzz-dicts-navigator/directoryDicts/vuls/all.txt": skill_56,
+    "fuzz-dicts-navigator/directoryDicts/vuls/apache.txt": skill_57,
+    "fuzz-dicts-navigator/directoryDicts/vuls/cgis.txt": skill_58,
+    "fuzz-dicts-navigator/directoryDicts/vuls/coldfusion.txt": skill_59,
+    "fuzz-dicts-navigator/directoryDicts/vuls/domino.txt": skill_60,
+    "fuzz-dicts-navigator/directoryDicts/vuls/fatwire.txt": skill_61,
+    "fuzz-dicts-navigator/directoryDicts/vuls/fatwire_pagenames.txt": skill_62,
+    "fuzz-dicts-navigator/directoryDicts/vuls/frontpage.txt": skill_63,
+    "fuzz-dicts-navigator/directoryDicts/vuls/iis.txt": skill_64,
+    "fuzz-dicts-navigator/directoryDicts/vuls/iplanet.txt": skill_65,
+    "fuzz-dicts-navigator/directoryDicts/vuls/jrun.txt": skill_66,
+    "fuzz-dicts-navigator/directoryDicts/vuls/netware.txt": skill_67,
+    "fuzz-dicts-navigator/directoryDicts/vuls/oracle9i.txt": skill_68,
+    "fuzz-dicts-navigator/directoryDicts/vuls/sharepoint.txt": skill_69,
+    "fuzz-dicts-navigator/directoryDicts/vuls/sunas.txt": skill_70,
+    "fuzz-dicts-navigator/directoryDicts/vuls/tests.txt": skill_71,
+    "fuzz-dicts-navigator/directoryDicts/vuls/tomcat.txt": skill_72,
+    "fuzz-dicts-navigator/directoryDicts/vuls/vignette.txt": skill_73,
+    "fuzz-dicts-navigator/directoryDicts/vuls/weblogic.txt": skill_74,
+    "fuzz-dicts-navigator/directoryDicts/vuls/websphere.txt": skill_75,
+    "fuzz-dicts-navigator/easyXssPayload/README.md": skill_76,
+    "fuzz-dicts-navigator/easyXssPayload/burpXssPayload.txt": skill_77,
+    "fuzz-dicts-navigator/easyXssPayload/easyXssPayload.txt": skill_78,
+    "fuzz-dicts-navigator/easyXssPayload/markdown-xss-payload.txt": skill_79,
+    "fuzz-dicts-navigator/evals/evals.json": skill_80,
+    "fuzz-dicts-navigator/images/README.MD": skill_81,
+    "fuzz-dicts-navigator/js/jsFileDict.txt": skill_82,
+    "fuzz-dicts-navigator/lotDict/acount.txt": skill_83,
+    "fuzz-dicts-navigator/lotDict/password.txt": skill_84,
+    "fuzz-dicts-navigator/paramDict/AllParam.txt": skill_85,
+    "fuzz-dicts-navigator/paramDict/Arjun/CHANGELOG.md": skill_86,
+    "fuzz-dicts-navigator/paramDict/Arjun/README.md": skill_87,
+    "fuzz-dicts-navigator/paramDict/Arjun/db/params.txt": skill_88,
+    "fuzz-dicts-navigator/paramDict/burp.txt": skill_89,
+    "fuzz-dicts-navigator/paramDict/dir.txt": skill_90,
+    "fuzz-dicts-navigator/paramDict/js.txt": skill_91,
+    "fuzz-dicts-navigator/paramDict/parameter.txt": skill_92,
+    "fuzz-dicts-navigator/paramDict/php.txt": skill_93,
+    "fuzz-dicts-navigator/paramDict/vars.txt": skill_94,
+    "fuzz-dicts-navigator/passwordDict/Middleware/axis.txt": skill_95,
+    "fuzz-dicts-navigator/passwordDict/Middleware/tomcat-pass.txt": skill_96,
+    "fuzz-dicts-navigator/passwordDict/Middleware/tomcat-user.txt": skill_97,
+    "fuzz-dicts-navigator/passwordDict/Middleware/weblogic.txt": skill_98,
+    "fuzz-dicts-navigator/passwordDict/Middleware/zabbix.txt": skill_99,
+    "fuzz-dicts-navigator/passwordDict/README.MD": skill_100,
+    "fuzz-dicts-navigator/passwordDict/RW_Password/README.md": skill_101,
+    "fuzz-dicts-navigator/passwordDict/RW_Password/四个条件至少满足三个的6位数密码107965条.txt": skill_102,
+    "fuzz-dicts-navigator/passwordDict/RW_Password/四个条件至少满足三个的8位数密码91286条.txt": skill_103,
+    "fuzz-dicts-navigator/passwordDict/RW_Password/数字和字母同时存在的6位数密码76905条.txt": skill_104,
+    "fuzz-dicts-navigator/passwordDict/RW_Password/数字和字母同时存在的8位数密码60850条.txt": skill_105,
+    "fuzz-dicts-navigator/passwordDict/RW_Password/符合四个条件的6位数密码1633条.txt": skill_106,
+    "fuzz-dicts-navigator/passwordDict/RW_Password/符合四个条件的8位数密码1420条.txt": skill_107,
+    "fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字不能有三个相同的字符和特殊符号的6位数密码76905条.txt": skill_108,
+    "fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字不能有三个相同的字符和特殊符号的8位数密码60850条.txt": skill_109,
+    "fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字的6位数密码75945条.txt": skill_110,
+    "fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个大写字母一个小写字母一个数字的8位数密码59995条.txt": skill_111,
+    "fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个字母一个数字一个特殊符号的6位数密码27566条.txt": skill_112,
+    "fuzz-dicts-navigator/passwordDict/RW_Password/至少存在一个字母一个数字一个特殊符号的8位数密码26860条.txt": skill_113,
+    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ftp/init.txt": skill_114,
+    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ftp弱口令/ftp-pass.txt": skill_115,
+    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ftp弱口令/ftp-user.txt": skill_116,
+    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/mstsc远程弱口令/3389.txt": skill_117,
+    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/mysql弱口令/mysql-pass.txt": skill_118,
+    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/mysql弱口令/mysql-user.txt": skill_119,
+    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ssh弱口令/ssh-pass.txt": skill_120,
+    "fuzz-dicts-navigator/passwordDict/ServiceWeakPass/ssh弱口令/ssh-user.txt": skill_121,
+    "fuzz-dicts-navigator/passwordDict/birth.txt": skill_122,
+    "fuzz-dicts-navigator/passwordDict/top1000.txt": skill_123,
+    "fuzz-dicts-navigator/passwordDict/top19576.txt": skill_124,
+    "fuzz-dicts-navigator/passwordDict/top3000.txt": skill_125,
+    "fuzz-dicts-navigator/passwordDict/top500.txt": skill_126,
+    "fuzz-dicts-navigator/passwordDict/top6000.txt": skill_127,
+    "fuzz-dicts-navigator/passwordDict/webshell-pass.txt": skill_128,
+    "fuzz-dicts-navigator/passwordDict/wifi_top2000_passwd.txt": skill_129,
+    "fuzz-dicts-navigator/passwordDict/某集团下发的弱口令字典.txt": skill_130,
+    "fuzz-dicts-navigator/passwordDict/路由器默认密码.txt": skill_131,
+    "fuzz-dicts-navigator/rcePayloads/GhostScript-Rce.txt": skill_132,
+    "fuzz-dicts-navigator/rcePayloads/Imagemagick-rce.txt": skill_133,
+    "fuzz-dicts-navigator/rcePayloads/RCE-filter-and-WAF-Bypass.txt": skill_134,
+    "fuzz-dicts-navigator/rcePayloads/README.md": skill_135,
+    "fuzz-dicts-navigator/rcePayloads/Top-46-RCE-Parameters.txt": skill_136,
+    "fuzz-dicts-navigator/rcePayloads/Unix-Commond-Inject-Payload-List.txt": skill_137,
+    "fuzz-dicts-navigator/rcePayloads/Windows-Commond-Inject-Payload-List.txt": skill_138,
+    "fuzz-dicts-navigator/rcePayloads/rce-when-all-dangerous-characters-are-escaped.txt": skill_139,
+    "fuzz-dicts-navigator/references/navigation.md": skill_140,
+    "fuzz-dicts-navigator/references/tool-playbooks.md": skill_141,
+    "fuzz-dicts-navigator/routerDicts/README.md": skill_142,
+    "fuzz-dicts-navigator/routerDicts/pass.txt": skill_143,
+    "fuzz-dicts-navigator/spring/spring-configuration-metadata.txt": skill_144,
+    "fuzz-dicts-navigator/sqlDict/sql.txt": skill_145,
+    "fuzz-dicts-navigator/ssrfDicts/aix_etc.txt": skill_146,
+    "fuzz-dicts-navigator/ssrfDicts/centsOS_etc.txt": skill_147,
+    "fuzz-dicts-navigator/ssrfDicts/config.txt": skill_148,
+    "fuzz-dicts-navigator/ssrfDicts/lfi-scanner.txt": skill_149,
+    "fuzz-dicts-navigator/ssrfDicts/linux常见路径.txt": skill_150,
+    "fuzz-dicts-navigator/ssrfDicts/log.txt": skill_151,
+    "fuzz-dicts-navigator/ssrfDicts/proc.txt": skill_152,
+    "fuzz-dicts-navigator/ssrfDicts/ssrf.txt": skill_153,
+    "fuzz-dicts-navigator/subdomainDicts/dic1.txt": skill_154,
+    "fuzz-dicts-navigator/subdomainDicts/main.txt": skill_155,
+    "fuzz-dicts-navigator/uploadFileExtDicts/all_upload_fuzz.txt": skill_156,
+    "fuzz-dicts-navigator/uploadFileExtDicts/apache_upload_fuzz.txt": skill_157,
+    "fuzz-dicts-navigator/uploadFileExtDicts/asp_upload_fuzz.txt": skill_158,
+    "fuzz-dicts-navigator/uploadFileExtDicts/iis_upload_fuzz.txt": skill_159,
+    "fuzz-dicts-navigator/uploadFileExtDicts/jsp_upload_fuzz.txt": skill_160,
+    "fuzz-dicts-navigator/uploadFileExtDicts/linux_upload_fuzz.txt": skill_161,
+    "fuzz-dicts-navigator/uploadFileExtDicts/php_upload_fuzz.txt": skill_162,
+    "fuzz-dicts-navigator/uploadFileExtDicts/tomcat_upload_fuzz.txt": skill_163,
+    "fuzz-dicts-navigator/uploadFileExtDicts/win_upload_fuzz.txt": skill_164,
+    "fuzz-dicts-navigator/userNameDict/ChinaUserName.txt": skill_165,
+    "fuzz-dicts-navigator/userNameDict/test-phone.txt": skill_166,
+    "fuzz-dicts-navigator/userNameDict/top300_lastname.txt": skill_167,
+    "fuzz-dicts-navigator/userNameDict/top500.txt": skill_168,
+    "fuzz-dicts-navigator/userNameDict/user.txt": skill_169,
+    "fuzz-dicts-navigator/userNameDict/中文姓名(简写、全拼).txt": skill_170,
+    "fuzz-dicts-navigator/userNameDict/常用用户名.txt": skill_171,
+    "http-request-smuggling/SKILL.md": skill_172,
+    "http-request-smuggling/references/exploitation.md": skill_173,
+    "http-request-smuggling/references/variant-detection.md": skill_174,
+    "intranet-pentest/SKILL.md": skill_175,
+    "intranet-pentest/references/cloud-native.md": skill_176,
+    "intranet-pentest/references/domain.md": skill_177,
+    "intranet-pentest/references/linux.md": skill_178,
+    "intranet-pentest/references/nps-api-template.md": skill_179,
+    "intranet-pentest/references/privilege-and-cred-sop.md": skill_180,
+    "intranet-pentest/references/redis-playbook.md": skill_181,
+    "intranet-pentest/references/windows.md": skill_182,
+    "jwt-oauth-token-attacks/SKILL.md": skill_183,
+    "jwt-oauth-token-attacks/references/jwt-attacks.md": skill_184,
+    "jwt-oauth-token-attacks/references/oauth-attacks.md": skill_185,
+    "jwt-oauth-token-attacks/references/token-leakage.md": skill_186,
+    "jwt-tool-skill/SKILL.md": skill_187,
+    "jwt-tool-skill/evals/evals.json": skill_188,
+    "jwt-tool-skill/references/command-recipes.md": skill_189,
+    "known-product-exploit/SKILL.md": skill_190,
+    "nps-operator/SKILL.md": skill_191,
+    "nps-operator/references/nps-tunnel-api.md": skill_192,
+    "nuclei-skill/SKILL.md": skill_193,
+    "nuclei-skill/evals/evals.json": skill_194,
+    "nuclei-skill/references/custom-templates.md": skill_195,
+    "nuclei-skill/references/scan-workflows.md": skill_196,
+    "nuclei-skill/references/tuning-and-output.md": skill_197,
+    "oauth-oidc-misconfiguration/SKILL.md": skill_198,
+    "oauth-oidc-misconfiguration/references/redirect-bypass.md": skill_199,
+    "oauth-oidc-misconfiguration/references/token-abuse.md": skill_200,
+    "payload-research/SKILL.md": skill_201,
+    "payloads-all-the-things/SKILL.md": skill_202,
+    "payloads-all-the-things/references/API Key Leaks/Files/MachineKeys.txt": skill_203,
+    "payloads-all-the-things/references/API Key Leaks/IIS-Machine-Keys.md": skill_204,
+    "payloads-all-the-things/references/API Key Leaks/README.md": skill_205,
+    "payloads-all-the-things/references/Account Takeover/README.md": skill_206,
+    "payloads-all-the-things/references/Account Takeover/mfa-bypass.md": skill_207,
+    "payloads-all-the-things/references/Brute Force Rate Limit/README.md": skill_208,
+    "payloads-all-the-things/references/Business Logic Errors/README.md": skill_209,
+    "payloads-all-the-things/references/CORS Misconfiguration/README.md": skill_210,
+    "payloads-all-the-things/references/CRLF Injection/Files/crlfinjection.txt": skill_211,
+    "payloads-all-the-things/references/CRLF Injection/README.md": skill_212,
+    "payloads-all-the-things/references/CSS Injection/README.md": skill_213,
+    "payloads-all-the-things/references/CSV Injection/README.md": skill_214,
+    "payloads-all-the-things/references/CVE Exploits/Log4Shell.md": skill_215,
+    "payloads-all-the-things/references/CVE Exploits/README.md": skill_216,
+    "payloads-all-the-things/references/Clickjacking/README.md": skill_217,
+    "payloads-all-the-things/references/Client Side Path Traversal/README.md": skill_218,
+    "payloads-all-the-things/references/Command Injection/Intruder/command-execution-unix.txt": skill_219,
+    "payloads-all-the-things/references/Command Injection/Intruder/command_exec.txt": skill_220,
+    "payloads-all-the-things/references/Command Injection/README.md": skill_221,
+    "payloads-all-the-things/references/Cross-Site Request Forgery/README.md": skill_222,
+    "payloads-all-the-things/references/DNS Rebinding/README.md": skill_223,
+    "payloads-all-the-things/references/DOM Clobbering/README.md": skill_224,
+    "payloads-all-the-things/references/Denial of Service/README.md": skill_225,
+    "payloads-all-the-things/references/Dependency Confusion/README.md": skill_226,
+    "payloads-all-the-things/references/Directory Traversal/Intruder/deep_traversal.txt": skill_227,
+    "payloads-all-the-things/references/Directory Traversal/Intruder/directory_traversal.txt": skill_228,
+    "payloads-all-the-things/references/Directory Traversal/Intruder/dotdotpwn.txt": skill_229,
+    "payloads-all-the-things/references/Directory Traversal/Intruder/traversals-8-deep-exotic-encoding.txt": skill_230,
+    "payloads-all-the-things/references/Directory Traversal/README.md": skill_231,
+    "payloads-all-the-things/references/Encoding Transformations/README.md": skill_232,
+    "payloads-all-the-things/references/External Variable Modification/README.md": skill_233,
+    "payloads-all-the-things/references/File Inclusion/Intruders/BSD-files.txt": skill_234,
+    "payloads-all-the-things/references/File Inclusion/Intruders/JHADDIX_LFI.txt": skill_235,
+    "payloads-all-the-things/references/File Inclusion/Intruders/LFI-FD-check.txt": skill_236,
+    "payloads-all-the-things/references/File Inclusion/Intruders/LFI-WindowsFileCheck.txt": skill_237,
+    "payloads-all-the-things/references/File Inclusion/Intruders/Linux-files.txt": skill_238,
+    "payloads-all-the-things/references/File Inclusion/Intruders/List_Of_File_To_Include.txt": skill_239,
+    "payloads-all-the-things/references/File Inclusion/Intruders/List_Of_File_To_Include_NullByteAdded.txt": skill_240,
+    "payloads-all-the-things/references/File Inclusion/Intruders/Mac-files.txt": skill_241,
+    "payloads-all-the-things/references/File Inclusion/Intruders/Traversal.txt": skill_242,
+    "payloads-all-the-things/references/File Inclusion/Intruders/Web-files.txt": skill_243,
+    "payloads-all-the-things/references/File Inclusion/Intruders/Windows-files.txt": skill_244,
+    "payloads-all-the-things/references/File Inclusion/Intruders/dot-slash-PathTraversal_and_LFI_pairing.txt": skill_245,
+    "payloads-all-the-things/references/File Inclusion/Intruders/php-filter-iconv.txt": skill_246,
+    "payloads-all-the-things/references/File Inclusion/Intruders/simple-check.txt": skill_247,
+    "payloads-all-the-things/references/File Inclusion/LFI-to-RCE.md": skill_248,
+    "payloads-all-the-things/references/File Inclusion/README.md": skill_249,
+    "payloads-all-the-things/references/File Inclusion/Wrappers.md": skill_250,
+    "payloads-all-the-things/references/Google Web Toolkit/README.md": skill_251,
+    "payloads-all-the-things/references/GraphQL Injection/README.md": skill_252,
+    "payloads-all-the-things/references/HTTP Parameter Pollution/README.md": skill_253,
+    "payloads-all-the-things/references/Hidden Parameters/README.md": skill_254,
+    "payloads-all-the-things/references/Insecure Deserialization/DotNET.md": skill_255,
+    "payloads-all-the-things/references/Insecure Deserialization/Files/ruby-serialize.yaml": skill_256,
+    "payloads-all-the-things/references/Insecure Deserialization/Java.md": skill_257,
+    "payloads-all-the-things/references/Insecure Deserialization/Node.md": skill_258,
+    "payloads-all-the-things/references/Insecure Deserialization/PHP.md": skill_259,
+    "payloads-all-the-things/references/Insecure Deserialization/Python.md": skill_260,
+    "payloads-all-the-things/references/Insecure Deserialization/README.md": skill_261,
+    "payloads-all-the-things/references/Insecure Deserialization/Ruby.md": skill_262,
+    "payloads-all-the-things/references/Insecure Direct Object References/README.md": skill_263,
+    "payloads-all-the-things/references/Insecure Management Interface/Intruder/springboot_actuator.txt": skill_264,
+    "payloads-all-the-things/references/Insecure Management Interface/README.md": skill_265,
+    "payloads-all-the-things/references/Insecure Randomness/README.md": skill_266,
+    "payloads-all-the-things/references/JSON Web Token/README.md": skill_267,
+    "payloads-all-the-things/references/Java RMI/README.md": skill_268,
+    "payloads-all-the-things/references/LDAP Injection/Intruder/LDAP_FUZZ.txt": skill_269,
+    "payloads-all-the-things/references/LDAP Injection/Intruder/LDAP_FUZZ_SMALL.txt": skill_270,
+    "payloads-all-the-things/references/LDAP Injection/Intruder/LDAP_attributes.txt": skill_271,
+    "payloads-all-the-things/references/LDAP Injection/README.md": skill_272,
+    "payloads-all-the-things/references/LaTeX Injection/README.md": skill_273,
+    "payloads-all-the-things/references/Mass Assignment/README.md": skill_274,
+    "payloads-all-the-things/references/Methodology and Resources/Active Directory Attack.md": skill_275,
+    "payloads-all-the-things/references/Methodology and Resources/Bind Shell Cheatsheet.md": skill_276,
+    "payloads-all-the-things/references/Methodology and Resources/Cloud - AWS Pentest.md": skill_277,
+    "payloads-all-the-things/references/Methodology and Resources/Cloud - Azure Pentest.md": skill_278,
+    "payloads-all-the-things/references/Methodology and Resources/Cobalt Strike - Cheatsheet.md": skill_279,
+    "payloads-all-the-things/references/Methodology and Resources/Container - Docker Pentest.md": skill_280,
+    "payloads-all-the-things/references/Methodology and Resources/Container - Kubernetes Pentest.md": skill_281,
+    "payloads-all-the-things/references/Methodology and Resources/Escape Breakout.md": skill_282,
+    "payloads-all-the-things/references/Methodology and Resources/HTML Smuggling.md": skill_283,
+    "payloads-all-the-things/references/Methodology and Resources/Hash Cracking.md": skill_284,
+    "payloads-all-the-things/references/Methodology and Resources/Initial Access.md": skill_285,
+    "payloads-all-the-things/references/Methodology and Resources/Linux - Evasion.md": skill_286,
+    "payloads-all-the-things/references/Methodology and Resources/Linux - Persistence.md": skill_287,
+    "payloads-all-the-things/references/Methodology and Resources/Linux - Privilege Escalation.md": skill_288,
+    "payloads-all-the-things/references/Methodology and Resources/MSSQL Server - Cheatsheet.md": skill_289,
+    "payloads-all-the-things/references/Methodology and Resources/Metasploit - Cheatsheet.md": skill_290,
+    "payloads-all-the-things/references/Methodology and Resources/Methodology and enumeration.md": skill_291,
+    "payloads-all-the-things/references/Methodology and Resources/Network Discovery.md": skill_292,
+    "payloads-all-the-things/references/Methodology and Resources/Network Pivoting Techniques.md": skill_293,
+    "payloads-all-the-things/references/Methodology and Resources/Office - Attacks.md": skill_294,
+    "payloads-all-the-things/references/Methodology and Resources/Powershell - Cheatsheet.md": skill_295,
+    "payloads-all-the-things/references/Methodology and Resources/Reverse Shell Cheatsheet.md": skill_296,
+    "payloads-all-the-things/references/Methodology and Resources/Source Code Management.md": skill_297,
+    "payloads-all-the-things/references/Methodology and Resources/Vulnerability Reports.md": skill_298,
+    "payloads-all-the-things/references/Methodology and Resources/Web Attack Surface.md": skill_299,
+    "payloads-all-the-things/references/Methodology and Resources/Windows - AMSI Bypass.md": skill_300,
+    "payloads-all-the-things/references/Methodology and Resources/Windows - DPAPI.md": skill_301,
+    "payloads-all-the-things/references/Methodology and Resources/Windows - Defenses.md": skill_302,
+    "payloads-all-the-things/references/Methodology and Resources/Windows - Download and Execute.md": skill_303,
+    "payloads-all-the-things/references/Methodology and Resources/Windows - Mimikatz.md": skill_304,
+    "payloads-all-the-things/references/Methodology and Resources/Windows - Persistence.md": skill_305,
+    "payloads-all-the-things/references/Methodology and Resources/Windows - Privilege Escalation.md": skill_306,
+    "payloads-all-the-things/references/Methodology and Resources/Windows - Using credentials.md": skill_307,
+    "payloads-all-the-things/references/NoSQL Injection/Intruder/MongoDB.txt": skill_308,
+    "payloads-all-the-things/references/NoSQL Injection/Intruder/NoSQL.txt": skill_309,
+    "payloads-all-the-things/references/NoSQL Injection/README.md": skill_310,
+    "payloads-all-the-things/references/OAuth Misconfiguration/README.md": skill_311,
+    "payloads-all-the-things/references/ORM Leak/README.md": skill_312,
+    "payloads-all-the-things/references/Open Redirect/Intruder/Open-Redirect-payloads.txt": skill_313,
+    "payloads-all-the-things/references/Open Redirect/Intruder/open_redirect_wordlist.txt": skill_314,
+    "payloads-all-the-things/references/Open Redirect/Intruder/openredirects.txt": skill_315,
+    "payloads-all-the-things/references/Open Redirect/README.md": skill_316,
+    "payloads-all-the-things/references/Prototype Pollution/README.md": skill_317,
+    "payloads-all-the-things/references/Race Condition/README.md": skill_318,
+    "payloads-all-the-things/references/Regular Expression/README.md": skill_319,
+    "payloads-all-the-things/references/Request Smuggling/README.md": skill_320,
+    "payloads-all-the-things/references/Reverse Proxy Misconfigurations/README.md": skill_321,
+    "payloads-all-the-things/references/SAML Injection/README.md": skill_322,
+    "payloads-all-the-things/references/SQL Injection/BigQuery Injection.md": skill_323,
+    "payloads-all-the-things/references/SQL Injection/Cassandra Injection.md": skill_324,
+    "payloads-all-the-things/references/SQL Injection/DB2 Injection.md": skill_325,
+    "payloads-all-the-things/references/SQL Injection/Intruder/Auth_Bypass.txt": skill_326,
+    "payloads-all-the-things/references/SQL Injection/Intruder/Auth_Bypass2.txt": skill_327,
+    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MSSQL-WHERE_Time.txt": skill_328,
+    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MSSQL.txt": skill_329,
+    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MSSQL_Enumeration.txt": skill_330,
+    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MYSQL.txt": skill_331,
+    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MySQL-WHERE_Time.txt": skill_332,
+    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_MySQL_ReadLocalFiles.txt": skill_333,
+    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_Oracle.txt": skill_334,
+    "payloads-all-the-things/references/SQL Injection/Intruder/FUZZDB_Postgres_Enumeration.txt": skill_335,
+    "payloads-all-the-things/references/SQL Injection/Intruder/Generic_ErrorBased.txt": skill_336,
+    "payloads-all-the-things/references/SQL Injection/Intruder/Generic_Fuzz.txt": skill_337,
+    "payloads-all-the-things/references/SQL Injection/Intruder/Generic_TimeBased.txt": skill_338,
+    "payloads-all-the-things/references/SQL Injection/Intruder/Generic_UnionSelect.txt": skill_339,
+    "payloads-all-the-things/references/SQL Injection/Intruder/SQLi_Polyglots.txt": skill_340,
+    "payloads-all-the-things/references/SQL Injection/MSSQL Injection.md": skill_341,
+    "payloads-all-the-things/references/SQL Injection/MySQL Injection.md": skill_342,
+    "payloads-all-the-things/references/SQL Injection/OracleSQL Injection.md": skill_343,
+    "payloads-all-the-things/references/SQL Injection/PostgreSQL Injection.md": skill_344,
+    "payloads-all-the-things/references/SQL Injection/README.md": skill_345,
+    "payloads-all-the-things/references/SQL Injection/SQLite Injection.md": skill_346,
+    "payloads-all-the-things/references/SQL Injection/SQLmap.md": skill_347,
+    "payloads-all-the-things/references/Server Side Include Injection/Files/ssi_esi.txt": skill_348,
+    "payloads-all-the-things/references/Server Side Include Injection/README.md": skill_349,
+    "payloads-all-the-things/references/Server Side Request Forgery/README.md": skill_350,
+    "payloads-all-the-things/references/Server Side Request Forgery/SSRF-Advanced-Exploitation.md": skill_351,
+    "payloads-all-the-things/references/Server Side Request Forgery/SSRF-Cloud-Instances.md": skill_352,
+    "payloads-all-the-things/references/Server Side Template Injection/ASP.md": skill_353,
+    "payloads-all-the-things/references/Server Side Template Injection/Elixir.md": skill_354,
+    "payloads-all-the-things/references/Server Side Template Injection/Java.md": skill_355,
+    "payloads-all-the-things/references/Server Side Template Injection/JavaScript.md": skill_356,
+    "payloads-all-the-things/references/Server Side Template Injection/PHP.md": skill_357,
+    "payloads-all-the-things/references/Server Side Template Injection/Python.md": skill_358,
+    "payloads-all-the-things/references/Server Side Template Injection/README.md": skill_359,
+    "payloads-all-the-things/references/Server Side Template Injection/Ruby.md": skill_360,
+    "payloads-all-the-things/references/Tabnabbing/README.md": skill_361,
+    "payloads-all-the-things/references/Type Juggling/README.md": skill_362,
+    "payloads-all-the-things/references/Upload Insecure Files/CVE ZIP Symbolic Link/generate.sh": skill_363,
+    "payloads-all-the-things/references/Upload Insecure Files/Configuration Apache .htaccess/README.md": skill_364,
+    "payloads-all-the-things/references/Upload Insecure Files/EICAR/eicar.txt": skill_365,
+    "payloads-all-the-things/references/Upload Insecure Files/README.md": skill_366,
+    "payloads-all-the-things/references/Virtual Hosts/README.md": skill_367,
+    "payloads-all-the-things/references/Web Cache Deception/Intruders/param_miner_lowercase_headers.txt": skill_368,
+    "payloads-all-the-things/references/Web Cache Deception/README.md": skill_369,
+    "payloads-all-the-things/references/Web Sockets/README.md": skill_370,
+    "payloads-all-the-things/references/XPATH Injection/README.md": skill_371,
+    "payloads-all-the-things/references/XS-Leak/README.md": skill_372,
+    "payloads-all-the-things/references/XSLT Injection/README.md": skill_373,
+    "payloads-all-the-things/references/XSS Injection/1 - XSS Filter Bypass.md": skill_374,
+    "payloads-all-the-things/references/XSS Injection/2 - XSS Polyglot.md": skill_375,
+    "payloads-all-the-things/references/XSS Injection/3 - XSS Common WAF Bypass.md": skill_376,
+    "payloads-all-the-things/references/XSS Injection/4 - CSP Bypass.md": skill_377,
+    "payloads-all-the-things/references/XSS Injection/5 - XSS in Angular.md": skill_378,
+    "payloads-all-the-things/references/XSS Injection/Intruders/0xcela_event_handlers.txt": skill_379,
+    "payloads-all-the-things/references/XSS Injection/Intruders/BRUTELOGIC-XSS-JS.txt": skill_380,
+    "payloads-all-the-things/references/XSS Injection/Intruders/BRUTELOGIC-XSS-STRINGS.txt": skill_381,
+    "payloads-all-the-things/references/XSS Injection/Intruders/IntrudersXSS.txt": skill_382,
+    "payloads-all-the-things/references/XSS Injection/Intruders/JHADDIX_XSS.txt": skill_383,
+    "payloads-all-the-things/references/XSS Injection/Intruders/MarioXSSVectors.txt": skill_384,
+    "payloads-all-the-things/references/XSS Injection/Intruders/RSNAKE_XSS.txt": skill_385,
+    "payloads-all-the-things/references/XSS Injection/Intruders/XSSDetection.txt": skill_386,
+    "payloads-all-the-things/references/XSS Injection/Intruders/XSS_Polyglots.txt": skill_387,
+    "payloads-all-the-things/references/XSS Injection/Intruders/jsonp_endpoint.txt": skill_388,
+    "payloads-all-the-things/references/XSS Injection/Intruders/port_swigger_xss_cheatsheet_event_handlers.txt": skill_389,
+    "payloads-all-the-things/references/XSS Injection/Intruders/xss_alert.txt": skill_390,
+    "payloads-all-the-things/references/XSS Injection/Intruders/xss_alert_identifiable.txt": skill_391,
+    "payloads-all-the-things/references/XSS Injection/Intruders/xss_payloads_quick.txt": skill_392,
+    "payloads-all-the-things/references/XSS Injection/Intruders/xss_swf_fuzz.txt": skill_393,
+    "payloads-all-the-things/references/XSS Injection/README.md": skill_394,
+    "payloads-all-the-things/references/XXE Injection/Intruders/XXE_Fuzzing.txt": skill_395,
+    "payloads-all-the-things/references/XXE Injection/Intruders/xml-attacks.txt": skill_396,
+    "payloads-all-the-things/references/XXE Injection/README.md": skill_397,
+    "payloads-all-the-things/references/Zip Slip/README.md": skill_398,
+    "pentest-fuzz-skill/README.md": skill_399,
+    "pentest-fuzz-skill/SKILL.md": skill_400,
+    "pentest-fuzz-skill/deserialization/README.md": skill_401,
+    "pentest-fuzz-skill/deserialization/fuzz.txt": skill_402,
+    "pentest-fuzz-skill/deserialization/fuzzing.md": skill_403,
+    "pentest-fuzz-skill/deserialization/overview.md": skill_404,
+    "pentest-fuzz-skill/evals/evals.json": skill_405,
+    "pentest-fuzz-skill/idor/README.md": skill_406,
+    "pentest-fuzz-skill/idor/fuzz.txt": skill_407,
+    "pentest-fuzz-skill/idor/fuzzing.md": skill_408,
+    "pentest-fuzz-skill/idor/overview.md": skill_409,
+    "pentest-fuzz-skill/jwt/README.md": skill_410,
+    "pentest-fuzz-skill/jwt/fuzz.txt": skill_411,
+    "pentest-fuzz-skill/jwt/fuzzing.md": skill_412,
+    "pentest-fuzz-skill/jwt/overview.md": skill_413,
+    "pentest-fuzz-skill/lfi-rfi/README.md": skill_414,
+    "pentest-fuzz-skill/lfi-rfi/fuzz.txt": skill_415,
+    "pentest-fuzz-skill/lfi-rfi/fuzzing.md": skill_416,
+    "pentest-fuzz-skill/lfi-rfi/overview.md": skill_417,
+    "pentest-fuzz-skill/rce/README.md": skill_418,
+    "pentest-fuzz-skill/rce/fuzz.txt": skill_419,
+    "pentest-fuzz-skill/rce/fuzzing.md": skill_420,
+    "pentest-fuzz-skill/rce/overview.md": skill_421,
+    "pentest-fuzz-skill/sqli/README.md": skill_422,
+    "pentest-fuzz-skill/sqli/fuzz.txt": skill_423,
+    "pentest-fuzz-skill/sqli/fuzzing.md": skill_424,
+    "pentest-fuzz-skill/sqli/overview.md": skill_425,
+    "pentest-fuzz-skill/ssrf/README.md": skill_426,
+    "pentest-fuzz-skill/ssrf/fuzz.txt": skill_427,
+    "pentest-fuzz-skill/ssrf/fuzzing.md": skill_428,
+    "pentest-fuzz-skill/ssrf/overview.md": skill_429,
+    "pentest-fuzz-skill/ssti/README.md": skill_430,
+    "pentest-fuzz-skill/ssti/fuzz.txt": skill_431,
+    "pentest-fuzz-skill/ssti/fuzzing.md": skill_432,
+    "pentest-fuzz-skill/ssti/overview.md": skill_433,
+    "pentest-fuzz-skill/xss/README.md": skill_434,
+    "pentest-fuzz-skill/xss/fuzz.txt": skill_435,
+    "pentest-fuzz-skill/xss/fuzzing.md": skill_436,
+    "pentest-fuzz-skill/xss/overview.md": skill_437,
+    "pentest-fuzz-skill/xxe/README.md": skill_438,
+    "pentest-fuzz-skill/xxe/fuzz.txt": skill_439,
+    "pentest-fuzz-skill/xxe/fuzzing.md": skill_440,
+    "pentest-fuzz-skill/xxe/overview.md": skill_441,
+    "pentest-playbook/SKILL.md": skill_442,
+    "pentest-playbook/references/captcha-bypass.md": skill_443,
+    "pentest-playbook/references/java-deserialization.md": skill_444,
+    "pentest-playbook/references/method-catalog.md": skill_445,
+    "pentest-playbook/references/proxy-pool.md": skill_446,
+    "pentest-playbook/references/waf-bypass.md": skill_447,
+    "php-payload-builder/SKILL.md": skill_448,
+    "prototype-pollution/SKILL.md": skill_449,
+    "prototype-pollution/references/client-gadgets.md": skill_450,
+    "prototype-pollution/references/server-rce.md": skill_451,
+    "recon/SKILL.md": skill_452,
+    "recon/references/vuln-class-matrix.md": skill_453,
+    "redis-webroot-rce/SKILL.md": skill_454,
+    "remote-cmd-execution/SKILL.md": skill_455,
+    "saml-sso-assertion-attacks/SKILL.md": skill_456,
+    "saml-sso-assertion-attacks/references/replay-and-relay.md": skill_457,
+    "saml-sso-assertion-attacks/references/xsw-variants.md": skill_458,
+    "sql-injection/SKILL.md": skill_459,
+    "sql-injection/references/injection-detection.md": skill_460,
+    "sql-injection/references/sqlmap-workflow.md": skill_461,
+    "ssrf-server-side-request-forgery/SCENARIOS.md": skill_462,
+    "ssrf-server-side-request-forgery/SKILL.md": skill_463,
+    "ssrf-server-side-request-forgery/references/cloud-metadata.md": skill_464,
+    "ssrf-server-side-request-forgery/references/confirmation-methodology.md": skill_465,
+    "ssrf-server-side-request-forgery/references/internal-service-exploitation.md": skill_466,
+    "ssrf-server-side-request-forgery/references/ip-bypass.md": skill_467,
+    "ssrf-server-side-request-forgery/references/url-scheme-attacks.md": skill_468,
+    "ssti-server-side-template-injection/SKILL.md": skill_469,
+    "ssti-server-side-template-injection/references/engine-fingerprint.md": skill_470,
+    "ssti-server-side-template-injection/references/sandbox-escape.md": skill_471,
+    "targeted-pentest/SKILL.md": skill_472,
+    "targeted-pentest/references/auth-and-access.md": skill_473,
+    "targeted-pentest/references/auth-infra.md": skill_474,
+    "targeted-pentest/references/auth-jwt.md": skill_475,
+    "targeted-pentest/references/client-side-advanced.md": skill_476,
+    "targeted-pentest/references/client-side.md": skill_477,
+    "targeted-pentest/references/cves.md": skill_478,
+    "targeted-pentest/references/field-notes.md": skill_479,
+    "targeted-pentest/references/node-and-prototype.md": skill_480,
+    "targeted-pentest/references/server-side-advanced-2.md": skill_481,
+    "targeted-pentest/references/server-side-advanced.md": skill_482,
+    "targeted-pentest/references/server-side-deser.md": skill_483,
+    "targeted-pentest/references/server-side-exec-2.md": skill_484,
+    "targeted-pentest/references/server-side-exec.md": skill_485,
+    "targeted-pentest/references/server-side.md": skill_486,
+    "targeted-pentest/references/sql-injection.md": skill_487,
+    "tch-headless-skill/SKILL.md": skill_488,
+    "tch-headless-skill/evals/evals.json": skill_489,
+    "vuln-mining-workflow/SKILL.md": skill_490,
+    "xxe-xml-external-entity/SKILL.md": skill_491,
+    "xxe-xml-external-entity/references/chain-to-ssrf-rce.md": skill_492,
+    "xxe-xml-external-entity/references/payload-recipes.md": skill_493,
 } as const
 
 export const RUNTIME_ASSET_FILES = {
     "Dockerfile": runtime_0,
-    "packages/core/src/runtime/assets/tch-agent-linux-x64": runtime_1,
+    "crypto-helper.sh": runtime_1,
     "proxy-helper.sh": runtime_2,
 } as const

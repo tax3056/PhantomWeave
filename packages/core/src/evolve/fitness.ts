@@ -9,6 +9,8 @@ const DEFAULT_INITIAL_FITNESS: Fitness = {
     references: 0,
     contributions: 0,
     failures: 0,
+    noveltyHits: 0,
+    intrinsicReward: 0,
     score: 0.5, // 新资产起步分 0.5，中性
 }
 
@@ -22,6 +24,8 @@ export function createInitialFitness(): Fitness {
  * - reference: 每次引用 +0.02（上限 0.3）
  * - failure: 每次 -0.1
  * - shadowHitRate: 作为乘数 (0.5 ~ 1.2)
+ * - noveltyHits: 好奇心命中每次 +0.05（上限 0.3）——好奇心引擎埋点
+ * - intrinsicReward: 内在奖励加成 +0~0.2（钳到上限）——高 novelty 资产加分
  * - 衰减：超过 14 天未引用，每 7 天 ×0.9
  */
 export function scoreFitness(fitness: Fitness, now: Date = new Date()): Fitness {
@@ -29,6 +33,9 @@ export function scoreFitness(fitness: Fitness, now: Date = new Date()): Fitness 
     base += Math.min(fitness.contributions * 0.15, 1.0)
     base += Math.min(fitness.references * 0.02, 0.3)
     base -= fitness.failures * 0.1
+    // 好奇心维度：被选中探索的次数 + 累积内在奖励
+    base += Math.min((fitness.noveltyHits ?? 0) * 0.05, 0.3)
+    base += Math.min(fitness.intrinsicReward ?? 0, 0.2)
 
     // 影子命中率乘数
     if (typeof fitness.shadowHitRate === "number") {
