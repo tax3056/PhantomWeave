@@ -167,3 +167,554 @@ stop. Newest entries are at the **bottom** — read bottom-up to get up to speed
 - root ×1: .gitignore (+5)
 ### · 2026-08-06 17:19:50 UTC · 9 changed
 - ui-pentest ×9: self-healing/watchdog.ts (+46), persistence/recovery.ts (+9), autonomous/orchestrator.ts (+25), phases/verification.ts (M) +5 more
+### · 2026-08-08 03:34:07 UTC · 139 changed
+- core ×58: evolve/store.ts (-13), evolve/govern.ts (-4), evolve/index.ts (-10), evolve/sources.ts (-1) +54 more
+- ui-web ×7: src/server.ts (M), config/models.tsx (M), config/host.tsx (-78), config/page.tsx (-1) +3 more
+- ui-pentest ×71: src/server.ts (-2059), self-healing/bypass.ts (-102), self-healing/watchdog.ts (M), autonomous/safety-guard.ts (-502) +67 more
+- scripts ×2: scripts/build.ts (-8), scripts/devlog-hook.mjs (-5)
+- root ×1: CLAUDE.md (-13)
+### · 2026-08-08 03:35:25 UTC · 1657 changed
+- core ×790: evolve/fitness.ts (new), evolve/ingest-util.ts (new), evolve/mount.ts (new), evolve/store.ts (new) +786 more
+- ui-web ×156: src/server.ts (new), src/index.html (new), ui/switch.tsx (new), ui/scroll-area.tsx (new) +152 more
+- ui-tui ×8: src/solver-app.ts (new), src/index.ts (new), ui-tui/package.json (new), ui-tui/tsconfig.json (new) +4 more
+- ui-pentest ×525: src/server.ts (new), proxy/pool-manager.ts (new), proxy/ban-detector.ts (new), proxy/config-store.ts (new) +521 more
+- libs ×120: pi-mcp-adapter/direct-tools.ts (new), pi-mcp-adapter/lifecycle.ts (new), pi-mcp-adapter/tool-metadata.ts (new), pi-mcp-adapter/cli.js (new) +116 more
+- cli ×6: src/main.ts (new), cli/package.json (new), cli/tsconfig.json (new), src/main.ts (del) +2 more
+- scripts ×14: evolve/cycle.ts (new), scripts/generate-builtin-assets.ts (new), scripts/install.ts (new), scripts/test-glm-sdk.ts (new) +10 more
+- docs ×18: docs/security-whitepaper.md (new), docs/第二届腾讯云黑客松智能渗透挑战赛MCP接入文档.md (new), docs/features-and-tools.md (new), docs/ui-preview.html (new) +14 more
+- root ×20: AGENTS.md (new), CLAUDE.md (new), ARCHITECTURE.md (new), package.json (new) +16 more
+### · 2026-08-08 03:36:40 UTC · 2 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+- ui-pentest ×1: self-healing/watchdog.ts (M)
+### · 2026-08-08 03:39:13 UTC · 5 changed
+- core ×2: config/builtin-assets.generated.ts (M), runtime/runtime.ts (+37)
+- ui-pentest ×3: lib/api.ts (+173), src/app.tsx (+3), data/app-nav.ts (+2)
+### · 2026-08-08 03:40:15 UTC · 1 changed
+- core ×1: runtime/runtime.ts (+13)
+### · 2026-08-08 03:42:12 UTC · 3 changed
+- core ×1: runtime/runtime.ts (+12)
+- ui-pentest ×2: src/server.ts (+32), evolve/page.tsx (new)
+### · 2026-08-08 03:48:11 UTC · 8 changed
+- core ×6: evolve/index.ts (+10), evolve/integration.ts (-142), config/types.ts (+67), config/index.ts (+170) +2 more
+- ui-pentest ×1: ui-pentest/package.json (+1)
+- scripts ×1: scripts/build.ts (+8)
+### · 2026-08-08 03:48:17 UTC · 9 changed
+- core ×6: evolve/index.ts (+10), evolve/integration.ts (-142), config/types.ts (+67), config/index.ts (+170) +2 more
+- ui-pentest ×2: c2/ai-loop.ts (M), ui-pentest/package.json (+1)
+- scripts ×1: scripts/build.ts (+8)
+### · 2026-08-08 03:49:05 UTC · 2 changed
+- core ×2: evolve/index.ts (+7), evolve/integration.ts (+189)
+### · 2026-08-08 03:50:53 UTC · 3 changed
+- core ×2: config/builtin-assets.generated.ts (-2), evolve/integration.ts (del)
+- ui-pentest ×1: server/code-audit.ts (+31)
+### · 2026-08-08 03:51:07 UTC · 3 changed
+- core ×2: config/builtin-assets.generated.ts (-2), evolve/integration.ts (del)
+- ui-pentest ×1: server/code-audit.ts (+49)
+### · 2026-08-08 03:53:59 UTC · 2 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+- ui-pentest ×1: server/code-audit.ts (+376)
+### · 2026-08-08 04:24:46 UTC · 4 changed
+- ui-pentest ×4: src/server.ts (+40), evolve/page.tsx (+3), code-audit/page.tsx (+282), lib/api.ts (+58)
+### · 2026-08-08 04:27:01 UTC · 1 changed
+- ui-pentest ×1: server/evolve.ts (+2)
+### · 2026-08-08 04:30:31 UTC · 3 changed
+- core ×2: evolve/index.ts (-4), evolve/integration.ts (new)
+- ui-pentest ×1: server/code-audit.ts (-3)
+### · 2026-08-08 04:34:10 UTC · 3 changed
+- core ×2: evolve/store.ts (+2), evolve/sources.ts (+3)
+- ui-pentest ×1: server/code-audit.ts (+3)
+### · 2026-08-08 04:36:15 UTC · 1 changed
+- core ×1: evolve/govern.ts (+2)
+### · 2026-08-08 04:42:46 UTC · 1 changed
+- ui-pentest ×1: scanners/js-scanner.ts (+7)
+### · 2026-08-08 04:47:49 UTC · 1 changed
+- core ×1: solver/session.ts (M)
+### · 2026-08-08 04:52:39 UTC · 1 changed
+- core ×1: solver/session.ts (+1)
+### · 2026-08-08 05:23:18 UTC · 1 changed
+- ui-pentest ×1: src/server.ts (+25)
+### · 2026-08-08 05:24:53 UTC · 2 changed
+- ui-pentest ×2: src/server.ts (+24), config/safety-mode.tsx (+2)
+### · 2026-08-08 05:26:52 UTC · 2 changed
+- core ×2: tools/upload-webshell.ts (+9), tools/deserialize-exploit.ts (+8)
+### · 2026-08-08 05:26:56 UTC · 1 changed
+- core ×1: tools/upload-webshell.ts (+9)
+### · 2026-08-08 05:27:05 UTC · 2 changed
+- core ×2: tools/upload-webshell.ts (+9), tools/deserialize-exploit.ts (+8)
+### · 2026-08-08 05:28:56 UTC · 3 changed
+- ui-pentest ×3: src/server.ts (+23), runtime/detail-page.tsx (+26), lib/api.ts (+14)
+### · 2026-08-08 05:29:07 UTC · 3 changed
+- ui-pentest ×3: src/server.ts (+23), runtime/detail-page.tsx (+26), lib/api.ts (+14)
+### · 2026-08-08 05:30:04 UTC · 1 changed
+- ui-pentest ×1: runtime/detail-page.tsx (M)
+### · 2026-08-08 05:30:54 UTC · 1 changed
+- ui-pentest ×1: runtime/detail-page.tsx (+3)
+### · 2026-08-08 05:32:46 UTC · 1 changed
+- ui-pentest ×1: runtime/detail-page.tsx (+28)
+### · 2026-08-08 05:34:32 UTC · 1 changed
+- core ×1: config/index.ts (+3)
+### · 2026-08-08 05:39:40 UTC · 6 changed
+- core ×5: tools/upload-webshell.test.ts (+70), tools/deserialize-exploit.test.ts (+69), config/builtin-assets.generated.ts (M), solver/global-safety-state.ts (M) +1 more
+- ui-pentest ×1: rules/safety-rules.ts (M)
+### · 2026-08-08 05:43:09 UTC · 2 changed
+- ui-pentest ×2: runtime/detail-page.tsx (+15), lib/api.ts (M)
+### · 2026-08-08 05:55:34 UTC · 1 changed
+- ui-pentest ×1: src/server.ts (+125)
+### · 2026-08-08 06:02:47 UTC · 5 changed
+- core ×1: solver/session.ts (+3)
+- ui-pentest ×4: evasion/store.ts (new), evasion/audit.ts (new), evasion/types.ts (new), evasion/encoders.ts (+232)
+### · 2026-08-08 06:03:18 UTC · 1 changed
+- ui-pentest ×1: evasion/encoders.ts (-2)
+### · 2026-08-08 06:06:04 UTC · 1 changed
+- core ×1: config/index.ts (+3)
+### · 2026-08-08 06:07:35 UTC · 4 changed
+- core ×1: runtime/runtime.ts (+3)
+- ui-pentest ×3: src/server.ts (+5), runtime/list-page.tsx (+3), lib/api.ts (M)
+### · 2026-08-08 06:07:41 UTC · 4 changed
+- core ×1: runtime/runtime.ts (+3)
+- ui-pentest ×3: src/server.ts (+5), runtime/list-page.tsx (+3), lib/api.ts (M)
+### · 2026-08-08 06:10:25 UTC · 5 changed
+- core ×3: tunnel/manager.ts (+53), tunnel/index.ts (M), src/index.ts (M)
+- ui-pentest ×2: src/server.ts (+6), runtime/list-page.tsx (+30)
+### · 2026-08-08 06:11:45 UTC · 3 changed
+- ui-pentest ×3: src/server.ts (-1), runtime/list-page.tsx (+3), ui-pentest/vite.config.ts (+3)
+### · 2026-08-08 06:13:32 UTC · 2 changed
+- ui-pentest ×2: config/tunnel.tsx (+22), lib/api.ts (+5)
+### · 2026-08-08 06:18:06 UTC · 3 changed
+- core ×1: tunnel/manager.ts (-1)
+- ui-pentest ×2: rules/safety-rules.ts (+14), server/evasion.ts (-153)
+### · 2026-08-08 06:22:54 UTC · 4 changed
+- core ×3: builtin/autonomous-pentest.md (+8), config/index.ts (+10), tunnel/manager.ts (+5)
+- ui-pentest ×1: server/evasion.ts (+304)
+### · 2026-08-08 06:23:11 UTC · 1 changed
+- core ×1: builtin/autonomous-pentest.md (+19)
+### · 2026-08-08 06:26:05 UTC · 1 changed
+- core ×1: config/index.ts (M)
+### · 2026-08-08 06:29:20 UTC · 1 changed
+- core ×1: config/index.ts (+45)
+### · 2026-08-08 06:31:16 UTC · 4 changed
+- core ×1: config/index.ts (+8)
+- ui-pentest ×3: autonomous/orchestrator.ts (+35), server/evasion.ts (M), lib/api.ts (+120)
+### · 2026-08-08 06:33:55 UTC · 6 changed
+- core ×1: config/index.ts (-5)
+- ui-pentest ×4: src/server.ts (+1), autonomous/orchestrator.ts (+179), config/page.tsx (+4), data/app-nav.ts (+2)
+- docs ×1: docs/remote-workers-design.md (new)
+### · 2026-08-08 06:34:24 UTC · 2 changed
+- ui-pentest ×2: autonomous/orchestrator.ts (+5), phases/exploitation.ts (+1)
+### · 2026-08-08 06:35:25 UTC · 2 changed
+- ui-pentest ×2: src/server.ts (-24), autonomous/orchestrator.ts (+2)
+### · 2026-08-08 06:36:43 UTC · 1 changed
+- ui-pentest ×1: evasion/page.tsx (+249)
+### · 2026-08-08 06:37:35 UTC · 1 changed
+- docs ×1: docs/remote-workers-design.md (+36)
+### · 2026-08-08 06:39:48 UTC · 4 changed
+- core ×2: config/index.ts (M), solver/session.ts (M)
+- ui-pentest ×2: autonomous/AutonomousDashboard.tsx (M), lib/api.ts (+34)
+### · 2026-08-08 06:42:25 UTC · 4 changed
+- ui-pentest ×4: autonomous/orchestrator.ts (M), autonomous/AutonomousDashboard.tsx (M), mcp-servers/evasion.ts (+95), data/app-nav.ts (-1)
+### · 2026-08-08 06:43:07 UTC · 2 changed
+- ui-pentest ×2: config/page.tsx (+1), __tests__/evasion.test.ts (+90)
+### · 2026-08-08 06:44:49 UTC · 2 changed
+- ui-pentest ×2: autonomous/orchestrator.ts (+9), __tests__/evasion.test.ts (+4)
+### · 2026-08-08 06:52:35 UTC · 11 changed
+- core ×3: evasion-workflow/SKILL.md (+13), runtime/runtime.test.ts (+2), tunnel/manager.ts (+10)
+- ui-web ×1: runtime/cleanup-dialog.tsx (+38)
+- ui-pentest ×7: src/server.ts (+3), remote/worker-registry.ts (new), remote/types.ts (new), remote/worker-agent.ts (new) +3 more
+### · 2026-08-08 06:53:36 UTC · 1 changed
+- core ×1: runtime/runtime.test.ts (+80)
+### · 2026-08-08 06:56:09 UTC · 3 changed
+- core ×1: runtime/runtime.test.ts (-1)
+- ui-pentest ×2: autonomous/orchestrator.ts (+74), src/autonomous-worker.ts (+15)
+### · 2026-08-08 06:59:54 UTC · 47 changed
+- core ×20: evolve/store.ts (M), evolve/govern.ts (M), evolve/index.ts (M), evolve/sources.ts (M) +16 more
+- ui-web ×1: runtime/cleanup-dialog.tsx (M)
+- ui-pentest ×25: src/server.ts (+43), self-healing/watchdog.ts (M), autonomous/orchestrator.ts (+29), phases/exploitation.ts (M) +21 more
+- scripts ×1: scripts/build.ts (M)
+### · 2026-08-08 07:04:11 UTC · 5 changed
+- ui-pentest ×4: src/server.ts (+37), remote/center-routes.ts (new), config/safety-mode.tsx (+131), src/autonomous-worker.ts (-30)
+- scripts ×1: scripts/smoke-remote.ts (new)
+### · 2026-08-08 07:13:11 UTC · 8 changed
+- ui-pentest ×6: autonomous/topology.ts (new), remote/worker-registry.ts (+9), autonomous/AutonomousDashboard.tsx (+3), autonomous/TopologyPage.tsx (new) +2 more
+- scripts ×2: scripts/smoke-remote-http.ts (new), scripts/smoke-remote.ts (+1)
+### · 2026-08-08 07:13:17 UTC · 8 changed
+- ui-pentest ×6: autonomous/topology.ts (new), remote/worker-registry.ts (+9), autonomous/AutonomousDashboard.tsx (+3), autonomous/TopologyPage.tsx (new) +2 more
+- scripts ×2: scripts/smoke-remote-http.ts (new), scripts/smoke-remote.ts (+1)
+### · 2026-08-08 07:15:30 UTC · 2 changed
+- core ×1: tunnel/auth-proxy.ts (+37)
+- ui-pentest ×1: remote/worker-registry.ts (M)
+### · 2026-08-08 07:16:57 UTC · 1 changed
+- ui-pentest ×1: remote/worker-registry.ts (M)
+### · 2026-08-08 07:20:34 UTC · 2 changed
+- ui-pentest ×1: autonomous/AutonomousDashboard.tsx (+21)
+- scripts ×1: scripts/smoke-remote-http.ts (+17)
+### · 2026-08-08 07:25:09 UTC · 6 changed
+- ui-pentest ×4: src/server.ts (+10), remote/center-routes.ts (+30), remote/worker-registry.ts (+3), autonomous/AutonomousDashboard.tsx (+1)
+- scripts ×1: scripts/smoke-remote-http.ts (+5)
+- docs ×1: docs/remote-workers-design.md (+8)
+### · 2026-08-08 07:29:19 UTC · 4 changed
+- ui-pentest ×3: src/server.ts (-15), autonomous/AutonomousDashboard.tsx (+29), ui-pentest/vite.config.ts (+9)
+- docs ×1: docs/remote-workers-design.md (+53)
+### · 2026-08-08 07:34:29 UTC · 3 changed
+- ui-pentest ×2: src/server.ts (+69), src/server-standalone.ts (-8)
+- scripts ×1: scripts/run-center.ts (new)
+### · 2026-08-08 07:35:49 UTC · 2 changed
+- ui-pentest ×2: autonomous/orchestrator.ts (-42), lib/api.ts (+30)
+### · 2026-08-08 07:36:05 UTC · 3 changed
+- ui-pentest ×3: autonomous/orchestrator.ts (-42), easm/page.tsx (+8), lib/api.ts (+30)
+### · 2026-08-08 07:36:49 UTC · 1 changed
+- ui-pentest ×1: easm/page.tsx (M)
+### · 2026-08-08 07:37:51 UTC · 1 changed
+- ui-pentest ×1: easm/page.tsx (+30)
+### · 2026-08-08 07:43:29 UTC · 1 changed
+- ui-pentest ×1: easm/page.tsx (+58)
+### · 2026-08-08 07:43:59 UTC · 1 changed
+- scripts ×1: scripts/run-center.ts (+7)
+### · 2026-08-08 07:46:00 UTC · 1 changed
+- scripts ×1: scripts/run-center.ts (+6)
+### · 2026-08-08 07:54:49 UTC · 2 changed
+- core ×2: runtime/runtime.ts (+76), runtime/types.ts (+47)
+### · 2026-08-08 07:59:54 UTC · 9 changed
+- core ×1: runtime/runtime.ts (+239)
+- ui-pentest ×6: src/server.ts (+34), remote/center-routes.ts (+31), remote/worker-registry.ts (+3), remote/worker-agent.ts (+10) +2 more
+- scripts ×2: scripts/verify-remote-real-center.ts (new), scripts/verify-remote-routing.ts (new)
+### · 2026-08-08 08:00:43 UTC · 1 changed
+- ui-pentest ×1: reports/page.tsx (M)
+### · 2026-08-08 08:03:22 UTC · 1 changed
+- ui-pentest ×1: easm/store.ts (+28)
+### · 2026-08-08 08:03:34 UTC · 1 changed
+- ui-pentest ×1: easm/store.ts (+28)
+### · 2026-08-08 08:10:39 UTC · 3 changed
+- ui-pentest ×2: autonomous/orchestrator.ts (+140), remote/center-routes.ts (+5)
+- scripts ×1: scripts/verify-remote-routing.ts (M)
+### · 2026-08-08 08:12:03 UTC · 2 changed
+- ui-pentest ×1: autonomous/orchestrator.ts (+18)
+- docs ×1: docs/remote-workers-design.md (+2)
+### · 2026-08-08 08:13:02 UTC · 1 changed
+- ui-pentest ×1: autonomous/orchestrator.ts (-2)
+### · 2026-08-08 08:27:51 UTC · 4 changed
+- ui-pentest ×4: src/server.ts (+30), easm/page.tsx (+81), lib/api.ts (+5), easm/store.ts (+58)
+### · 2026-08-08 08:32:58 UTC · 1 changed
+- ui-pentest ×1: runtime/detail-page.tsx (+8)
+### · 2026-08-08 08:33:12 UTC · 1 changed
+- ui-pentest ×1: runtime/detail-page.tsx (+8)
+### · 2026-08-08 08:33:53 UTC · 1 changed
+- ui-pentest ×1: runtime/detail-page.tsx (+40)
+### · 2026-08-08 08:34:04 UTC · 1 changed
+- ui-pentest ×1: runtime/detail-page.tsx (+40)
+### · 2026-08-08 08:36:45 UTC · 1 changed
+- ui-pentest ×1: runtime/detail-page.tsx (+8)
+### · 2026-08-08 08:42:32 UTC · 2 changed
+- core ×2: extension/account-guard.ts (+1), extension/scope-guard.ts (+6)
+### · 2026-08-08 08:45:36 UTC · 3 changed
+- core ×2: extension/account-guard.ts (+7), extension/approval-gate.ts (+5)
+- ui-pentest ×1: autonomous/safety-guard.ts (+22)
+### · 2026-08-08 08:57:39 UTC · 3 changed
+- ui-pentest ×3: autonomous/safety-guard.ts (+58), remote/center-routes.ts (+20), remote/worker-registry.ts (+27)
+### · 2026-08-08 09:00:15 UTC · 4 changed
+- ui-pentest ×4: remote/center-routes.ts (-2), remote/page.tsx (new), server/evasion.ts (+1), lib/api.ts (+33)
+### · 2026-08-08 09:02:03 UTC · 3 changed
+- core ×1: builtin/autonomous-pentest.md (M)
+- ui-pentest ×2: remote/page.tsx (+115), data/app-nav.ts (+2)
+### · 2026-08-08 09:02:30 UTC · 1 changed
+- ui-pentest ×1: src/app.tsx (+3)
+### · 2026-08-08 09:05:40 UTC · 2 changed
+- ui-pentest ×1: src/server.ts (+4)
+- scripts ×1: scripts/smoke-remote-ui-routes.ts (new)
+### · 2026-08-08 09:11:05 UTC · 1 changed
+- docs ×1: docs/remote-workers-design.md (+4)
+### · 2026-08-08 09:14:00 UTC · 2 changed
+- core ×1: config/index.ts (+14)
+- ui-pentest ×1: src/server.ts (+1)
+### · 2026-08-08 09:18:36 UTC · 2 changed
+- core ×1: extension/approval-gate.test.ts (+6)
+- ui-pentest ×1: src/server.ts (+11)
+### · 2026-08-08 09:23:37 UTC · 2 changed
+- ui-pentest ×2: src/server.ts (+12), autonomous/safety-guard.ts (+422)
+### · 2026-08-08 09:24:46 UTC · 1 changed
+- ui-pentest ×1: src/server.ts (+4)
+### · 2026-08-08 09:26:24 UTC · 1 changed
+- ui-pentest ×1: src/server.ts (+1)
+### · 2026-08-08 09:45:33 UTC · 1 changed
+- ui-pentest ×1: rules/safety-rules.ts (+225)
+### · 2026-08-08 10:58:58 UTC · 2 changed
+- ui-pentest ×2: src/server.ts (+38), lib/api.ts (+3)
+### · 2026-08-08 11:17:21 UTC · 2 changed
+- ui-pentest ×2: easm/page.tsx (+28), ui-pentest/vite.config.ts (+11)
+### · 2026-08-08 11:29:26 UTC · 4 changed
+- core ×1: tunnel/auth-proxy.ts (+15)
+- ui-pentest ×3: src/server.ts (-45), runtime/detail-page.tsx (+264), ui-pentest/vite.config.ts (-12)
+### · 2026-08-08 11:29:40 UTC · 1 changed
+- ui-pentest ×1: src/server.ts (+6)
+### · 2026-08-08 11:29:49 UTC · 1 changed
+- ui-pentest ×1: src/server.ts (+6)
+### · 2026-08-08 13:02:31 UTC · 1 changed
+- scripts ×1: scripts/build-ui-pentest-server.ts (new)
+### · 2026-08-08 14:15:35 UTC · 5 changed
+- ui-pentest ×5: server/evasion.ts (+45), evasion/carriers.ts (new), evasion/store.ts (+1), evasion/types.ts (+35) +1 more
+### · 2026-08-08 14:57:10 UTC · 3 changed
+- ui-pentest ×3: evasion/page.tsx (+185), server/evasion.ts (+95), lib/api.ts (+58)
+### · 2026-08-08 15:24:44 UTC · 4 changed
+- core ×1: evasion-workflow/SKILL.md (+14)
+- ui-pentest ×3: mcp-servers/evasion.ts (+113), rules/safety-rules.ts (+4), __tests__/evasion.test.ts (+71)
+### · 2026-08-08 15:24:52 UTC · 4 changed
+- core ×1: evasion-workflow/SKILL.md (+14)
+- ui-pentest ×3: mcp-servers/evasion.ts (+113), rules/safety-rules.ts (+4), __tests__/evasion.test.ts (+71)
+### · 2026-08-08 16:06:30 UTC · 4 changed
+- ui-pentest ×4: src/server.ts (+4), autonomous/builtin-probes.ts (+46), easm/page.tsx (+1), lib/api.ts (+2)
+### · 2026-08-08 16:21:11 UTC · 3 changed
+- ui-pentest ×3: src/server.ts (M), autonomous/builtin-probes.ts (+5), easm/page.tsx (+11)
+### · 2026-08-09 06:09:13 UTC · 5 changed
+- ui-pentest ×5: src/server.ts (+71), reports/page.tsx (+15), lib/api.ts (+10), redteam/index.ts (+2) +1 more
+### · 2026-08-09 06:18:27 UTC · 5 changed
+- core ×1: evasion-workflow/SKILL.md (+1)
+- ui-pentest ×4: src/server.ts (+14), easm/page.tsx (+15), mcp-servers/evasion.ts (+1), lib/api.ts (+2)
+### · 2026-08-09 06:56:54 UTC · 3 changed
+- core ×1: builtin/autonomous-pentest.md (M)
+- ui-pentest ×2: autonomous/AutonomousDashboard.tsx (M), runtime/list-page.tsx (M)
+### · 2026-08-09 06:58:14 UTC · 1 changed
+- core ×1: builtin/autonomous-pentest.md (M)
+### · 2026-08-09 07:13:08 UTC · 3 changed
+- core ×2: config/index.ts (M), extension/scope-guard.ts (+65)
+- ui-pentest ×1: redteam/payload.ts (+1)
+### · 2026-08-09 07:19:13 UTC · 1 changed
+- core ×1: extension/approval-gate.ts (+32)
+### · 2026-08-09 07:41:33 UTC · 1 changed
+- core ×1: extension/external-impact-redline.test.ts (new)
+### · 2026-08-09 07:53:45 UTC · 1 changed
+- core ×1: extension/scope-guard.ts (M)
+### · 2026-08-09 08:51:31 UTC · 1 changed
+- ui-pentest ×1: src/server.ts (+85)
+### · 2026-08-09 09:10:37 UTC · 1 changed
+- ui-pentest ×1: src/server.ts (M)
+### · 2026-08-09 09:25:43 UTC · 1 changed
+- ui-pentest ×1: src/server.ts (M)
+### · 2026-08-09 10:00:50 UTC · 1 changed
+- ui-pentest ×1: runtime/detail-page.tsx (+32)
+### · 2026-08-09 10:50:25 UTC · 1 changed
+- ui-pentest ×1: src/server.ts (+3)
+### · 2026-08-09 12:18:43 UTC · 1 changed
+- ui-pentest ×1: runtime/detail-page.tsx (-53)
+### · 2026-08-09 12:26:59 UTC · 1 changed
+- ui-pentest ×1: runtime/detail-page.tsx (+25)
+### · 2026-08-10 16:38:36 UTC · 9 changed
+- core ×3: builtin/auth-server.js (new), builtin/login.html (new), rpc/rpc-server.ts (+32)
+- ui-pentest ×6: src/server.ts (+58), monitor/page.tsx (+32), runtime/detail-page.tsx (+73), runtime/list-page.tsx (+71) +2 more
+### · 2026-08-10 16:43:47 UTC · 7 changed
+- ui-web ×4: src/server.js (del), dist-test/index.html (del), dist-test/index-prym8kkf.css (del), dist-test/index-dw2r2wk9.js (del)
+- ui-pentest ×1: ui-pentest/__cls-probe.ts (del)
+- docs ×2: proofs/ai-block-proof.html (new), proofs/ai-approval-proof.html (new)
+### · 2026-08-10 16:47:01 UTC · 1 changed
+- root ×1: .gitignore (+9)
+### · 2026-08-10 16:57:23 UTC · 8 changed
+- ui-pentest ×5: curiosity/scoring.ts (new), curiosity/types.ts (new), curiosity/curiosity-engine.ts (new), curiosity/ledger.ts (new) +1 more
+- scripts ×1: scripts/check-no-directory-imports.ts (new)
+- root ×2: package.json (-1), .gitignore (+14)
+### · 2026-08-10 17:08:49 UTC · 8 changed
+- ui-pentest ×8: autonomous/orchestrator.ts (+53), curiosity/types.ts (M), curiosity/curiosity-engine.ts (+3), curiosity/ledger.test.ts (new) +4 more
+### · 2026-08-10 17:14:13 UTC · 1 changed
+- ui-pentest ×1: autonomous/orchestrator.ts (+42)
+### · 2026-08-11 红队成果报告(v1) 落地 + 补弱 · ui-pentest ×14
+- ui-pentest ×14: report/redteam/{types,store,tool-registry,stage-infer,workspace,probe-links,fingerprint,summary,cvss,builder,payload,index}.ts (new, 11 个), src/server.ts (+assembleRedteamPayload route /api/report/redteam/generate), src/easm/store.ts (target_meta DDL + getSharedDb), src/lib/api.ts (reports.generateRedteam), components/reports/page.tsx (红队成果报告(v1) 按钮)
+- 8 节：成果基本信息/目标资产信息(含网络域归属 互联网|办公网|业务网|生产网 + 系统版本截图)/攻击摘要(LLM→fallback)/攻击阶段进度(7 步 killchain)/使用工具(bash/curl 黑名单不算)/攻击样本/攻击过程分步骤(含截图内联)/结论与修复建议。
+- 补弱(2026-08-11)：(1) inferCurrentStage 首参改 `SolverSessionReportData | null`——不存在的 solverId 不再 throw，出 9.5KB 占位 8 节报告；(2) `<title>`/h1 的 oneLine 防字面 `\n` 混入；(3) payload.ts 补 `import { resolve } from "path"`。
+- 端到端烟雾(WSL native bun)：solver 42e93f51 → 306KB HTML，5 工具，178 步，8 节齐；bad-id 不抛。
+### · 2026-08-10 17:37:40 UTC · 10 changed
+- core ×2: evolve/fitness.ts (+7), evolve/types.ts (+11)
+- ui-pentest ×3: curiosity/integration.smoke.test.ts (new), redteam/payload.ts (M), redteam/builder.ts (+3)
+- cli ×3: src/main.ts (M), cli/package.json (M), cli/tsconfig.json (-1)
+- scripts ×1: scripts/devlog-hook.mjs (-1)
+- root ×1: tsconfig.json (-1)
+### · 2026-08-10 18:09:07 UTC · 94 changed
+- core ×6: builtin/autonomous-pentest.md (+1), config/builtin-assets.generated.ts (+2), references/nps-tunnel-api.md (new), nps-operator/SKILL.md (new) +2 more
+- ui-pentest ×12: src/server.ts (M), autonomous/orchestrator.ts (M), mcp-servers/ffuf-fuzzer.ts (+52), mcp-servers/mcp-binary.ts (new) +8 more
+- root ×76: AGENTS.md (M), ARCHITECTURE.md (+1), src/server.ts (del), src/index.html (del) +72 more
+### · 2026-08-10 18:13:07 UTC · 1 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+### · 2026-08-10 18:23:13 UTC · 1 changed
+- ui-pentest ×1: curiosity/evolve-bridge.ts (new)
+### · 2026-08-10 18:25:54 UTC · 1 changed
+- ui-pentest ×1: curiosity/evolve-bridge.test.ts (new)
+### · 2026-08-11 03:03:20 UTC · 621 changed
+- core ×568: builtin/kimi-security.md (+9), builtin/autonomous-pentest.md (+11), config/builtin-assets.generated.ts (+52), runtime/compressor.ts (new) +564 more
+- ui-pentest ×51: src/server.ts (+2), autonomous/safety-guard.ts (M), autonomous/orchestrator.ts (+13), reporting/generator.ts (new) +47 more
+- scripts ×1: scripts/generate-builtin-assets.ts (+6)
+- root ×1: ARCHITECTURE.md (+12)
+### · 2026-08-11 03:03:25 UTC · 621 changed
+- core ×568: builtin/kimi-security.md (+9), builtin/autonomous-pentest.md (+11), config/builtin-assets.generated.ts (+52), runtime/compressor.ts (new) +564 more
+- ui-pentest ×51: src/server.ts (+2), autonomous/safety-guard.ts (M), autonomous/orchestrator.ts (+32), reporting/generator.ts (new) +47 more
+- scripts ×1: scripts/generate-builtin-assets.ts (+6)
+- root ×1: ARCHITECTURE.md (+12)
+### · 2026-08-11 03:06:56 UTC · 1 changed
+- ui-pentest ×1: autonomous/orchestrator.ts (+45)
+### · 2026-08-11 03:08:04 UTC · 1 changed
+- ui-pentest ×1: autonomous/orchestrator.ts (+15)
+### · 2026-08-11 03:31:45 UTC · 6 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+- ui-pentest ×5: autonomous/builtin-probes.ts (+11), autonomous/orchestrator.ts (+75), curiosity/anomaly.test.ts (new), curiosity/anomaly.ts (new) +1 more
+### · 2026-08-11 03:35:26 UTC · 1 changed
+- ui-pentest ×1: autonomous/builtin-probes.ts (+14)
+### · 2026-08-11 03:50:11 UTC · 5 changed
+- ui-pentest ×4: autonomous/orchestrator.ts (+12), autonomous/feedback-loop.ts (+33), curiosity/anomaly-integration.test.ts (new), curiosity/curiosity-engine.ts (+65)
+- root ×1: ARCHITECTURE.md (+246)
+### · 2026-08-11 04:01:34 UTC · 1 changed
+- ui-pentest ×1: scanners/js-scanner.ts (+8)
+### · 2026-08-11 06:05:38 UTC · 1 changed
+- ui-pentest ×1: reports/page.tsx (+1)
+### · 2026-08-11 07:52:12 UTC · 1 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+### · 2026-08-11 08:48:00 UTC · 8 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+- ui-pentest ×7: src/server.ts (+26), autonomous/orchestrator.ts (+28), curiosity/config-store.ts (new), config/page.tsx (+2) +3 more
+### · 2026-08-11 10:57:13 UTC · 6 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+- ui-pentest ×5: curiosity/config-store.test.ts (new), curiosity/config-store.ts (+12), code-audit/page.tsx (+468), server/code-audit.ts (+357) +1 more
+### · 2026-08-11 11:31:26 UTC · 3 changed
+- ui-pentest ×3: code-audit/page.tsx (+38), server/code-audit.ts (+39), lib/api.ts (+14)
+### · 2026-08-11 13:18:11 UTC · 7 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+- ui-pentest ×6: src/server.ts (+132), c2/beacon-store.ts (new), c2/types.ts (+7), c2/aggressor-client.ts (-70) +2 more
+### · 2026-08-11 14:56:14 UTC · 1 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+### · 2026-08-11 15:28:07 UTC · 4 changed
+- ui-pentest ×4: easm/page.tsx (+5), mcp-servers/mcp-protocol.ts (+48), mcp-servers/httpx-prober.ts (+2), easm/pipeline.ts (+7)
+### · 2026-08-11 16:07:13 UTC · 7 changed
+- ui-pentest ×7: src/server.ts (+70), autonomous/builtin-probes.ts (+80), easm/page.tsx (+109), lib/api.ts (+27) +3 more
+### · 2026-08-11 16:23:47 UTC · 2 changed
+- core ×2: config/builtin-assets.generated.ts (M), runtime/runtime.ts (+8)
+### · 2026-08-11 16:40:44 UTC · 3 changed
+- core ×1: runtime/runtime.ts (+2)
+- ui-pentest ×2: src/server.ts (M), server/code-audit.ts (+41)
+### · 2026-08-12 04:28:12 UTC · 1 changed
+- ui-pentest ×1: server/evasion.ts (+1)
+### · 2026-08-12 04:29:25 UTC · 1 changed
+- ui-pentest ×1: server/evasion.ts (+12)
+### · 2026-08-12 04:30:38 UTC · 1 changed
+- ui-pentest ×1: server/evasion.ts (+5)
+### · 2026-08-12 04:31:34 UTC · 1 changed
+- ui-pentest ×1: server/evasion.ts (+61)
+### · 2026-08-12 04:39:54 UTC · 4 changed
+- ui-pentest ×4: src/server.ts (+1), evasion/page.tsx (+4), server/evasion.ts (+67), lib/api.ts (+16)
+### · 2026-08-12 04:45:03 UTC · 1 changed
+- ui-pentest ×1: evasion/page.tsx (+117)
+### · 2026-08-12 04:45:08 UTC · 1 changed
+- ui-pentest ×1: evasion/page.tsx (+117)
+### · 2026-08-12 04:49:15 UTC · 1 changed
+- ui-pentest ×1: src/server.ts (+11)
+### · 2026-08-12 04:50:15 UTC · 3 changed
+- core ×1: evolve/validate.ts (M)
+- ui-pentest ×2: server/evolve.ts (M), lib/api.ts (M)
+### · 2026-08-12 07:27:13 UTC · 1 changed
+- ui-pentest ×1: persistence/recovery.ts (+4)
+### · 2026-08-12 13:58:48 UTC · 3 changed
+- core ×3: config/types.ts (+11), runtime/runtime.ts (+17), runtime/types.ts (+7)
+### · 2026-08-12 14:12:56 UTC · 1 changed
+- ui-pentest ×1: cli/safety-respond.ts (del)
+### · 2026-08-12 14:27:57 UTC · 2 changed
+- ui-pentest ×2: cli/safety-respond.ts (new), scanners/miniapp-scanner.ts (+32)
+### · 2026-08-12 14:32:40 UTC · 1 changed
+- core ×1: runtime/runtime.ts (-9)
+### · 2026-08-12 16:13:51 UTC · 1 changed
+- core ×1: runtime/runtime.ts (+27)
+### · 2026-08-12 16:17:16 UTC · 2 changed
+- core ×1: runtime/runtime.ts (M)
+- ui-pentest ×1: ui-pentest/dev.ts (+8)
+### · 2026-08-12 16:23:56 UTC · 1 changed
+- ui-pentest ×1: ui-pentest/dev.ts (+5)
+### · 2026-08-13 02:17:51 UTC · 1 changed
+- core ×1: runtime/runtime.ts (+10)
+### · 2026-08-13 02:18:27 UTC · 1 changed
+- core ×1: runtime/runtime.ts (+72)
+### · 2026-08-13 02:24:49 UTC · 2 changed
+- core ×2: runtime/runtime.ts (+89), runtime/types.ts (+28)
+### · 2026-08-13 02:27:29 UTC · 2 changed
+- core ×1: runtime/runtime.ts (+10)
+- ui-pentest ×1: src/server.ts (+55)
+### · 2026-08-13 02:30:50 UTC · 6 changed
+- core ×1: runtime/runtime.ts (+42)
+- ui-pentest ×5: src/server.ts (+3), autonomous/orchestrator.ts (+14), runtime/types.ts (+7), runtime/list-page.tsx (+2) +1 more
+### · 2026-08-13 02:31:27 UTC · 1 changed
+- ui-pentest ×1: runtime/list-page.tsx (+21)
+### · 2026-08-13 02:32:41 UTC · 1 changed
+- ui-pentest ×1: runtime/ConcurrencyPanel.tsx (new)
+### · 2026-08-13 02:47:48 UTC · 373 changed
+- core ×295: evolve/fitness.ts (M), evolve/store.ts (M), evolve/govern.ts (M), evolve/types.ts (M) +291 more
+- ui-pentest ×67: src/server.ts (+189), self-healing/watchdog.ts (M), autonomous/safety-guard.ts (M), persistence/recovery.ts (M) +63 more
+- cli ×3: src/main.ts (M), cli/package.json (M), cli/tsconfig.json (M)
+- scripts ×3: scripts/generate-builtin-assets.ts (M), scripts/build.ts (M), scripts/devlog-hook.mjs (M)
+- root ×5: AGENTS.md (M), ARCHITECTURE.md (M), package.json (M), tsconfig.json (M) +1 more
+### · 2026-08-13 03:26:22 UTC · 2 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+- ui-pentest ×1: lib/ddddocr-solver.ts (+21)
+### · 2026-08-13 06:18:05 UTC · 1 changed
+- ui-pentest ×1: runtime/ConcurrencyPanel.tsx (+19)
+### · 2026-08-13 14:02:04 UTC · 2 changed
+- core ×2: builtin/vuln-mining.md (+11), builtin/autonomous-pentest.md (+23)
+### · 2026-08-13 16:40:21 UTC · 9 changed
+- ui-pentest ×9: src/server.ts (+6), miniapp/page.tsx (+4), miniapp/UploadZone.tsx (+26), miniapp/TaskDetail.tsx (+17) +5 more
+### · 2026-08-14 16:15:04 UTC · 3 changed
+- core ×3: builtin/vuln-mining.md (+6), builtin/autonomous-pentest.md (+17), tools/pentest-workspace.ts (+14)
+### · 2026-08-14 17:10:44 UTC · 1 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+### · 2026-08-15 06:26:39 UTC · 8 changed
+- core ×5: config/types.ts (+39), config/index.ts (+69), extension/scope-match.ts (+11), extension/scope-guard.ts (M) +1 more
+- ui-pentest ×3: autonomous/safety-guard.ts (+9), autonomous/builtin-probes.ts (+29), ui-pentest/package.json (+1)
+### · 2026-08-15 06:35:07 UTC · 6 changed
+- core ×1: extension/scope-guard.ts (+34)
+- ui-pentest ×5: src/server.ts (+49), autonomous/orchestrator.ts (+32), config/safety-mode.tsx (+263), config/page.tsx (+1) +1 more
+### · 2026-08-15 06:36:03 UTC · 3 changed
+- ui-pentest ×3: autonomous/safety-guard.ts (+1), config/safety-mode.tsx (M), data/app-nav.ts (M)
+### · 2026-08-15 06:44:11 UTC · 4 changed
+- core ×4: config/builtin-assets.generated.ts (M), extension/guard-disabled-bypass.test.ts (+3), extension/scope-match.test.ts (+13), extension/scope-guard.ts (+6)
+### · 2026-08-15 06:49:28 UTC · 3 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+- ui-pentest ×2: nps/types.ts (new), nps/config-store.ts (new)
+### · 2026-08-15 06:52:11 UTC · 4 changed
+- ui-pentest ×4: nps/store.ts (new), nps/proxy.ts (new), nps/client.ts (new), easm/store.ts (+46)
+### · 2026-08-15 07:18:25 UTC · 8 changed
+- core ×2: config/builtin-assets.generated.ts (M), nps-operator/SKILL.md (+13)
+- ui-pentest ×6: src/server.ts (+153), nps/topology.ts (new), nps/page.tsx (new), lib/api.ts (+96) +2 more
+### · 2026-08-15 09:16:53 UTC · 2 changed
+- ui-pentest ×2: nps/client.test.ts (new), nps/proxy.ts (-5)
+### · 2026-08-15 14:31:36 UTC · 7 changed
+- core ×2: builtin/code-audit.md (+5), tools/index.ts (+2)
+- ui-pentest ×4: src/server.ts (+1), mcp-servers/mcp-protocol.ts (+62), mcp-servers/sqlmap-runner.ts (M), mcp-servers/vuln-mining.ts (-5)
+- docs ×1: docs/new-modules-outline.md (M)
+### · 2026-08-15 14:40:46 UTC · 2 changed
+- core ×2: builtin/vuln-mining.md (-1), builtin/autonomous-pentest.md (-1)
+### · 2026-08-15 14:41:40 UTC · 2 changed
+- core ×2: builtin/vuln-mining.md (M), builtin/autonomous-pentest.md (M)
+### · 2026-08-15 15:00:22 UTC · 10 changed
+- core ×6: mcp/index.ts (+70), config/index.ts (+6), config/builtin-assets.generated.ts (M), extension/tool-classify.ts (-1) +2 more
+- ui-pentest ×4: src/server.ts (+23), autonomous/orchestrator.ts (M), config/mcp.tsx (+31), lib/api.ts (+5)
+### · 2026-08-15 15:06:07 UTC · 1 changed
+- ui-pentest ×1: config/mcp.tsx (+24)
+### · 2026-08-16 06:17:21 UTC · 2 changed
+- core ×2: prompts/index.ts (+7), config/index.ts (+8)
+### · 2026-08-16 06:33:10 UTC · 117 changed
+- core ×43: evolve/fitness.ts (M), evolve/store.ts (M), evolve/govern.ts (M), evolve/types.ts (M) +39 more
+- ui-pentest ×62: src/server.ts (+95), self-healing/watchdog.ts (M), autonomous/safety-guard.ts (M), persistence/recovery.ts (M) +58 more
+- cli ×3: src/main.ts (M), cli/package.json (M), cli/tsconfig.json (M)
+- scripts ×3: scripts/generate-builtin-assets.ts (M), scripts/build.ts (M), scripts/devlog-hook.mjs (M)
+- docs ×1: docs/new-modules-outline.md (M)
+- root ×5: AGENTS.md (M), ARCHITECTURE.md (M), package.json (M), tsconfig.json (M) +1 more
+### · 2026-08-16 06:35:40 UTC · 3 changed
+- ui-pentest ×3: autonomous/AutonomousDashboard.tsx (+42), miniapp/page.tsx (+17), hooks/useMiniapp.ts (+64)
+### · 2026-08-16 07:15:14 UTC · 5 changed
+- core ×3: builtin/vuln-mining.md (M), builtin/autonomous-pentest.md (+10), runtime/runtime.ts (+12)
+- ui-pentest ×2: src/server.ts (+75), crypto/host-crypto-engine.ts (+1)
+### · 2026-08-16 07:25:13 UTC · 113 changed
+- core ×42: evolve/fitness.ts (M), evolve/store.ts (M), evolve/govern.ts (M), evolve/types.ts (M) +38 more
+- ui-pentest ×59: src/server.ts (M), self-healing/watchdog.ts (M), autonomous/safety-guard.ts (M), persistence/recovery.ts (M) +55 more
+- cli ×3: src/main.ts (M), cli/package.json (M), cli/tsconfig.json (M)
+- scripts ×3: scripts/generate-builtin-assets.ts (M), scripts/build.ts (M), scripts/devlog-hook.mjs (M)
+- docs ×1: docs/new-modules-outline.md (M)
+- root ×5: AGENTS.md (M), ARCHITECTURE.md (M), package.json (M), tsconfig.json (M) +1 more
+### · 2026-08-16 08:01:15 UTC · 1 changed
+- ui-pentest ×1: hooks/useMiniapp.ts (+2)
+### · 2026-08-16 15:24:08 UTC · 37 changed
+- core ×21: evolve/mount.ts (+8), builtin/autonomous-pentest.md (+1), prompts/index.ts (M), config/builtin-assets.generated.ts (M) +17 more
+- ui-pentest ×14: src/server.ts (+97), nps/store.ts (+16), nps/types.ts (+4), nps/page.tsx (+73) +10 more
+- scripts ×1: scripts/generate-builtin-assets.ts (+21)
+- docs ×1: docs/new-modules-outline.md (M)
+### · 2026-08-17 05:20:25 UTC · 2 changed
+- ui-pentest ×2: src/server.ts (+15), easm/store.ts (+4)

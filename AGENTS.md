@@ -15,8 +15,8 @@
 ```
 packages/
   core/       → @tch/core        配置管理、provider/model/tool/skill/prompt 注册
-  ui-web/     → @tch/ui-web      Web UI + REST API（Bun.serve）
-  ui-tui/     → @tch/ui-tui      终端 UI（Ink）
+  ui-pentest/ → @tch/ui-pentest  Web UI + REST API（Bun.serve，PhantomWeave 渗透专用 UI）
+  ui-tui/     → @tch/ui-tui      终端 UI（pi-tui）
 apps/
   cli/        → @tch/cli         命令行入口（Commander → web/tui 模式）
 ```

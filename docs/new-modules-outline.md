@@ -16,7 +16,7 @@
 | 执行层 | Solver Docker 沙箱、RuntimeBridge、RPC | 代码审计/模糊测试/免杀样本都在 Solver 容器内执行，天然隔离 |
 | 调度层 | AutonomousOrchestrator、phaseOrder、priority-queue | 新增 phase（审计/挖掘/免杀循环），挂到现有 orchestrator |
 | 工具层 | MCP server 注册机制（`mcp-servers/*.ts`） | 每个 SAST/Fuzz/免杀工具封装成一个 MCP server |
-| 知识层 | Skill 体系（`config/skills/builtin/*`） | 为每个新板块写一个顶层 skill + 专项 skill |
+| 知识层 | Skill 体系（`assets/skills/builtin/*`） | 为每个新板块写一个顶层 skill + 专项 skill |
 | 安全层 | `security/boundary-checker.ts`、`recovery/SafetyGatekeeper`、`rules/safety-rules.ts` | 免杀板块强约束：必须授权范围 + 人工二次确认 |
 | UI 层 | `data/app-nav.ts` + `app.tsx Router()` + `lib/api.ts` + `server.ts` | 每板块新增一个 navGroup 项 + 路由 + API 域 |
 | 报告层 | `autonomous/report/templates/*` | 复用 executive-summary / technical-details / remediation 三模板 |
@@ -75,7 +75,7 @@ ingest → parse(AST) → taint/sink 定位 → LLM 验证 → 去重/分诊 →
   - `ast-grep-runner.ts` — 封装 ast-grep（结构化搜索）
   - `codeql-runner.ts`（可选）— 封装 CodeQL database 创建 + query
   - `gitleaks-runner.ts` — 密钥扫描
-- **新增 Skill**（`packages/core/src/config/skills/builtin/`）：
+- **新增 Skill**（`packages/core/assets/skills/builtin/`）：
   - `code-audit-workflow/SKILL.md` — 顶层编排（六阶段 + source 字段强制 + 反幻觉）
   - `taint-analysis/` — 污点流专项
   - `php-audit/` `java-audit/` `js-ts-audit/` `python-audit/` — 语言专项
@@ -231,7 +231,7 @@ recon 产出资产 → 端点/参数挖掘 → 模糊策略选择 → 并行 Fuz
 
 | 项 | 状态 | 文件 |
 |----|------|------|
-| 三大板块顶层 workflow skill | 已有（v1.0） | `skills/builtin/{code-audit,vuln-mining,evasion}-workflow/SKILL.md` |
+| 三大板块顶层 workflow skill | 已有（v1.0） | `packages/core/assets/skills/builtin/{code-audit,vuln-mining,evasion}-workflow/SKILL.md` |
 | 三大板块顶层 MCP server | 已有（v1.0） | `mcp-servers/{code-audit,vuln-mining,evasion}.ts` |
 | 三板块 UI 四层（nav/route/api/server） | 已有（v1.0） | app-nav / app.tsx / lib/api.ts / server.ts + server/{code-audit,vuln-mining,evasion}.ts |
 | 三大板块 Solver Prompt | ✅ P0 新增 | `prompts/builtin/{code-audit,vuln-mining,evasion}.md` |
