@@ -867,3 +867,9 @@ stop. Newest entries are at the **bottom** — read bottom-up to get up to speed
 - core ×15: evolve/fitness.ts (new), evolve/ingest-util.ts (new), evolve/mount.ts (new), evolve/store.ts (new) +11 more
 - ui-tui ×4: src/solver-app.ts (new), src/index.ts (new), ui-tui/package.json (new), ui-tui/tsconfig.json (new)
 - libs ×11: src/server.ts (new), ui/index.html (new), ui/app.css (new), ui/app.ts (new) +7 more
+### · 2026-08-25 08:20:37 UTC · 1 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+### · 2026-08-25 08:31:35 UTC · 1 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+### · 2026-08-25 08:47:09 UTC · 1 changed
+- core ×1: config/builtin-assets.generated.ts (M)

@@ -22,7 +22,18 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 .env.production.local
 .env.local
 
-bin
+# 编译产出 / 二进制可执行(bun build 产物,从不入库;用 Release 发布页下载)
+bin/
+bin/**
+packages/core/src/runtime/assets/bin/
+packages/core/src/runtime/assets/tch-agent-*
+packages/**/assets/tch-agent-*
+tch-agent-linux-x64
+tch-agent-darwin-x64
+tch-agent-*.exe
+*.exe
+# 运行期 assets 下可能被脚本误放的二进制(嵌套路径兜底)
+packages/core/src/runtime/assets/packages/
 
 # caches
 .eslintcache
