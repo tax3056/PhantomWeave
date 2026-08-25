@@ -718,3 +718,152 @@ stop. Newest entries are at the **bottom** — read bottom-up to get up to speed
 - docs ×1: docs/new-modules-outline.md (M)
 ### · 2026-08-17 05:20:25 UTC · 2 changed
 - ui-pentest ×2: src/server.ts (+15), easm/store.ts (+4)
+### · 2026-08-17 11:51:28 UTC · 1 changed
+- root ×1: .gitignore (+6)
+### · 2026-08-18 07:53:08 UTC · 1 changed
+- ui-pentest ×1: miniapp/UploadZone.tsx (+189)
+### · 2026-08-18 08:57:57 UTC · 7 changed
+- ui-pentest ×7: src/server.ts (+25), miniapp/page.tsx (M), miniapp/TaskDetail.tsx (+9), rules/miniapp-sensitive-rules.ts (+46) +3 more
+### · 2026-08-18 12:32:13 UTC · 1 changed
+- ui-pentest ×1: lib/miniapp-unpacker.ts (+176)
+### · 2026-08-18 15:58:41 UTC · 2 changed
+- ui-pentest ×2: lib/miniapp-unpacker.ts (+18), scanners/miniapp-scanner.ts (+25)
+### · 2026-08-18 16:45:02 UTC · 1 changed
+- ui-pentest ×1: miniapp/UploadZone.tsx (+38)
+### · 2026-08-18 17:28:08 UTC · 7 changed
+- ui-pentest ×7: src/server.ts (+61), rules/miniapp-sensitive-rules.ts (+369), lib/api.ts (+4), hooks/useMiniapp.ts (+51) +3 more
+### · 2026-08-19 03:38:57 UTC · 11 changed
+- ui-pentest ×11: src/server.ts (+130), miniapp/page.tsx (+65), miniapp/UploadZone.tsx (+34), miniapp/TaskList.tsx (+59) +7 more
+### · 2026-08-19 08:01:31 UTC · 3 changed
+- ui-pentest ×3: miniapp/page.tsx (+4), miniapp/TaskList.tsx (+259), hooks/useMiniapp.ts (+88)
+### · 2026-08-19 08:58:23 UTC · 1 changed
+- ui-pentest ×1: miniapp/TaskList.tsx (+19)
+### · 2026-08-19 11:42:45 UTC · 1 changed
+- ui-pentest ×1: scanners/miniapp-scanner.ts (+135)
+### · 2026-08-19 17:18:16 UTC · 1 changed
+- ui-pentest ×1: scanners/miniapp-scanner.ts (+43)
+### · 2026-08-19 17:20:45 UTC · 1 changed
+- ui-pentest ×1: scanners/miniapp-scanner.ts (M)
+### · 2026-08-19 17:34:33 UTC · 1 changed
+- ui-pentest ×1: miniapp/TaskList.tsx (+5)
+### · 2026-08-20 02:37:40 UTC · 1 changed
+- ui-pentest ×1: lib/miniapp-unpacker.ts (+102)
+### · 2026-08-20 03:16:37 UTC · 1 changed
+- ui-pentest ×1: lib/miniapp-unpacker.ts (+7)
+### · 2026-08-20 03:29:31 UTC · 5 changed
+- ui-pentest ×5: src/server.ts (+41), miniapp/page.tsx (+26), miniapp/TaskList.tsx (+38), lib/api.ts (+10) +1 more
+### · 2026-08-20 04:23:17 UTC · 10 changed
+- core ×3: runtime/runtime.ts (+93), runtime/types.ts (+7), runtime/concurrency-slot.test.ts (new)
+- ui-pentest ×7: src/server.ts (+269), runtime/ConcurrencyPanel.tsx (+1), miniapp/page.tsx (+18), miniapp/TaskList.tsx (+39) +3 more
+### · 2026-08-20 04:33:18 UTC · 25 changed
+- core ×9: evolve/index.ts (M), config/types.ts (M), config/index.ts (M), config/builtin-assets.generated.ts (M) +5 more
+- ui-pentest ×16: src/server.ts (M), autonomous/safety-guard.ts (M), runtime/ConcurrencyPanel.tsx (M), runtime/detail-page.tsx (M) +12 more
+### · 2026-08-20 08:46:14 UTC · 1 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+### · 2026-08-20 09:41:51 UTC · 5 changed
+- core ×4: config/builtin-assets.generated.ts (M), runtime/queued-launch-rehydrate.test.ts (new), runtime/runtime.ts (+131), runtime/queued-launch-store.ts (new)
+- ui-pentest ×1: src/server.ts (+31)
+### · 2026-08-22 04:12:09 UTC · 3 changed
+- ui-pentest ×3: miniapp/page.tsx (+43), miniapp/TaskList.tsx (+42), hooks/useMiniapp.ts (+49)
+### · 2026-08-22 04:18:53 UTC · 6 changed
+- ui-pentest ×6: src/server.ts (+15), miniapp/page.tsx (+46), lib/api.ts (+9), hooks/useMiniapp.ts (+34) +2 more
+### · 2026-08-22 04:40:59 UTC · 2 changed
+- ui-pentest ×2: miniapp/page.tsx (+62), miniapp/TaskList.tsx (-1)
+### · 2026-08-23 09:11:58 UTC · 6 changed
+- ui-pentest ×6: src/server.ts (+4), config/scanners.tsx (+16), miniapp/page.tsx (+5), miniapp/TaskList.tsx (+10) +2 more
+### · 2026-08-23 12:56:18 UTC · 14 changed
+- core ×1: builtin/autonomous-pentest.md (+29)
+- ui-pentest ×13: src/server.ts (-25), nps/mine-launcher.ts (new), nps/store.ts (+165), nps/types.ts (+53) +9 more
+### · 2026-08-23 13:39:34 UTC · 2 changed
+- ui-pentest ×2: nps/handoff-watcher.ts (M), __tests__/handoff.test.ts (-20)
+### · 2026-08-23 14:11:54 UTC · 5 changed
+- ui-pentest ×5: nps/proxy.ts (M), nps/handoff-watcher.ts (+1), nps/tunnel-action.ts (+1), nps/page.tsx (-1) +1 more
+### · 2026-08-23 14:45:36 UTC · 2 changed
+- core ×1: config/builtin-assets.generated.ts (M)
+- ui-pentest ×1: nps/tunnel-action.ts (+10)
+### · 2026-08-23 18:52:22 UTC · 18 changed
+- ui-pentest ×12: src/server.ts (+27), autonomous/orchestrator.ts (+99), autonomous/AutonomousDashboard.tsx (+147), tactical/TacticalPackManager.tsx (new) +8 more
+- scripts ×1: scripts/gen-codeindex.ts (new)
+- docs ×3: docs/files.md (new), docs/symbols.md (new), docs/code-index.md (new)
+- root ×2: AGENTS.md (+10), CLAUDE.md (+9)
+### · 2026-08-23 19:31:50 UTC · 1 changed
+- ui-pentest ×1: data/tactical-instructions.ts (+20)
+### · 2026-08-23 20:33:27 UTC · 1 changed
+- ui-pentest ×1: autonomous/orchestrator.ts (M)
+### · 2026-08-23 20:47:02 UTC · 3 changed
+- ui-pentest ×3: autonomous/priority-queue.ts (+15), autonomous/orchestrator.ts (+9), autonomous/task-manager.ts (+35)
+### · 2026-08-23 21:03:05 UTC · 3 changed
+- ui-pentest ×3: src/server.ts (M), autonomous/orchestrator.ts (-5), autonomous/AutonomousDashboard.tsx (+2)
+### · 2026-08-24 05:10:24 UTC · 5 changed
+- ui-pentest ×5: src/server.ts (+16), autonomous/orchestrator.ts (+46), autonomous/feedback-loop.ts (+2), remote/worker-registry.ts (+13) +1 more
+### · 2026-08-24 05:18:21 UTC · 4 changed
+- ui-pentest ×4: src/server.ts (+15), autonomous/orchestrator.ts (-1), autonomous/AutonomousDashboard.tsx (+42), lib/api.ts (+2)
+### · 2026-08-24 05:21:07 UTC · 1 changed
+- ui-pentest ×1: autonomous/orchestrator.ts (+1)
+### · 2026-08-24 05:40:59 UTC · 1 changed
+- ui-pentest ×1: autonomous/orchestrator.ts (+44)
+### · 2026-08-24 05:59:19 UTC · 1 changed
+- ui-pentest ×1: autonomous/orchestrator.ts (-4)
+### · 2026-08-24 08:33:48 UTC · 2 changed
+- ui-pentest ×2: src/server.ts (+3), src/autonomous-worker.ts (+4)
+### · 2026-08-24 09:27:18 UTC · 12 changed
+- core ×1: runtime/runtime.ts (+20)
+- ui-pentest ×11: src/server.ts (+381), autonomous/priority-queue.ts (+47), autonomous/orchestrator.ts (+14), autonomous/task-manager.ts (+36) +7 more
+### · 2026-08-24 10:57:50 UTC · 4 changed
+- core ×1: builtin/autonomous-pentest.md (+2)
+- ui-pentest ×3: autonomous/orchestrator.ts (+24), autonomous/task-manager.ts (+18), scripts/_tsc-check.ts (new)
+### · 2026-08-24 11:07:03 UTC · 2 changed
+- ui-pentest ×2: src/server.ts (+16), scan/InterfaceScanner.tsx (+37)
+### · 2026-08-24 11:10:51 UTC · 1 changed
+- ui-pentest ×1: scan/InterfaceScanner.tsx (+35)
+### · 2026-08-24 11:30:42 UTC · 1 changed
+- core ×1: builtin/autonomous-pentest.md (M)
+### · 2026-08-24 11:36:56 UTC · 1 changed
+- ui-pentest ×1: autonomous/orchestrator.ts (+13)
+### · 2026-08-24 12:10:00 UTC · 6 changed
+- ui-pentest ×6: src/server.ts (+17), autonomous/orchestrator.ts (+41), autonomous/task-manager.ts (+17), scan/InterfaceScanner.tsx (M) +2 more
+### · 2026-08-24 12:21:40 UTC · 2 changed
+- ui-pentest ×2: autonomous/task-manager.ts (+3), scan/InterfaceScanner.tsx (+30)
+### · 2026-08-24 13:33:06 UTC · 6 changed
+- ui-pentest ×6: src/server.ts (+99), autonomous/orchestrator.ts (+10), autonomous/AutonomousDashboard.tsx (+72), server/vuln-sites-export.ts (new) +2 more
+### · 2026-08-24 13:34:39 UTC · 3 changed
+- ui-pentest ×3: src/server.ts (+29), autonomous/AutonomousDashboard.tsx (+26), lib/api.ts (M)
+### · 2026-08-24 13:35:36 UTC · 1 changed
+- ui-pentest ×1: autonomous/AutonomousDashboard.tsx (+13)
+### · 2026-08-24 13:41:34 UTC · 1 changed
+- ui-pentest ×1: server/vuln-sites-export.ts (+48)
+### · 2026-08-24 14:12:21 UTC · 4 changed
+- ui-pentest ×4: src/server.ts (+16), scan/InterfaceScanner.tsx (+80), lib/api.ts (+9), scanners/batch-store.ts (+28)
+### · 2026-08-24 14:37:20 UTC · 8 changed
+- ui-pentest ×8: src/server.ts (+249), autonomous/orchestrator.ts (+81), autonomous/task-manager.ts (+31), scan/InterfaceScanner.tsx (+119) +4 more
+### · 2026-08-24 14:46:47 UTC · 4 changed
+- ui-pentest ×4: src/server.ts (+33), persistence/recovery.ts (+7), autonomous/orchestrator.ts (+55), src/autonomous-worker.ts (+36)
+### · 2026-08-24 14:59:29 UTC · 3 changed
+- ui-pentest ×3: src/server.ts (+55), autonomous/AutonomousDashboard.tsx (+225), lib/api.ts (+20)
+### · 2026-08-24 15:20:44 UTC · 1 changed
+- ui-pentest ×1: scan/InterfaceScanner.tsx (M)
+### · 2026-08-24 15:38:32 UTC · 3 changed
+- ui-pentest ×3: src/server.ts (+75), scan/InterfaceScanner.tsx (+26), lib/api.ts (+7)
+### · 2026-08-24 17:26:58 UTC · 1 changed
+- ui-pentest ×1: scan/InterfaceScanner.tsx (+49)
+### · 2026-08-25 04:03:37 UTC · 4 changed
+- ui-pentest ×4: src/server.ts (+73), scan/InterfaceScanner.tsx (+25), easm/page.tsx (+9), lib/api.ts (+7)
+### · 2026-08-25 04:31:19 UTC · 7 changed
+- core ×1: builtin/autonomous-pentest.md (M)
+- ui-pentest ×6: src/server.ts (+19), scan/InterfaceScanner.tsx (+19), server/vuln-sites-export.ts (+6), lib/api.ts (+1) +2 more
+### · 2026-08-25 05:01:31 UTC · 3 changed
+- ui-pentest ×3: src/server.ts (+74), runtime/list-page.tsx (+92), lib/api.ts (+16)
+### · 2026-08-25 05:03:37 UTC · 3 changed
+- ui-pentest ×3: src/server.ts (+4), redteam/types.ts (+32), redteam/payload.ts (+2)
+### · 2026-08-25 05:53:36 UTC · 6 changed
+- ui-pentest ×6: src/server.ts (+42), reports/page.tsx (+115), server/reproduce.ts (new), lib/api.ts (+15) +2 more
+### · 2026-08-25 06:06:30 UTC · 1 changed
+- ui-pentest ×1: server/reproduce.ts (M)
+### · 2026-08-25 06:19:11 UTC · 30 changed
+- core ×15: evolve/fitness.ts (del), evolve/ingest-util.ts (del), evolve/mount.ts (del), evolve/store.ts (del) +11 more
+- ui-tui ×4: src/solver-app.ts (del), src/index.ts (del), ui-tui/package.json (del), ui-tui/tsconfig.json (del)
+- libs ×11: src/server.ts (del), ui/index.html (del), ui/app.css (del), ui/app.ts (del) +7 more
+### · 2026-08-25 06:31:48 UTC · 30 changed
+- core ×15: evolve/fitness.ts (new), evolve/ingest-util.ts (new), evolve/mount.ts (new), evolve/store.ts (new) +11 more
+- ui-tui ×4: src/solver-app.ts (new), src/index.ts (new), ui-tui/package.json (new), ui-tui/tsconfig.json (new)
+- libs ×11: src/server.ts (new), ui/index.html (new), ui/app.css (new), ui/app.ts (new) +7 more

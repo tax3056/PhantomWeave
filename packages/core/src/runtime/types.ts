@@ -135,8 +135,15 @@ export interface RuntimeConcurrencyLabel {
 export interface RuntimeConcurrencyStatus {
     /** Global cap on simultaneously running solvers (hot-tunable). */
     maxRunning: number
-    /** Solvers currently occupying a running slot (running + idle + starting + stalled). */
+    /** Solvers currently occupying a running slot (running + starting + stalled).
+     *  NOTE: idle solvers do NOT hold a slot — their slot is released the instant
+     *  they go idle (agent_end), so the queue can drain into it. They stay alive
+     *  for follow-ups and re-acquire a slot only when a prompt/steer/follow_up
+     *  wakes them back to running. */
     running: number
+    /** Solvers idle (task finished, container alive awaiting follow-up). Do not
+     *  count against `running`/`maxRunning` — see the idle release model. */
+    idle: number
     /** Solvers waiting for a slot. */
     queued: number
     /** Per-label live occupancy. */

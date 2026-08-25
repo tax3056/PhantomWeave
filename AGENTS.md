@@ -10,6 +10,16 @@
 - **测试**: `bun test`（packages/core）
 - **类型检查**: `bun run typecheck`
 
+## 代码导航（项目超 15 万行，禁止整仓通读）
+
+- 目录地图/依赖方向/契约面：[docs/code-index.md](docs/code-index.md)
+- 符号表（每文件 export + 首行注释，grep 定位）：[docs/symbols.md](docs/symbols.md)
+- 规模剖面（按目录文件数/行数）：[docs/files.md](docs/files.md)
+- 索引腐化重跑：`bun run scripts/gen-codeindex.ts`
+
+读代码顺序：先 code-index.md 建全景 → `grep "符号" docs/symbols.md` 定位文件 → 再 Read 精读。
+单点查不到的文件再用 Grep/Glob；不要通读 server.ts / lib/api.ts / components/。
+
 ## 仓库结构
 
 ```

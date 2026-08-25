@@ -37,6 +37,7 @@ import {
     resolveDockerfilePath,
     resolveSolverInjection,
 } from "./helpers"
+import { persistQueuedLaunch, clearQueuedLaunch, listQueuedLaunches } from "./queued-launch-store"
 const SOLVER_NAME_PREFIX = "tch-solver"
 
 // ── Container health watchdog ──
@@ -664,6 +665,17 @@ export class RuntimeManager {
     private stallPolicy: "never_suspend" | "restart" = "never_suspend"
     /** Per-solver stdout-silence threshold (ms); 0 → built-in READ_STALL_TIMEOUT_MS */
     private stallThresholdMsOverride = 0
+    /** solverId → label it holds a running slot under. Absent ⇒ slot not held
+     *  (idle / queued / terminal). The single source of truth for slot ownership,
+     *  making release idempotent by id (no double-release, no reliance on status). */
+    private slotHeld = new Map<string, string>()
+    /** Callbacks fired whenever running/queue/idle/slot state changes, so the
+     *  server can push a fresh snapshot without waiting for an agent event. */
+    private concurrencyChangedCbs: Array<() => void> = []
+    private onConcurrencyChanged: (() => void) | null = null
+    /** Re-entrancy guard for rehydrateQueuedLaunches (per-process; the method is
+     *  fire-and-forget from reconnect, so two reconnects must not double-pump). */
+    private rehydrateInFlight = false
 
     constructor(config: ConfigManager, hostBridgeHandlers: HostBridgeHandler[]) {
         // C-01: 直接用 Dockerode 默认解析（/var/run/docker.sock 或 DOCKER_HOST 环境变量）。
@@ -917,14 +929,11 @@ export class RuntimeManager {
     }
 
     private clearSolverRuntimeState(solverId: string): void {
-        // Release the running slot when a solver leaves a live status. The caller has
-        // already set the terminal status (stopped/error) by this point, so this frees
-        // the global+label budget and wakes the next queued launcher. Solvers that were
-        // still queued never acquired a slot → skip the release for them.
-        const solver = this.solvers.get(solverId)
-        if (solver && solver.status !== "queued") {
-            this.releaseRunningSlot(solver.containerLabel ?? "")
-        }
+        // Release the running slot (idempotent by solverId — safe even if the
+        // solver was already deleted from this.solvers or this is the second
+        // call, e.g. stopSolver's explicit release + terminal cleanup). Queued
+        // solvers never entered slotHeld, so this is a no-op for them.
+        this.releaseSolverSlot(solverId)
         this.stopHeartbeat(solverId)
         this.procs.delete(solverId)
         this.solverEnvs.delete(solverId)
@@ -1403,16 +1412,33 @@ export class RuntimeManager {
         // Register the solver as "queued" before blocking so the UI sees it while waiting.
         const queued = this.placeQueued(id, label, { promptName, task, autonomousTaskId: options?.autonomousTaskId?.trim() })
 
+        // Persist to the on-disk queued-launch ledger so a host restart can
+        // rehydrate this solver even if it never reached a container. Pure
+        // in-memory queued/starting placeholders are otherwise lost on restart
+        // (reconnect only re-claims solvers whose Docker container is running).
+        // Cleared once the container is confirmed running — see doLaunch — or on
+        // terminal launch failure — see runQueuedLaunch's catch.
+        persistQueuedLaunch({
+            solverId: queued.id,
+            promptName,
+            task,
+            solverEnv,
+            containerLabel: label || undefined,
+            autonomousTaskId: options?.autonomousTaskId?.trim(),
+            extraBinds: options?.extraBinds,
+            createdAt: queued.createdAt,
+        })
+
         // Fast path: a slot is free right now → acquire inline (resolves in a microtask)
         // and run the real launch before returning. The caller gets a running solver.
         if (this.runningCount < this.maxRunning && this.labelSlotOk(label)) {
-            await this.acquireRunningSlot(label)
+            await this.acquireRunningSlot(label, queued.id)
             return this.runQueuedLaunch(promptName, task, solverEnv, options, label, queued.id)
         }
         // Slow path: no slot yet. Return the queued placeholder immediately so the HTTP
         // request does not block on the FIFO wait; the real launch runs in the background
         // once a slot frees (status transitions queued → starting → running via SSE).
-        this.queueBackgroundLaunch(label, () => this.runQueuedLaunch(promptName, task, solverEnv, options, label, queued.id))
+        this.queueBackgroundLaunch(label, queued.id, () => this.runQueuedLaunch(promptName, task, solverEnv, options, label, queued.id))
         return queued
     }
 
@@ -1435,26 +1461,29 @@ export class RuntimeManager {
             existing.status = "starting"
             delete existing.queuePosition
         }
+        this.recomputeQueuePositions()
         try {
             return await this.doLaunch(promptName, task, solverEnv, options)
         } catch (err) {
             // On launch failure the container never went live — free the slot now.
-            this.releaseRunningSlot(label)
+            this.releaseSolverSlot(solverId)
             const s = this.solvers.get(solverId)
             if (s && s.status !== "queued") {
                 s.status = "error"
                 s.error = err instanceof Error ? err.message : String(err)
             }
+            // A doomed launch must not be rehydrated on restart — drop the ledger entry.
+            clearQueuedLaunch(solverId)
             throw err
         }
-        // On success the slot stays held until a live→terminal transition.
+        // On success the slot stays held until the solver goes idle or terminal.
     }
 
     /** Wait for a running slot in the background, then run runQueuedLaunch.
      *  Used by the slow path so launch() can return a queued placeholder immediately.
      *  Errors flip the placeholder to error and release the slot. */
-    private queueBackgroundLaunch(label: string, run: () => Promise<SolverInstance>) {
-        this.acquireRunningSlot(label)
+    private queueBackgroundLaunch(label: string, solverId: string, run: () => Promise<SolverInstance>) {
+        this.acquireRunningSlot(label, solverId)
             .then(() => run())
             .catch(() => {
                 // run() already released the slot and marked the solver; swallow.
@@ -1464,14 +1493,16 @@ export class RuntimeManager {
             })
     }
 
-    /** Is a solver operational enough to count against the running budget? */
+    /** Is a solver operational enough to count against the running budget?
+     *  idle is NOT live for slot purposes (its slot is released on agent_end),
+     *  but it is still tracked as "alive" elsewhere (UI, heartbeat). */
     private static isLiveStatus(status: string): boolean {
         return status === "running" || status === "idle" || status === "starting" || status === "stalled"
     }
 
     /** Acquire a running slot, waiting FIFO (global then per-label) when at capacity.
-     *  The slot for a successfully launched solver is held until it goes terminal. */
-    private acquireRunningSlot(label: string): Promise<void> {
+     *  The slot for a successfully launched solver is held until it goes idle/terminal. */
+    private acquireRunningSlot(label: string, solverId: string): Promise<void> {
         const globalOk = () => this.runningCount < this.maxRunning
         const labelOk = () => {
             const q = this.labelLimits.get(label)
@@ -1481,16 +1512,23 @@ export class RuntimeManager {
         if (globalOk() && labelOk()) {
             this.runningCount += 1
             this.labelActive.set(label, (this.labelActive.get(label) ?? 0) + 1)
+            this.slotHeld.set(solverId, label)
+            this.notifyConcurrencyChanged()
             return Promise.resolve()
         }
 
         return new Promise<void>((resolve) => {
             const waiter = () => {
-                // Recheck both budgets when woken (limits may have changed via hot-tune).
-                this.labelQueues.get(label)?.splice(this.labelQueues.get(label)!.indexOf(waiter), 1)
+                // The waker (releaseSolverSlot / drainQueues) already shifted this
+                // waiter out of the label queue before calling it — no splice needed
+                // (and splicing by indexOf here would corrupt the queue, since the
+                // waiter is no longer in it). Re-check budgets when woken (limits may
+                // have changed via hot-tune) and re-acquire, or requeue at the end.
                 if (globalOk() && labelOk()) {
                     this.runningCount += 1
                     this.labelActive.set(label, (this.labelActive.get(label) ?? 0) + 1)
+                    this.slotHeld.set(solverId, label)
+                    this.notifyConcurrencyChanged()
                     resolve()
                 } else {
                     // Still blocked — requeue at end.
@@ -1508,15 +1546,25 @@ export class RuntimeManager {
         q.push(waiter)
     }
 
-    /** Free one slot for the given label and wake the next queued launcher (FIFO). */
-    private releaseRunningSlot(label: string) {
+    /** Free the running slot held by `solverId` (idempotent — safe to call any number
+     *  of times, and safe when the solver never held a slot / was already deleted).
+     *  Decrements the global+label budget once, wakes the next queued launcher (FIFO),
+     *  recomputes queue positions, and notifies the UI. */
+    private releaseSolverSlot(solverId: string): void {
+        const label = this.slotHeld.get(solverId)
+        if (label === undefined) return // never held / already released — idempotent no-op
+        this.slotHeld.delete(solverId)
         if (this.runningCount > 0) this.runningCount -= 1
         const cur = this.labelActive.get(label) ?? 0
         if (cur > 0) this.labelActive.set(label, cur - 1)
+        // Wake the next queued launcher for this label (FIFO). The woken waiter
+        // re-checks budgets and re-acquires on its own solverId.
         const q = this.labelQueues.get(label)
         const next = q && q.length ? q.shift()! : undefined
-        if (next) next()
         if (!q || !q.length) this.labelQueues.delete(label)
+        if (next) next()
+        this.recomputeQueuePositions()
+        this.notifyConcurrencyChanged()
     }
 
     /** Wake any queued launchers when a budget increased. Returns count woken. */
@@ -1528,14 +1576,49 @@ export class RuntimeManager {
             while (q && q.length && this.runningCount < this.maxRunning) {
                 const lim = this.labelLimits.get(lb)
                 if (lim && lim > 0 && (this.labelActive.get(lb) ?? 0) >= lim) break
-                const next = q.shift()!
-                this.runningCount += 1
-                this.labelActive.set(lb, (this.labelActive.get(lb) ?? 0) + 1)
-                next()
+                q.shift()!()
                 woken += 1
             }
+            if (q && !q.length) this.labelQueues.delete(lb)
+        }
+        if (woken > 0) {
+            this.recomputeQueuePositions()
+            this.notifyConcurrencyChanged()
         }
         return woken
+    }
+
+    /** Reassign 1-based queuePosition to every still-queued solver (by createdAt
+     *  ascending) and clear it on everything else. Keeps the UI #N badges live as
+     *  the queue drains instead of freezing at the insertion-time number. */
+    private recomputeQueuePositions(): void {
+        const queued = [...this.solvers.values()]
+            .filter((s) => s.status === "queued")
+            .sort((a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0))
+        let pos = 0
+        const queuedIds = new Set<string>()
+        for (const s of queued) {
+            pos += 1
+            s.queuePosition = pos
+            queuedIds.add(s.id)
+        }
+        // Clear stale positions on solvers that are no longer queued.
+        for (const s of this.solvers.values()) {
+            if (!queuedIds.has(s.id)) delete s.queuePosition
+        }
+    }
+
+    /** Register a callback fired on any running/queued/idle/slot state change. */
+    onConcurrencyChangedHandler(handler: () => void) {
+        this.onConcurrencyChanged = handler
+    }
+
+    /** Fire the concurrency-changed callback (best-effort; never throws). */
+    private notifyConcurrencyChanged(): void {
+        try { this.onConcurrencyChanged?.() } catch { /* ignore handler errors */ }
+        for (const cb of this.concurrencyChangedCbs) {
+            try { cb() } catch { /* ignore */ }
+        }
     }
 
     /** Total number of solvers currently queued for a running slot. */
@@ -1558,10 +1641,13 @@ export class RuntimeManager {
                 containerLabel: label || undefined,
                 autonomousTaskId: partial.autonomousTaskId || undefined,
                 status: "queued",
-                queuePosition: this.totalQueued(),
+                queuePosition: this.totalQueued() + 1,
                 createdAt: Date.now(),
             }
             this.solvers.set(id, solver)
+            // Recompute so earlier queued solvers keep contiguous 1..N positions.
+            this.recomputeQueuePositions()
+            this.notifyConcurrencyChanged()
             return solver
         }
         return this.solvers.get(id)!
@@ -1729,8 +1815,28 @@ export class RuntimeManager {
 
             // docker run -d starts the container detached. The container survives project restarts.
             const runResult = Bun.spawn(args, { stdout: "pipe", stderr: "pipe" })
-            const runText = await new Response(runResult.stdout).text()
-            const runExitCode = await runResult.exited
+            // docker run under WSL2/Docker-Desktop can偶发挂起(stdout pipe 不关闭,进程不退出),
+            // 而 await runResult.exited 无超时 → doLaunch 永久卡在 starting 行 1680 占位符上。
+            // 包一层有界超时:超时则杀子进程 + 走 retry/throw,绝不留 dangling 的 starting 幽灵。
+            const runText = await Promise.race([
+                new Response(runResult.stdout).text(),
+                new Promise<string>((_r, rej) => setTimeout(() => rej(new Error("docker run stdout timed out after 60s")), 60_000)),
+            ])
+            let runExitCode: number
+            try {
+                runExitCode = await Promise.race([
+                    runResult.exited,
+                    new Promise<number>((_r, rej) => setTimeout(() => rej(new Error("docker run process did not exit within 60s")), 60_000)),
+                ])
+            } catch (toErr) {
+                try { runResult.kill() } catch { /* already dead */ }
+                const errMsg = `docker run timed out: ${toErr instanceof Error ? toErr.message : String(toErr)}`
+                if (runAttempt < MAX_RUN_RETRIES - 1) {
+                    console.error(`[runtime:${id}] ${errMsg} — retrying...`)
+                    continue
+                }
+                throw new Error(errMsg)
+            }
             if (runExitCode !== 0) {
                 const stderr = await new Response(runResult.stderr).text()
                 const errMsg = `docker run failed (exit ${runExitCode}): ${stderr.trim() || runText.trim()}`
@@ -1766,6 +1872,9 @@ export class RuntimeManager {
             const attachProc = this.attachToContainer(name)
             this.procs.set(id, attachProc)
             solver.status = "running"
+            // The container is now live; reconnect will own it on future restarts,
+            // so the queued-launch ledger entry is no longer needed.
+            clearQueuedLaunch(id)
             // ── Record proxy state for this solver ──
             const pxHost = normalizedSolverEnv["PHANTOM_PROXY_HOST"]
             const pxPort = normalizedSolverEnv["PHANTOM_PROXY_PORT"]
@@ -1868,10 +1977,31 @@ export class RuntimeManager {
             throw new Error(`Failed to write to solver ${solverId}: ${err instanceof Error ? err.message : String(err)}`)
         }
 
-        // Transition from idle back to running when sending a prompt/steer/follow_up command
+        // Transition from idle back to running when sending a prompt/steer/follow_up
+        // command. The idle solver released its slot on agent_end (idle = no slot);
+        // waking it back to running must re-acquire a slot so the runningCount stays
+        // truthful. If we are already at maxRunning, allow a bounded +1 overshoot
+        // rather than blocking/dropping the user's explicit follow-up — the container
+        // is already alive and a silent drop ("message sent, nothing happens") is
+        // worse than a brief overrun. It self-heals as soon as any solver ends.
         if (command.type === "prompt" || command.type === "steer" || command.type === "follow_up") {
             const solver = this.solvers.get(solverId)
             if (solver && solver.status === "idle") {
+                const label = solver.containerLabel ?? ""
+                if (!this.slotHeld.has(solverId)) {
+                    if (this.runningCount < this.maxRunning && this.labelSlotOk(label)) {
+                        this.runningCount += 1
+                        this.labelActive.set(label, (this.labelActive.get(label) ?? 0) + 1)
+                        this.slotHeld.set(solverId, label)
+                    } else {
+                        // At capacity — bounded overshoot +1 (user-driven, self-healing).
+                        this.runningCount += 1
+                        this.labelActive.set(label, (this.labelActive.get(label) ?? 0) + 1)
+                        this.slotHeld.set(solverId, label)
+                        console.warn(`[concurrency] follow-up overshoot +1 for ${solverId} (runningCount=${this.runningCount}/${this.maxRunning})`)
+                    }
+                    this.notifyConcurrencyChanged()
+                }
                 solver.status = "running"
             }
         }
@@ -1928,11 +2058,13 @@ export class RuntimeManager {
         if (solver.status === "queued") {
             this.clearSolverRuntimeState(solverId)
             this.solvers.delete(solverId)
+            clearQueuedLaunch(solverId)
             return
         }
 
         // Releasing the live slot before we teardown lets a queued launch start sooner.
-        this.releaseRunningSlot(solver.containerLabel ?? "")
+        // Idempotent by solverId: the later clearSolverRuntimeState() call will no-op.
+        this.releaseSolverSlot(solverId)
         solver.status = "stopping"
 
         // Stop health watchdog
@@ -1967,9 +2099,10 @@ export class RuntimeManager {
     getConcurrencyStatus(): RuntimeConcurrencyStatus {
         const labels: Record<string, { limit: number; active: number; queued: number }> = {}
         const seen = new Set<string>()
+        let idle = 0
         for (const s of this.solvers.values()) {
-            if (!s.containerLabel) continue
-            seen.add(s.containerLabel)
+            if (s.containerLabel) seen.add(s.containerLabel)
+            if (s.status === "idle") idle += 1
         }
         for (const lb of [...this.labelLimits.keys(), ...seen]) {
             if (labels[lb]) continue
@@ -1982,6 +2115,7 @@ export class RuntimeManager {
         return {
             maxRunning: this.maxRunning,
             running: this.runningCount,
+            idle,
             queued: this.totalQueued(),
             labelLimits: labels,
             stallPolicy: this.stallPolicy,
@@ -2686,6 +2820,17 @@ export class RuntimeManager {
                 }
                 this.solvers.set(solverId, solver)
 
+                // Re-claim the running slot this solver holds. reconnect only
+                // ever re-claims solvers whose container is actually running, so
+                // each one holds a slot — refill the slot ledger so post-restart
+                // runningCount/labelActive are truthful. Without this, the
+                // rehydrated queue (rehydrateQueuedLaunches) would over-launch
+                // past maxRunning and the concurrency panel would under-count.
+                const reconLabel = solver.containerLabel ?? ""
+                this.slotHeld.set(solverId, reconLabel)
+                this.runningCount += 1
+                this.labelActive.set(reconLabel, (this.labelActive.get(reconLabel) ?? 0) + 1)
+
                 // Re-attach to the running container
                 try {
                     const attachProc = this.attachToContainer(containerName)
@@ -2698,6 +2843,9 @@ export class RuntimeManager {
                     console.error(`[runtime:${solverId}] Failed to attach to running container ${containerName}:`, formatError(attachError))
                     solver.status = "error"
                     solver.error = `Reconnect attach failed: ${attachError instanceof Error ? attachError.message : String(attachError)}`
+                    // We refilled the slot above; attach failed so we won't track
+                    // this solver's lifecycle — release the slot to avoid a leak.
+                    this.releaseSolverSlot(solverId)
                     reconnected.push(solver)
                 }
             } catch (error) {
@@ -2709,6 +2857,96 @@ export class RuntimeManager {
             console.log(`[runtime] Reconnected to ${reconnected.length} running container(s): ${reconnected.map((s) => s.id).join(", ")}`)
         }
         return reconnected
+    }
+
+    /** Rehydrate queued/starting solvers that were on disk when the host exited
+     *  but never reached a running container (so reconnect could not claim them).
+     *  Fires after reconnect so already-re-claimed solvers are skipped. Waits for
+     *  the Docker image to be ready (init kicks the build off in the background),
+     *  then re-enters each ledger record through the normal launch() path in FIFO
+     *  order. Idempotent: a per-process guard prevents concurrent rehydrate runs,
+     *  and per-solver `this.solvers.has()` skips anything already tracked.
+     *
+     *  Failures (image build failed, Docker down, individual launch error) are
+     *  non-fatal: the ledger entry survives so the next reconnect/rehydrate retry
+     *  can pick it up — nothing is dropped unless launch() itself clears it on
+     *  terminal failure. */
+    async rehydrateQueuedLaunches(): Promise<{ rehydrated: number; skipped: number }> {
+        if (this.rehydrateInFlight) return { rehydrated: 0, skipped: 0 }
+        this.rehydrateInFlight = true
+        try {
+            const records = listQueuedLaunches()
+            if (records.length === 0) return { rehydrated: 0, skipped: 0 }
+            console.log(`[runtime] rehydrateQueuedLaunches: ${records.length} pending launch(es) on disk`)
+
+            // Launching needs Docker + a built image. init() starts the image
+            // build in the background and returns once the daemon is reachable —
+            // so at reconnect time the image is usually still building. Wait for
+            // it (bounded; a build failure leaves the ledger intact for retry).
+            if (!await this.waitForImageReady()) {
+                console.warn("[runtime] rehydrateQueuedLaunches: image not ready — deferring (ledger retained)")
+                return { rehydrated: 0, skipped: 0 }
+            }
+
+            let rehydrated = 0
+            let skipped = 0
+            for (const rec of records) {
+                // Already tracked (reconnect claimed it, or a concurrent path) —
+                // stale ledger entry, drop it.
+                if (this.solvers.has(rec.solverId)) {
+                    clearQueuedLaunch(rec.solverId)
+                    skipped += 1
+                    continue
+                }
+                try {
+                    // Re-enter the normal launch path. launch() re-persists the
+                    // ledger entry (preserving the original FIFO order on conflict)
+                    // and clears it once the container is running, or on failure.
+                    // Passing the original solverId keeps identity stable across
+                    // the restart.
+                    await this.launch(rec.promptName, rec.task, rec.solverEnv, {
+                        solverId: rec.solverId,
+                        containerLabel: rec.containerLabel,
+                        autonomousTaskId: rec.autonomousTaskId,
+                        extraBinds: rec.extraBinds,
+                    })
+                    rehydrated += 1
+                } catch (err) {
+                    // Individual launch failure (e.g. transient Docker hiccup) —
+                    // leave the ledger entry; the next reconnect/rehydrate can
+                    // retry. Do NOT abort the whole batch.
+                    console.warn(`[runtime] rehydrateQueuedLaunches: failed to relaunch ${rec.solverId} (will retry next restart): ${err instanceof Error ? err.message : String(err)}`)
+                }
+            }
+            console.log(`[runtime] rehydrateQueuedLaunches: rehydrated ${rehydrated}, skipped ${skipped}`)
+            return { rehydrated, skipped }
+        } finally {
+            this.rehydrateInFlight = false
+        }
+    }
+
+    /** Wait for the Docker image to finish building, with a bounded timeout.
+     *  Returns true if the image is ready, false on timeout/build-failure/Docker-down. */
+    private async waitForImageReady(timeoutMs = 30 * 60_000): Promise<boolean> {
+        if (this._imageReady) return true
+        if (!this._dockerAvailable) return false
+        const deadline = Date.now() + timeoutMs
+        while (Date.now() < deadline) {
+            if (this._imageReady) return true
+            // If the build promise exists, await a slice of it; otherwise poll.
+            if (this._imageBuildPromise) {
+                try { await Promise.race([this._imageBuildPromise, new Promise((r) => setTimeout(r, 5000))]) } catch {
+                    // build failed — image will never be ready this run
+                    return false
+                }
+            } else {
+                // No build in flight and not ready — kick one (matches init's
+                // non-blocking start) and keep polling.
+                this._startImageBuild()
+                await new Promise((r) => setTimeout(r, 5000))
+            }
+        }
+        return this._imageReady
     }
 
     private buildSolverRpcCommand(baseCmd: string[], solverEnv?: Record<string, string>): string[] {
@@ -2811,7 +3049,13 @@ export class RuntimeManager {
                                 // response), keep the error status instead of overwriting to idle.
                                 const idleSolver = this.solvers.get(solverId)
                                 if (idleSolver && idleSolver.status === "running") {
-                                    idleSolver.status = idleSolver.error ? "error" : "idle"
+                                    const goingIdle = !idleSolver.error
+                                    idleSolver.status = goingIdle ? "idle" : "error"
+                                    // idle = no slot: release the running slot immediately so the
+                                    // next queued solver can start, without stopping this container
+                                    // (it stays alive for follow-ups). On error it goes terminal →
+                                    // clearSolverRuntimeState (finally block below) releases the slot.
+                                    if (goingIdle) this.releaseSolverSlot(solverId)
                                 }
                             }
                             this.emit(solverId, event)
